@@ -229,6 +229,9 @@ def render_post(p, date, review_html="", others=()):
         {"@type": "ListItem", "position": 2, "name": "Learn", "item": SITE + "/blogs/learn"},
         {"@type": "ListItem", "position": 3, "name": p["mtitle"].replace(" | pawIQ", ""), "item": p["url"]}]})
     extra = "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(x, ensure_ascii=False) for x in lds)
+    if date:
+        extra = ('<meta property="article:published_time" content="%s">\n<meta property="article:modified_time" content="%s">\n' % (date, p.get("updated") or date)) + extra
+    extra = ('<meta property="article:author" content="pawIQ">\n<meta property="article:section" content="Learn">\n<meta name="twitter:image" content="%s">\n' % e(p["hero_img"])) + extra
     body = mark_wide(p["body"]).replace("<table", '<div class="table-wrap"><table').replace("</table>", "</table></div>")
     body = re.sub(r"<p>pawIQ ", '<p class="closing">pawIQ ', body, count=1)
     # Tag the launch-list link with the post it came from, so signups can be traced to Learn.
