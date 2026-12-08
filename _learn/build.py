@@ -18,6 +18,9 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.pawiqpets.com"
+# Edit note at the end of posts (Roger, Dec 7, 2026): pilot on one post first; set to None to show on every post.
+EDIT_NOTE_POSTS = {"dog-gut-health"}
+EDIT_NOTE = '<p class="edit-note">Educational information, not veterinary advice. Spot an error? Email <a href="mailto:info@pawiqpets.com">info@pawiqpets.com</a>.<br><a href="/pages/editorial-policy">How we write Learn</a></p>'
 LOGO = "/assets/learn/logo-charcoal.svg"
 CSS_HREF = "/assets/learn/learn.css?v=16"
 ORG_ID = SITE + "/#organization"
@@ -252,7 +255,7 @@ def render_post(p, date, review_html="", others=()):
 <figure class="hero"><img src="{e(p["hero_img"])}"{srcset(p)} sizes="(max-width: 1100px) 100vw, 1100px" alt="{e(p["alt"])}" width="1600" height="1067" fetchpriority="high"><figcaption>{credit}</figcaption></figure>
 <article class="wrap post">
 {body}
-{tool_html}</article>
+{tool_html}{EDIT_NOTE if EDIT_NOTE_POSTS is None or p["handle"] in EDIT_NOTE_POSTS else ""}</article>
 {more_block(related(p, others))}</main>
 {review_html}""" + FOOT
 
@@ -324,7 +327,7 @@ def render_index(posts):
 <h1>Learn.</h1>
 <p class="standfirst">Plain answers to the questions dog owners ask, with every fact linked to its source.</p>
 {empty}{sections}
-<p class="edit-note">Educational information, not veterinary advice.<br><a href="/pages/editorial-policy">How we write Learn</a></p>
+<p class="edit-note">Educational information, not veterinary advice. Spot an error? Email <a href="mailto:info@pawiqpets.com">info@pawiqpets.com</a>.<br><a href="/pages/editorial-policy">How we write Learn</a></p>
 </main>
 """ + FOOT
 
