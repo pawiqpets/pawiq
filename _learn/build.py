@@ -241,6 +241,9 @@ def render_post(p, date, review_html="", others=()):
     body = body.replace('href="https://www.pawiqpets.com/#signupBlock"', 'href="%s"' % signup_href(p["handle"]))
     credit = re.sub(r"Photo by (.*?) on Unsplash",
                     r'Photo by \1 on <a href="%s" rel="noopener" target="_blank">Unsplash</a>' % e(p["hero_page"]), e(p["credit"]))
+    # Edit note sits after the FAQ and before the Sources list, so it is not lost under a long source list.
+    if EDIT_NOTE_POSTS is None or p["handle"] in EDIT_NOTE_POSTS:
+        body = body.replace('<section class="learn-sources">', EDIT_NOTE + '\n<section class="learn-sources">', 1) if '<section class="learn-sources">' in body else body + EDIT_NOTE
     tl = TOOL_LINKS.get(p["handle"])
     tool_html = ('<p class="related-tool"><strong>Free tool:</strong> <a href="%s">%s</a>. %s</p>\n' % (tl[0], tl[1], tl[2])) if tl else ""
     reviewed = p.get("updated") or date
@@ -255,7 +258,7 @@ def render_post(p, date, review_html="", others=()):
 <figure class="hero"><img src="{e(p["hero_img"])}"{srcset(p)} sizes="(max-width: 1100px) 100vw, 1100px" alt="{e(p["alt"])}" width="1600" height="1067" fetchpriority="high"><figcaption>{credit}</figcaption></figure>
 <article class="wrap post">
 {body}
-{tool_html}{EDIT_NOTE if EDIT_NOTE_POSTS is None or p["handle"] in EDIT_NOTE_POSTS else ""}</article>
+{tool_html}</article>
 {more_block(related(p, others))}</main>
 {review_html}""" + FOOT
 
