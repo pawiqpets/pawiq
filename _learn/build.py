@@ -19,7 +19,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.pawiqpets.com"
 # Edit note at the end of posts (Roger, Dec 7, 2026): pilot on one post first; set to None to show on every post.
-EDIT_NOTE_POSTS = {"dog-gut-health"}
+EDIT_NOTE_POSTS = None
 EDIT_NOTE = '<p class="edit-note">Educational information, not veterinary advice. Spot an error? Email <a href="mailto:info@pawiqpets.com">info@pawiqpets.com</a>.<br><a href="/pages/editorial-policy">How we write Learn</a></p>'
 LOGO = "/assets/learn/logo-charcoal.svg"
 CSS_HREF = "/assets/learn/learn.css?v=17"
