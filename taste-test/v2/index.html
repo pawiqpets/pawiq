@@ -92,6 +92,7 @@ td{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .noteWrap{padding:0 24px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .onblue{margin-top:auto;padding:0 0 4px}
 .full .top{border-bottom:0;flex:1}
+.sheet::after{content:'';position:absolute;z-index:-2;top:0;height:30px;left:50%;width:100vw;transform:translateX(-50%);background:var(--sheet-top,transparent)}
 .sheet{position:relative;isolation:isolate;margin-top:auto;display:flex;flex-direction:column;padding-top:8px;padding-bottom:env(safe-area-inset-bottom)}
 .sheet::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:#F6F6F1;border-top:2px solid var(--ink);border-radius:28px 28px 0 0}
 .daybig{font-family:Thunder,Satoshi,sans-serif;font-weight:700;text-transform:uppercase;font-size:40px;line-height:.9}
@@ -160,7 +161,7 @@ function paint(html, noSwitch) {
   if (bg !== '#F6F6F1') {
     var kids = [].slice.call(app.children).filter(function (e) { return !e.classList.contains('demo'); }), rest = kids.slice(1);
     if (rest.some(function (e) { return e.textContent.trim() || e.querySelector('button,input,a'); })) {
-      var sheet = document.createElement('div'); sheet.className = 'sheet';
+      var sheet = document.createElement('div'); sheet.className = 'sheet'; sheet.style.setProperty('--sheet-top', bg);
       rest.forEach(function (e) { sheet.appendChild(e); }); app.appendChild(sheet);
       SHEET_BG = bg; app.style.background = '#F6F6F1'; document.body.style.background = '#F6F6F1'; syncBg();
     }
@@ -244,9 +245,9 @@ function demoBar() {
   if (!DEMO) return '';
   // On the live page the preview runs on ?demo=1, so the shortcuts are query links there and #names locally.
   function l(h, t) { var q = h === 'signup' ? '' : (HASHES[h] || 'k=demo&day=' + h.slice(4)); return '<a href="' + (CONFIG.scriptUrl ? '?demo=1' + (q ? '&' + q : '') : '#' + h) + '">' + t + '</a>'; }
-  return '<div class="demo"><span>Preview, nothing is saved:</span>' + l('signup', 'Sign-up') + l('picked', 'Picked') +
+  return '<div class="demo"><span>Preview, nothing is saved:</span>' + l('signup', 'Sign-up') +
     l('day-1', 'Day 1') + l('day-2', 'Day 2') + l('day-3', 'Day 3') + l('day-4', 'Day 4') + l('day-5', 'Day 5') + l('day-6', 'Day 6') +
-    l('survey', 'Survey') + l('notpicked', 'Not picked') + '</div>';
+    l('survey', 'Survey') + '</div>';
 }
 
 /* ======================= SIGN-UP FLOW (no key) ======================= */
@@ -325,7 +326,7 @@ function registered() {
   paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);min-height:60vh;gap:16px">' + logo() +
     bowl("that's the easy part done.", "next up: the chews.") +
     '<h1 class="xl" style="margin-top:8px">Thanks, ' + esc(S.reg.dog) + '!</h1>' +
-    '<p class="lead">You\'re in. We\'ll text you when your kit is ready to drop off.</p></section>' +
+    '<p class="lead">You\'re in. We\'ll text you to schedule your sample kit drop-off.</p></section>' +
     '<div class="foot"><button class="cta ghost" data-go="again">Two dogs? Sign up the other one</button></div>');
 }
 function ingredients() {
@@ -346,9 +347,6 @@ function setData(r) {
 }
 function dogState(d) {
   var T0 = S.data.test, tot = T0.daysPerRound * 2;
-  if (!d.picked) return 'Waiting for a kit';
-  if (!d.start) return 'Start date coming';
-  if (dayDiff(todayPT(), d.start) < 0) return 'Starts ' + niceDate(d.start);
   var n = d.logged.length ? Math.max.apply(null, d.logged) : 0, done = d.lastDate === todayPT();
   if (n >= tot) return d.finalDone ? 'All done' : 'Final questions to answer';
   return done ? 'Day ' + n + ' logged' : 'Day ' + (n + 1) + ' to log';
@@ -371,7 +369,7 @@ function roundOf(day) { var r1 = day <= T().daysPerRound; return { sticker: r1 ?
    A skipped day just moves everything back one, so every dog still gets all 5 days of each flavour. */
 function lastLogged() { var L = S.data.logged; return L.length ? Math.max.apply(null, L) : 0; }
 function doneToday() { return S.data.dog.lastDate === todayPT(); }
-function currentDay() { var s = S.data.dog.start; if (!s || dayDiff(todayPT(), s) < 0) return 0; return doneToday() ? lastLogged() : lastLogged() + 1; }
+function currentDay() { return doneToday() ? lastLogged() : lastLogged() + 1; } // Day 1 is the first day they log; no start date to set
 function isLogged(day) { return S.data.logged.indexOf(day) >= 0; }
 function eatenFor(day) { return store('eaten_' + S.k + '_' + roundOf(day).sticker) || ''; }
 function aLeft(day) { return (day + hash(S.k)) % 2 === 0; }
@@ -379,15 +377,14 @@ function aLeft(day) { return (day + hash(S.k)) % 2 === 0; }
 function home() {
   S.err = ''; S.ans = {};
   var d = S.data.dog, day = currentDay();
-  if (!d.picked) return notPicked();
-  if (!d.start || day < 1) return credential();
   if (day <= total()) {
     if (doneToday() && !(day === total() && !d.finalDone)) return logged(day);
-    if (doneToday()) return survey();
+    if (doneToday()) { S.survR = 2; return survey(); }
+    if (day === T().daysPerRound + 1 && !r1Answers()) { S.survR = 1; return survey(); }
     if (day === T().daysPerRound + 1 && !store('switch_' + S.k)) return switchScreen();
     return dailyLog(day, false);
   }
-  if (!d.finalDone) return survey();
+  if (!d.finalDone) { S.survR = 2; return survey(); }
   return thankYou();
 }
 
@@ -455,7 +452,7 @@ function dailyLog(day, late) {
   var left = aLeft(day), a = S.ans, neither = a.first === 'Neither';
   var rd0 = roundOf(day), stk = rd0.sticker;
   var side = 'Take one chew from ' + stk + ' A and one from ' + stk + ' B. Put A on YOUR ' + (left ? 'left' : 'right') + ' and B on YOUR ' + (left ? 'right' : 'left') + ', as you face ' + dog() + '.';
-  var askEaten = !eatenFor(day);
+  var askEaten = !eatenFor(day) || S.reask;
   paint(header(day) +
     '<div class="sec">' + (late ? '<p class="err" style="background:#fff">Logging missed day ' + day + '. <button class="link" data-go="home">Back to today</button></p>' : '') +
     '<p style="font-size:18px;font-weight:700">Hi ' + owner() + '! ' + side + '</p>' +
@@ -467,7 +464,7 @@ function dailyLog(day, late) {
     (neither ? '' :
       '<div class="sec"><h3>Did ' + dog() + ' eat the second chew too?</h3><div class="grid3">' + btn('finished', 'Yep', 'Yep') + btn('finished', 'Some', 'Some') + btn('finished', 'Nope', 'Nope') + '</div></div>' +
       (askEaten ? '<div class="sec"><h3>How did ' + dog() + ' eat them?</h3><div class="stack">' +
-      btn('eaten', 'Straight up, like a treat', 'Straight up, like a treat', 'opt left') + btn('eaten', 'Crumbled on food', 'Crumbled on food', 'opt left') + btn('eaten', 'Hidden in something', 'Hidden in something', 'opt left') + '</div><p class="muted" style="margin:0">We only ask this once per colour.</p></div>' : '')) +
+      btn('eaten', 'Straight up, like a treat', 'Straight up, like a treat', 'opt left') + btn('eaten', 'Crumbled on food', 'Crumbled on food', 'opt left') + btn('eaten', 'Hidden in something', 'Hidden in something', 'opt left') + '</div><p class="muted" style="margin:0">We only ask this once per colour.</p></div>' : '<div class="sec"><p class="muted" style="margin:0">Served: ' + esc(eatenFor(day).toLowerCase()) + '. <button class="link" data-reask="1">Changed?</button></p></div>')) +
     '<div class="sec"><label class="f" for="notes">Notes (optional)</label><textarea id="notes" maxlength="1000" placeholder="Anything off with ' + dog() + ' today? How ' + pr('he', 'she', 'they') + ' reacted, smell, texture.">' + esc(a.notes || '') + '</textarea>' +
     '<p class="muted" style="margin:0">If anything seems off, stop the chews and text Roger or Ed.</p></div>' +
     '<div class="foot">' + errBox() + '<button class="cta" id="submitLog">Done</button>' + (late ? '' : lateLink(day)) + '</div>');
@@ -503,8 +500,8 @@ function logged(day) {
   var L = last ? ['that\'s all ' + total() + ' days.', 'thank you, truly.'] : LINES[(day - 1) % LINES.length];
   paintFull(COLORS[roundOf(day).sticker] || '#5EC6FF', '<section class="top" style="background:' + (COLORS[roundOf(day).sticker] || 'var(--blue)') + ';min-height:40vh;gap:6px;padding-bottom:96px"><div class="bar">' + logo() + '</div>' +
     (S.hh && S.hh.length > 1 ? '<span class="dogchip">' + dog() + '</span>' : '') + bowl(L[0], L[1]) + '<h1 class="xl" style="margin-top:0">Day ' + day + ', done.</h1>' +
-    '<p class="lead">' + (last ? 'That\'s every day done, ' + dog() + '. Two last questions and you\'re finished.' : 'Thanks, ' + dog() + '. Same time tomorrow.') + '</p></section>' +
-    '<div class="foot">' + (last ? '<button class="cta" data-go="survey">Answer the last questions</button>' : '') + nextDogBtn() + lateLink(currentDay()) + '<button class="link" data-fix="' + day + '">Oops, fix today\'s answer</button></div>');
+    '<p class="lead">' + (last ? 'That\'s every day done, ' + dog() + '. Two last questions and you\'re finished.' : day === T().daysPerRound ? 'That\'s the ' + esc(T().r1Sticker.toLowerCase()) + ' bags done. Two quick questions while it\'s fresh.' : 'Thanks, ' + dog() + '. Same time tomorrow.') + '</p></section>' +
+    '<div class="foot">' + (last ? '<button class="cta" data-go="survey">Answer the last questions</button>' : day === T().daysPerRound && !r1Answers() ? '<button class="cta" data-go="survey1">2 quick questions about ' + esc(T().r1Sticker) + '</button>' : '') + nextDogBtn() + lateLink(currentDay()) + '<button class="link" data-fix="' + day + '">Oops, fix today\'s answer</button></div>');
 }
 
 var PHOTO_CONSENT_V = 'v1-2026-11-05';
@@ -569,16 +566,16 @@ app.addEventListener('change', function (e) {
   S.err = ''; S.keep = true; thankYou();
 });
 
+function r1Answers() { return store('r1_' + S.k); }
 function survey() {
-  var t = T(), a = S.ans;
+  var t = T(), a = S.ans, one = S.survR === 1, needR1 = one || !r1Answers();
   function q(g) { return '<div class="grid3">' + btn(g, 'A', 'A') + btn(g, 'B', 'B') + btn(g, "Couldn't tell", 'No difference') + '</div>'; }
   function buy(g, formula) { var w = g === 'buy' ? 'why' : 'why2', v = a[g], why = (v === 'Maybe' || v === 'No') ? '<label class="f" for="' + w + '">What would make it a yes? Or what put you off?<textarea id="' + w + '" maxlength="500">' + esc(a[w] || '') + '</textarea></label>' : ''; return '<h3 style="margin-top:8px">Would you buy ' + esc(formula) + ' chews for ' + dog() + '?</h3><div class="grid3">' + btn(g, 'Yes', 'Yes') + btn(g, 'Maybe', 'Maybe') + btn(g, 'No', 'No') + '</div>' + why; }
-  var yes = a.problems === 'Yes';
-  paint('<section class="top" style="background:var(--blue)">' + logo() + '<h1 style="margin-top:22px">Last bit, we promise.</h1><p class="lead">Two quick ones for each colour.</p></section>' +
-    '<div class="sec"><div class="card" style="background:' + (COLORS[t.r1Sticker] || '#fff') + '"><span class="eyebrow" style="font-size:11px">' + esc(t.r1Sticker) + ' sticker<br>' + esc(t.r1Formula) + '</span><h3>Overall, which did ' + dog() + ' seem to like more?</h3></div>' + q('yellow') + buy('buy', t.r1Formula) + '</div>' +
-    '<div class="sec"><div class="card" style="background:' + (COLORS[t.r2Sticker] || '#fff') + '"><span class="eyebrow" style="font-size:11px">' + esc(t.r2Sticker) + ' sticker<br>' + esc(t.r2Formula) + '</span><h3>Overall, which did ' + dog() + ' seem to like more?</h3></div>' + q('green') + buy('buy2', t.r2Formula) + '</div>' +
-    '<div class="sec"><label class="f" for="fnotes">Anything else? (optional)</label><textarea id="fnotes" maxlength="1000">' + esc(a.fnotes || '') + '</textarea></div>' +
-    '<div class="foot">' + errBox() + '<button class="cta" id="submitFinal">Send</button>' + lateLink(currentDay()) + '</div>');
+  function card(n) { var st = n === 1 ? t.r1Sticker : t.r2Sticker, fm = n === 1 ? t.r1Formula : t.r2Formula; return '<div class="sec"><div class="card" style="background:' + (COLORS[st] || '#fff') + '"><span class="eyebrow" style="font-size:11px">' + esc(st) + ' sticker<br>' + esc(fm) + '</span><h3>Which did ' + dog() + ' seem to like more, A or B?</h3></div>' + q(n === 1 ? 'yellow' : 'green') + buy(n === 1 ? 'buy' : 'buy2', fm) + '</div>'; }
+  paint('<section class="top" style="background:var(--blue)">' + logo() + '<h1 style="margin-top:22px">' + (one ? 'Two quick ones.' : 'Last bit, we promise.') + '</h1><p class="lead">' + (one ? 'About the ' + esc(t.r1Sticker.toLowerCase()) + ' bags, while they\'re fresh.' : 'About the ' + esc(t.r2Sticker.toLowerCase()) + ' bags.') + '</p></section>' +
+    (needR1 ? card(1) : '') + (one ? '' : card(2)) +
+    (one ? '' : '<div class="sec"><label class="f" for="fnotes">Anything else? (optional)</label><textarea id="fnotes" maxlength="1000">' + esc(a.fnotes || '') + '</textarea></div>') +
+    '<div class="foot">' + errBox() + '<button class="cta" id="submitFinal">' + (one ? 'Save' : 'Send') + '</button></div>');
 }
 
 function thankYou() {
@@ -697,7 +694,8 @@ app.addEventListener('click', function (e) {
     if (g === 'again') { S.reg = { flags: [], owner: S.reg.owner, phone: S.reg.phone, email: S.reg.email, address: S.reg.address, hh: S.hhKey || '' }; S.ans = {}; S.view = 'join'; return join(); }
     if (g === 'picker') return picker();
     if (g === 'home') return home();
-    if (g === 'survey') { S.ans = {}; return survey(); }
+    if (g === 'survey') { S.ans = {}; S.survR = 2; return survey(); }
+    if (g === 'survey1') { S.ans = {}; S.survR = 1; return survey(); }
     if (g === 'ingredients') { S.view = 'ingredients'; return ingredients(); }
     S.view = g; return REG[g]();
   }
@@ -708,6 +706,7 @@ app.addEventListener('click', function (e) {
     if (S.err) return REG[S.view]();
     S.view = el.dataset.next; return REG[S.view]();
   }
+  if (el.dataset.reask) { var nt2 = document.getElementById('notes'); if (nt2) S.ans.notes = nt2.value; S.reask = true; S.keep = true; return dailyLog(S.logDay, S.late); }
   if (el.dataset.late) { S.ans = {}; S.err = ''; return dailyLog(Number(el.dataset.late), true); }
   if (el.dataset.fix) { S.ans = {}; S.err = ''; return dailyLog(Number(el.dataset.fix), false); }
   if (el.dataset.fixprev) { S.ans = JSON.parse(JSON.stringify(S.lastAns || {})); S.err = ''; return dailyLog(Number(el.dataset.fixprev), false); }
@@ -744,6 +743,8 @@ app.addEventListener('click', function (e) {
     return save({ action: 'log', k: S.k, day: day, sticker: rd.sticker, side: aLeft(day) ? 'Left' : 'Right', first: a.first,
       finished: neither ? 'n/a' : a.finished, eaten: neither ? 'n/a' : eaten, health: '', notes: a.notes, late: S.late }, el, function () {
       if (!neither && a.eaten) store('eaten_' + S.k + '_' + rd.sticker, a.eaten);
+      S.reask = false;
+      if (!S.data.dog.start) { S.data.dog.start = todayPT(); apiPost({ action: 'start', k: S.k, start: S.data.dog.start }).catch(function () {}); }
       if (!isLogged(day)) S.data.logged.push(day);
       S.data.dog.lastDate = todayPT(); S.hh.forEach(function (x) { if (x.key === S.k) x.lastDate = todayPT(); });
       S.lastAns = JSON.parse(JSON.stringify(a)); S.ans = {};
@@ -753,6 +754,12 @@ app.addEventListener('click', function (e) {
   }
   if (el.id === 'submitFinal') {
     var s = S.ans; grabFinal();
+    if (S.survR === 1) {
+      if (!s.yellow || !s.buy) { S.err = 'Please answer both questions.'; S.keep = true; return survey(); }
+      store('r1_' + S.k, { yellow: s.yellow, buy: s.buy, why: s.buy === 'Yes' ? '' : s.why || '' }); S.ans = {}; S.survR = 0;
+      return doneToday() ? logged(lastLogged()) : home();
+    }
+    var r1 = r1Answers(); if (r1) { s.yellow = s.yellow || r1.yellow; s.buy = s.buy || r1.buy; s.why = s.why || r1.why; }
     if (!s.yellow || !s.green || !s.buy || !s.buy2) { S.err = 'Please answer every question above.'; S.keep = true; return survey(); }
     var sendFinal = function () {
       save({ action: 'final', k: S.k, yellow: s.yellow, green: s.green, buy: s.buy, buy2: s.buy2, why: (s.buy === 'Yes' ? '' : s.why || ''), why2: (s.buy2 === 'Yes' ? '' : s.why2 || ''), problems: '', notes: s.fnotes }, el, function () { S.data.dog.finalDone = true; S.ans = {}; thankYou(); });
@@ -799,7 +806,7 @@ if (!S.k) { S.view = 'welcome'; welcome(); }
 else apiGet().then(function (r) {
   if (!r || !r.ok) { paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);min-height:60vh;justify-content:flex-end;gap:14px">' + logo() + '<h1 style="margin-top:auto">Hmm, that link didn\'t work.</h1><p class="lead">Message Roger or Ed and we\'ll send it again.</p></section>'); return; }
   setData(r);
-  var ready = S.hh.filter(function (d) { return d.picked; });
+  var ready = S.hh;
   if (S.hh.length > 1 && ready.length > 1) return picker();
   home();
 }).catch(function () { paint('<div class="spin">Can\'t reach the taste test right now. Check your signal and refresh.</div>'); });
