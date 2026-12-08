@@ -247,7 +247,7 @@ function demoBar() {
   function l(h, t) { var q = h === 'signup' ? '' : (HASHES[h] || 'k=demo&day=' + h.slice(4)); return '<a href="' + (CONFIG.scriptUrl ? '?demo=1' + (q ? '&' + q : '') : '#' + h) + '">' + t + '</a>'; }
   return '<div class="demo"><span>Preview, nothing is saved:</span>' + l('signup', 'Sign-up') +
     l('day-1', 'Day 1') + l('day-2', 'Day 2') + l('day-3', 'Day 3') + l('day-4', 'Day 4') + l('day-5', 'Day 5') + l('day-6', 'Day 6') +
-    l('survey', 'Survey') + '</div>';
+    l('survey', 'Survey') + '<a href="#" id="demoReset">Reset</a></div>';
 }
 
 /* ======================= SIGN-UP FLOW (no key) ======================= */
@@ -648,6 +648,12 @@ function validate(step) {
   return '';
 }
 
+document.addEventListener('click', function (e) { // preview only: wipe saved demo answers and start over
+  if (!e.target.closest || !e.target.closest('#demoReset')) return;
+  e.preventDefault();
+  try { Object.keys(localStorage).forEach(function (k) { if (/^pq_/.test(k)) localStorage.removeItem(k); }); } catch (x) {}
+  location.hash = ''; location.reload();
+});
 app.addEventListener('click', function (e) {
   var el = e.target.closest('button, a, input[data-flag]');
   if (!el) return;
