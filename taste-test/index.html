@@ -204,7 +204,7 @@ var demoDb = {
     var base = prog(isSib), logged = base.slice(), yest = addDays(todayPT(), -1);
     db.logged.forEach(function (x) { if (logged.indexOf(x) < 0) logged.push(x); });
     var picked = Q.get('picked') !== '0', other = prog(!isSib);
-    return { ok: true, dog: { name: isSib ? 'Juno' : 'Bubbles', owner: 'Sam', gender: Q.get('g') === 'boy' ? 'Boy' : 'Girl', picked: picked, start: (db.start && !isSib) ? db.start : startOf(isSib), lastDate: db.last || (base.length ? yest : ''), finalDone: db.finalDone, emailDone: db.emailDone },
+    return { ok: true, dog: { name: isSib ? 'Juno' : 'Bubbles', owner: 'Sam', half: Q.get('half') === '1', gender: Q.get('g') === 'boy' ? 'Boy' : 'Girl', picked: picked, start: (db.start && !isSib) ? db.start : startOf(isSib), lastDate: db.last || (base.length ? yest : ''), finalDone: db.finalDone, emailDone: db.emailDone },
       test: { daysPerRound: CONFIG.daysPerRound, r1Sticker: 'Blue', r1Formula: 'Skin & Immune', r2Sticker: 'Green', r2Formula: '3-in-1 Gut Health', rogerPhone: '6045550101', edPhone: '6045550102' },
       logged: logged, siblings: Q.get('sib') === '1' ? [{ key: isSib ? 'demoKey123456789' : 'demoSibKey000001', name: isSib ? 'Bubbles' : 'Juno', picked: true, start: startOf(!isSib), finalDone: false, logged: other, lastDate: other.length ? yest : '' }] : [] };
   },
@@ -262,7 +262,7 @@ function welcome() {
     '<section class="sec" style="padding-top:36px;gap:20px"><p class="eyebrow">How it works</p>' +
     '<div class="step"><span class="n">1</span><p style="font-size:17px"><strong>Sign up your dog.</strong> Two quick screens.</p></div>' +
     '<div class="step"><span class="n">2</span><p style="font-size:17px"><strong>We drop off a kit.</strong> Four small bags: Blue A, Blue B, Green A and Green B.</p></div>' +
-    '<div class="step"><span class="n">3</span><p style="font-size:17px"><strong>' + (CONFIG.daysPerRound * 2) + ' days, 1 minute a day.</strong> Put an A and a B down, tap which one your dog ate first.</p></div>' +
+    '<div class="step"><span class="n">3</span><p style="font-size:17px"><strong>' + (CONFIG.daysPerRound * 2) + ' days, 1 minute a day.</strong> Put an A and a B down (halves for smaller dogs), tap which one your dog ate first.</p></div>' +
     '<div class="grid2" style="margin-top:6px">' +
     '<div class="card" style="background:var(--blue)"><span class="eyebrow" style="font-size:11px">Days 1 to ' + CONFIG.daysPerRound + '<br>Blue sticker</span><span class="display" style="font-size:30px">Skin &amp; Immune</span></div>' +
     '<div class="card" style="background:var(--green)"><span class="eyebrow" style="font-size:11px">Days ' + (CONFIG.daysPerRound + 1) + ' to ' + (CONFIG.daysPerRound * 2) + '<br>Green sticker</span><span class="display" style="font-size:30px">3-in-1 Gut Health</span></div></div></section>' +
@@ -451,7 +451,8 @@ function dailyLog(day, late) {
   S.logDay = day; S.late = late;
   var left = aLeft(day), a = S.ans, neither = a.first === 'Neither';
   var rd0 = roundOf(day), stk = rd0.sticker;
-  var side = 'Take one chew from ' + stk + ' A and one from ' + stk + ' B. Put A on YOUR ' + (left ? 'left' : 'right') + ' and B on YOUR ' + (left ? 'right' : 'left') + ', as you face ' + dog() + '.';
+  var half = S.data.dog.half;
+  var side = (half ? 'Cut one ' + stk + ' A chew and one ' + stk + ' B chew in half. Keep the other halves for tomorrow. ' : 'Take one chew from ' + stk + ' A and one from ' + stk + ' B. ') + 'Put A on YOUR ' + (left ? 'left' : 'right') + ' and B on YOUR ' + (left ? 'right' : 'left') + ', as you face ' + dog() + '.';
   var askEaten = !eatenFor(day) || S.reask;
   paint(header(day) +
     '<div class="sec">' + (late ? '<p class="err" style="background:#fff">Logging missed day ' + day + '. <button class="link" data-go="home">Back to today</button></p>' : '') +
