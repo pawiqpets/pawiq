@@ -500,8 +500,8 @@ function logged(day) {
   var L = last ? ['that\'s all ' + total() + ' days.', 'thank you, truly.'] : LINES[(day - 1) % LINES.length];
   paintFull(COLORS[roundOf(day).sticker] || '#5EC6FF', '<section class="top" style="background:' + (COLORS[roundOf(day).sticker] || 'var(--blue)') + ';min-height:40vh;gap:6px;padding-bottom:96px"><div class="bar">' + logo() + '</div>' +
     (S.hh && S.hh.length > 1 ? '<span class="dogchip">' + dog() + '</span>' : '') + bowl(L[0], L[1]) + '<h1 class="xl" style="margin-top:0">Day ' + day + ', done.</h1>' +
-    '<p class="lead">' + (last ? 'That\'s every day done, ' + dog() + '. Two last questions and you\'re finished.' : day === T().daysPerRound ? 'That\'s the ' + esc(T().r1Sticker.toLowerCase()) + ' bags done. Two quick questions while it\'s fresh.' : 'Thanks, ' + dog() + '. Same time tomorrow.') + '</p></section>' +
-    '<div class="foot">' + (last ? '<button class="cta" data-go="survey">Answer the last questions</button>' : day === T().daysPerRound && !r1Answers() ? '<button class="cta" data-go="survey1">2 quick questions about ' + esc(T().r1Sticker) + '</button>' : '') + nextDogBtn() + lateLink(currentDay()) + '<button class="link" data-fix="' + day + '">Oops, fix today\'s answer</button></div>');
+    '<p class="lead">' + (last ? 'That\'s every day done, ' + dog() + '. Two last questions and you\'re finished.' : day === T().daysPerRound ? 'That\'s the ' + esc(T().r1Sticker.toLowerCase()) + ' bags done. Tomorrow you switch to ' + esc(T().r2Sticker.toLowerCase()) + '.' : 'Thanks, ' + dog() + '. Same time tomorrow.') + '</p></section>' +
+    '<div class="foot">' + (last && !S.data.dog.finalDone ? '<button class="cta" data-go="survey">Answer the last questions</button>' : '') + nextDogBtn() + lateLink(currentDay()) + '<button class="link" data-fix="' + day + '">Oops, fix today\'s answer</button></div>');
 }
 
 var PHOTO_CONSENT_V = 'v1-2026-11-05';
@@ -572,7 +572,7 @@ function survey() {
   function q(g) { return '<div class="grid3">' + btn(g, 'A', 'A') + btn(g, 'B', 'B') + btn(g, "Couldn't tell", 'No difference') + '</div>'; }
   function buy(g, formula) { var w = g === 'buy' ? 'why' : 'why2', v = a[g], why = (v === 'Maybe' || v === 'No') ? '<label class="f" for="' + w + '">What would make it a yes? Or what put you off?<textarea id="' + w + '" maxlength="500">' + esc(a[w] || '') + '</textarea></label>' : ''; return '<h3 style="margin-top:8px">Would you buy ' + esc(formula) + ' chews for ' + dog() + '?</h3><div class="grid3">' + btn(g, 'Yes', 'Yes') + btn(g, 'Maybe', 'Maybe') + btn(g, 'No', 'No') + '</div>' + why; }
   function card(n) { var st = n === 1 ? t.r1Sticker : t.r2Sticker, fm = n === 1 ? t.r1Formula : t.r2Formula; return '<div class="sec"><div class="card" style="background:' + (COLORS[st] || '#fff') + '"><span class="eyebrow" style="font-size:11px">' + esc(st) + ' sticker<br>' + esc(fm) + '</span><h3>Which did ' + dog() + ' seem to like more, A or B?</h3></div>' + q(n === 1 ? 'yellow' : 'green') + buy(n === 1 ? 'buy' : 'buy2', fm) + '</div>'; }
-  paint('<section class="top" style="background:var(--blue)">' + logo() + '<h1 style="margin-top:22px">' + (one ? 'Two quick ones.' : 'Last bit, we promise.') + '</h1><p class="lead">' + (one ? 'About the ' + esc(t.r1Sticker.toLowerCase()) + ' bags, while they\'re fresh.' : 'About the ' + esc(t.r2Sticker.toLowerCase()) + ' bags.') + '</p></section>' +
+  paint('<section class="top" style="background:var(--blue)">' + logo() + '<h1 style="margin-top:22px">' + (one ? 'Day ' + t.daysPerRound + ' logged. Two quick ones.' : 'Day ' + total() + ' logged. Last bit.') + '</h1><p class="lead">About the ' + esc((one ? t.r1Sticker : t.r2Sticker).toLowerCase()) + ' bags, while they\'re fresh.</p></section>' +
     (needR1 ? card(1) : '') + (one ? '' : card(2)) +
     (one ? '' : '<div class="sec"><label class="f" for="fnotes">Anything else? (optional)</label><textarea id="fnotes" maxlength="1000">' + esc(a.fnotes || '') + '</textarea></div>') +
     '<div class="foot">' + errBox() + '<button class="cta" id="submitFinal">' + (one ? 'Save' : 'Send') + '</button></div>');
@@ -755,6 +755,8 @@ app.addEventListener('click', function (e) {
       S.data.dog.lastDate = todayPT(); S.hh.forEach(function (x) { if (x.key === S.k) x.lastDate = todayPT(); });
       S.lastAns = JSON.parse(JSON.stringify(a)); S.ans = {};
       if (S.late && day < currentDay() && currentDay() <= total()) return home();
+      if (day === total()) { S.survR = 2; return survey(); } // last day: straight into the green questions
+      if (day === T().daysPerRound && !r1Answers()) { S.survR = 1; return survey(); } // end of blue: straight into the blue questions
       return logged(day);
     });
   }
