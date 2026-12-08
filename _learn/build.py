@@ -22,7 +22,7 @@ SITE = "https://www.pawiqpets.com"
 EDIT_NOTE_POSTS = {"dog-gut-health"}
 EDIT_NOTE = '<p class="edit-note">Educational information, not veterinary advice. Spot an error? Email <a href="mailto:info@pawiqpets.com">info@pawiqpets.com</a>.<br><a href="/pages/editorial-policy">How we write Learn</a></p>'
 LOGO = "/assets/learn/logo-charcoal.svg"
-CSS_HREF = "/assets/learn/learn.css?v=16"
+CSS_HREF = "/assets/learn/learn.css?v=17"
 ORG_ID = SITE + "/#organization"
 HUBS = ["Gut health", "Skin and coat", "Joints and mobility", "Calm and behavior", "Senior and life stages",
         "Food and safety", "Labels and ingredients", "Daily routines", "Seasonal care"]
@@ -241,9 +241,9 @@ def render_post(p, date, review_html="", others=()):
     body = body.replace('href="https://www.pawiqpets.com/#signupBlock"', 'href="%s"' % signup_href(p["handle"]))
     credit = re.sub(r"Photo by (.*?) on Unsplash",
                     r'Photo by \1 on <a href="%s" rel="noopener" target="_blank">Unsplash</a>' % e(p["hero_page"]), e(p["credit"]))
-    # Edit note sits after the FAQ and before the Sources list, so it is not lost under a long source list.
+    # Edit note sits at the very end of the post, under Sources (Roger, Dec 7, 2026).
     if EDIT_NOTE_POSTS is None or p["handle"] in EDIT_NOTE_POSTS:
-        body = body.replace('<section class="learn-sources">', EDIT_NOTE + '\n<section class="learn-sources">', 1) if '<section class="learn-sources">' in body else body + EDIT_NOTE
+        body = body + EDIT_NOTE
     tl = TOOL_LINKS.get(p["handle"])
     tool_html = ('<p class="related-tool"><strong>Free tool:</strong> <a href="%s">%s</a>. %s</p>\n' % (tl[0], tl[1], tl[2])) if tl else ""
     reviewed = p.get("updated") or date
