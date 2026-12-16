@@ -115,7 +115,7 @@ var TZ = 'America/Vancouver';
 var COLORS = { Blue: '#5EC6FF', Green: '#4FD6A5' };
 var Q = new URLSearchParams(location.search);
 // Preview shortcuts use plain #names (e.g. #day-3) so they also work where query strings are dropped.
-var HASHES = { picked: 'k=demo&nostart=1', notpicked: 'k=demo&picked=0', survey: 'k=demo&day=7' };
+var HASHES = { notpicked: 'k=demo&picked=0', survey: 'k=demo&day=7' };
 var hm = location.hash.slice(1);
 if (!CONFIG.scriptUrl && hm) Q = new URLSearchParams(HASHES[hm] || (/^day-\d+$/.test(hm) ? 'k=demo&day=' + hm.slice(4) : ''));
 window.addEventListener('hashchange', function () { if (!CONFIG.scriptUrl) location.reload(); });
@@ -204,16 +204,16 @@ var demoDb = {
     var base = prog(isSib), logged = base.slice(), yest = addDays(todayPT(), -1);
     db.logged.forEach(function (x) { if (logged.indexOf(x) < 0) logged.push(x); });
     var picked = Q.get('picked') !== '0', other = prog(!isSib);
-    return { ok: true, dog: { name: isSib ? 'Juno' : 'Bubbles', owner: 'Sam', half: Q.get('half') === '1', gender: Q.get('g') === 'boy' ? 'Boy' : 'Girl', picked: picked, start: (db.start && !isSib) ? db.start : startOf(isSib), lastDate: db.last || (base.length ? yest : ''), finalDone: db.finalDone, emailDone: db.emailDone },
+    return { ok: true, dog: { name: isSib ? 'Juno' : 'Bubbles', owner: 'Sam', half: Q.get('half') === '1', gender: Q.get('g') === 'boy' ? 'Boy' : 'Girl', picked: picked, r1: db.r1 || null, start: (db.start && !isSib) ? db.start : startOf(isSib), lastDate: db.last || (base.length ? yest : ''), finalDone: db.finalDone, emailOk: db.emailOk },
       test: { daysPerRound: CONFIG.daysPerRound, r1Sticker: 'Blue', r1Formula: 'Skin & Immune', r2Sticker: 'Green', r2Formula: '3-in-1 Gut Health', rogerPhone: '6045550101', edPhone: '6045550102' },
       logged: logged, siblings: Q.get('sib') === '1' ? [{ key: isSib ? 'demoKey123456789' : 'demoSibKey000001', name: isSib ? 'Bubbles' : 'Juno', picked: true, start: startOf(!isSib), finalDone: false, logged: other, lastDate: other.length ? yest : '' }] : [] };
   },
   post: function (p) {
     var day = Number(Q.get('day') || 3), db = store('demo_' + S.k + day) || { logged: [], finalDone: false, emailDone: false };
     if (p.action === 'log') { if (db.logged.indexOf(p.day) < 0) db.logged.push(p.day); db.last = todayPT(); }
-    if (p.action === 'final') db.finalDone = true;
+    if (p.action === 'final') { if (p.round === 1) db.r1 = { yellow: p.yellow }; else db.finalDone = true; }
     if (p.action === 'start') db.start = p.start;
-    if (p.action === 'email') db.emailDone = !!p.consent;
+    if (p.action === 'email') db.emailOk = !!p.consent;
     if (p.action === 'register') { var fl = String(p.flags || ''); return { ok: true, key: 'demoNew' + Math.random().toString(36).slice(2, 12), status: /chicken/.test(fl) ? 'Excluded' : (fl.replace(/Nope, none of these/g, '').replace(/[; ]/g, '') ? 'Needs review' : 'OK') }; }
     store('demo_' + S.k + day, db);
     return { ok: true, row: 2 };
@@ -276,7 +276,9 @@ function formTop(n, title) {
 }
 function join() {
   var r = S.reg, d = esc(r.dog || 'your dog');
-  S.ans.gender = r.gender; S.ans.fussy = r.fussy; S.ans.chicken = r.chicken; S.ans.health = r.health;
+  S.ans.gender = r.gender; S.ans.fussy = r.fussy; S.ans.allergy = r.allergy; S.ans.meds = r.meds; S.ans.health = r.health;
+  var al = r.allergies || [];
+  function alTick(v, label) { return '<label class="tick"><input type="checkbox" data-al="' + esc(v) + '"' + (al.indexOf(v) >= 0 ? ' checked' : '') + '>' + esc(label) + '</label>'; }
   paint(formTop(1, "Who's a good dog?") +
     '<div class="sec"><label class="f">Dog\'s name<input type="text" id="dog" maxlength="40" autocomplete="off" placeholder="Enter your dog\'s name" value="' + esc(r.dog || '') + '" autofocus></label>' +
     '<h3>Boy or girl?</h3><div class="grid2" style="grid-template-columns:repeat(3,1fr)">' + btn('gender', 'Boy', 'Boy') + btn('gender', 'Girl', 'Girl') + btn('gender', 'Not sure', 'Not sure') + '</div>' +
@@ -285,9 +287,13 @@ function join() {
     '<label class="f">Weight<span class="wrow"><input type="number" id="weight" inputmode="decimal" min="1" max="250" value="' + esc(r.wunit === 'kg' ? (r.wshown || '') : (r.weight || '')) + '"><select id="wunit" aria-label="Weight unit"><option value="lb"' + (r.wunit === 'kg' ? '' : ' selected') + '>lb</option><option value="kg"' + (r.wunit === 'kg' ? ' selected' : '') + '>kg</option></select></span></label></div></div>' +
     '<div class="sec"><h3>How picky is ' + d + ' about food and treats?</h3><div class="stack">' +
     btn('fussy', 'Eats anything', 'Eats anything', 'opt left') + btn('fussy', 'A little picky', 'A little picky', 'opt left') + btn('fussy', 'Very picky', 'Very picky', 'opt left') + '</div></div>' +
-    '<div class="sec"><h3>Is ' + d + ' allergic to chicken?</h3><div class="grid2">' + btn('chicken', 'No', 'No') + btn('chicken', 'Yes', 'Yes') + '</div>' +
-    '<h3 style="margin-top:14px">Any health condition or medication? Pregnant or nursing counts too.</h3><div class="grid2">' + btn('health', 'No', 'No') + btn('health', 'Yes', 'Yes') + '</div>' +
-    (r.health === 'Yes' ? '<label class="f">Tell us briefly<textarea id="other" maxlength="500" placeholder="e.g. on allergy meds, sensitive stomach">' + esc(r.other || '') + '</textarea></label>' : '') + '</div>' +
+    '<div class="sec"><h3>Any food allergies?</h3><div class="grid2">' + btn('allergy', 'No', 'No') + btn('allergy', 'Yes', 'Yes') + '</div>' +
+    (r.allergy === 'Yes' ? '<div class="stack" id="alList">' + alTick('Allergic to chicken', 'Chicken') + alTick('Allergic to fish', 'Fish') + alTick('Allergic to dairy or beef', 'Dairy or beef') + alTick('Other food allergy', 'Something else') + '</div>' +
+      (al.indexOf('Other food allergy') >= 0 ? '<label class="f">Which food?<input type="text" id="alOther" maxlength="120" value="' + esc(r.alOther || '') + '"></label>' : '') : '') +
+    '<h3 style="margin-top:14px">On any medication, a vet diet or supplements?</h3><div class="grid2">' + btn('meds', 'No', 'No') + btn('meds', 'Yes', 'Yes') + '</div>' +
+    (r.meds === 'Yes' ? '<label class="f">Which ones?<textarea id="medsText" maxlength="200" placeholder="e.g. allergy pills, kidney diet, fish oil">' + esc(r.medsText || '') + '</textarea></label>' : '') +
+    '<h3 style="margin-top:14px">Any health condition? Pregnant or nursing counts too.</h3><div class="grid2">' + btn('health', 'No', 'No') + btn('health', 'Yes', 'Yes') + '</div>' +
+    (r.health === 'Yes' ? '<label class="f">Tell us briefly<textarea id="other" maxlength="500" placeholder="e.g. sensitive stomach, diabetes">' + esc(r.other || '') + '</textarea></label>' : '') + '</div>' +
     '<div class="foot"><button class="cta" id="next" data-next="you">Next</button></div>');
 }
 function chickenModal() {
@@ -301,7 +307,7 @@ function chickenModal() {
     '<p style="font-size:17px">Thank you so much for your time, and for wanting to help. We really appreciate it.</p>' +
     '<button class="cta" id="chickenOk">OK</button><button class="link" id="chickenUndo">I ticked that by mistake</button></div>';
   document.body.appendChild(m);
-  document.getElementById('chickenUndo').onclick = function () { m.remove(); S.reg.chicken = ''; S.ans.chicken = ''; S.keep = true; join(); };
+  document.getElementById('chickenUndo').onclick = function () { m.remove(); S.reg.allergies = (S.reg.allergies || []).filter(function (x) { return x !== 'Allergic to chicken'; }); S.keep = true; join(); };
   document.getElementById('chickenOk').onclick = function () { m.remove(); chickenStop(null); };
 }
 function chickenStop(btnEl) {
@@ -311,7 +317,7 @@ function chickenStop(btnEl) {
       '<p class="lead">We\'re sorry ' + esc(r.dog) + ' can\'t take part this time. Thank you for your time and for wanting to help, it means a lot. We\'ve let Roger and Ed know.</p></section>' +
       '<div class="foot"><p class="muted">Questions? ' + CONFIG.contactEmail + '</p></div>', true);
   }
-  save({ action: 'register', dog: r.dog, breed: r.breed, age: r.age, weight: r.weight, fussy: r.fussy, flags: 'Allergic to chicken', supplements: '', gender: r.gender, other: r.other, owner: '', phone: '', hh: r.hh || '', usualtime: '', sidebyside: '' }, btnEl, show);
+  save({ action: 'register', dog: r.dog, breed: r.breed, age: r.age, weight: r.weight, fussy: r.fussy, flags: 'Allergic to chicken', supplements: '', gender: r.gender, other: '', owner: '', phone: '', hh: r.hh || '', usualtime: '', sidebyside: '' }, btnEl, show);
 }
 function you() {
   paint(formTop(2, 'And you are?') +
@@ -319,10 +325,16 @@ function you() {
     '<label class="f">Phone<input type="tel" id="phone" maxlength="30" autocomplete="tel" value="' + esc(S.reg.phone || '') + '"></label>' +
     '<label class="f">Email<input type="email" id="email" maxlength="120" autocomplete="email" inputmode="email" value="' + esc(S.reg.email || '') + '"></label>' +
     '<label class="f">Home address, for the kit drop-off<input type="text" id="address" maxlength="160" autocomplete="street-address" placeholder="Street and city" value="' + esc(S.reg.address || '') + '"></label></div>' +
-    '<div class="sec"><label class="tick"><input type="checkbox" id="agree"' + (S.reg.agree ? ' checked' : '') + '>Got it. These are early samples, just for this test. Some dogs get a tummy upset with new chews. If ' + esc(S.reg.dog) + ' seems off, I\'ll stop the chews and text Roger or Ed. I can stop any time.</label></div>' +
+    '<div class="sec"><label class="tick"><input type="checkbox" id="agree"' + (S.reg.agree ? ' checked' : '') + '>' + esc(agreeText()) + '</label></div>' +
     '<div class="foot"><button class="cta" id="submitReg">Sign ' + esc(S.reg.dog) + ' up</button></div>');
 }
+var AGREE_V = 'v2-2026-12-15';
+function agreeText() { return 'Got it. These are early samples, just for this test. Some dogs get a tummy upset with new chews. If ' + (S.reg.dog || 'my dog') + ' seems off, I\'ll stop the chews and tell Roger or Ed. I can stop any time.'; }
 function registered() {
+  if (S.reviewNote) return paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);min-height:60vh;gap:16px">' + logo() +
+    '<h1 class="xl" style="margin-top:28px">Thanks, ' + esc(S.reg.dog) + '!</h1>' +
+    '<p class="lead">You mentioned an allergy, medication or health condition, so we\'ll check one thing first to keep ' + esc(S.reg.dog) + ' safe. We\'ll text you within 2 days.</p></section>' +
+    '<div class="foot"><button class="cta ghost" data-go="again">Two dogs? Sign up the other one</button></div>');
   paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);min-height:60vh;gap:16px">' + logo() +
     bowl("that's the easy part done.", "next up: the chews.") +
     '<h1 class="xl" style="margin-top:8px">Thanks, ' + esc(S.reg.dog) + '!</h1>' +
@@ -377,6 +389,7 @@ function aLeft(day) { return (day + hash(S.k)) % 2 === 0; }
 function home() {
   S.err = ''; S.ans = {};
   var d = S.data.dog, day = currentDay();
+  if (!d.picked) return notPicked();
   if (day <= total()) {
     if (doneToday() && !(day === total() && !d.finalDone)) return logged(day);
     if (doneToday()) { S.survR = 2; return survey(); }
@@ -409,22 +422,8 @@ function waitDoodle() {
 function notPicked() {
   paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);min-height:60vh;gap:16px"><div class="bar">' + logo() + '</div>' + waitDoodle() +
     '<p class="eyebrow">Not confirmed yet</p><h1 class="xl">Hang tight, ' + dog() + '.</h1>' +
-    '<p class="lead">We\'re still choosing dogs for this test, aiming for a mix of sizes and ages. If ' + dog() + ' is picked, we\'ll message you and this link becomes the daily check-in. If not, thank you for wanting to help. It means a lot.</p></section>' +
+    '<p class="lead">We\'re checking one thing before ' + dog() + ' starts. Please don\'t give any chews yet. We\'ll text you, and then this link becomes the daily check-in.</p></section>' +
     '<div class="foot"><p class="muted">Questions? ' + CONFIG.contactEmail + '</p></div>');
-}
-
-function credential() {
-  var d = S.data.dog, today = todayPT();
-  var when = d.start ? 'Day 1 is ' + shortDate(d.start) + '.' : 'Choose your start date below.';
-  var val = d.start && dayDiff(d.start, today) >= 0 ? d.start : '';
-  paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);gap:16px">' + logo() +
-    '<h1 class="xl" style="margin-top:28px">' + dog() + ' is in!</h1><p class="lead">Thank you both.<br>' + when + '<br></p></section>' +
-    '<div class="sec"><h3>' + poss(dog()) + ' daily link</h3><div class="keybox">' + esc(myLink().replace(/^https?:\/\//, '')) + '</div>' +
-    '<p class="muted">Save it. Anyone who feeds ' + dog() + ' can use it.</p></div>' +
-    '<div class="sec"><h3>Start date</h3><p>Pick the day you want to start. We\'ll text you if you miss a day.</p>' +
-    '<label class="f" for="startDate">Start date<select id="startDate"><option value="">Pick a day</option>' + startOptions(today, val) + '</select></label>' +
-    errBox() + '</div>' +
-    '<div class="foot"><button class="cta" id="setStart">' + (d.start ? 'Update start date' : 'Set start date') + '</button><button class="cta ghost" id="copy">Copy the link</button></div>');
 }
 
 function header(day) {
@@ -451,19 +450,22 @@ function dailyLog(day, late) {
   S.logDay = day; S.late = late;
   var left = aLeft(day), a = S.ans, neither = a.first === 'Neither';
   var rd0 = roundOf(day), stk = rd0.sticker;
-  var half = S.data.dog.half;
-  var side = (half ? 'Cut one ' + stk + ' A chew and one ' + stk + ' B chew in half. Keep the other halves for tomorrow. ' : 'Take one chew from ' + stk + ' A and one from ' + stk + ' B. ') + 'Put A on YOUR ' + (left ? 'left' : 'right') + ' and B on YOUR ' + (left ? 'right' : 'left') + ', as you face ' + dog() + '.';
+  var half = S.data.dog.half, rd = day > T().daysPerRound ? day - T().daysPerRound : day, cutDay = rd % 2 === 1, lastOfRound = rd === T().daysPerRound;
+  var prep = !half ? 'Take one chew from ' + stk + ' A and one from ' + stk + ' B. ' :
+    cutDay ? 'Cut one ' + stk + ' A chew and one ' + stk + ' B chew in half. Use one half of each today. ' + (lastOfRound ? 'You can throw the other halves away. ' : 'Keep the other halves in their own bags for tomorrow. ') :
+    'Use the ' + stk + ' A and ' + stk + ' B halves you kept from yesterday. ';
+  var side = prep + 'Put A on YOUR ' + (left ? 'left' : 'right') + ' and B on YOUR ' + (left ? 'right' : 'left') + ', as you face ' + dog() + '.';
   var askEaten = !eatenFor(day) || S.reask;
   paint(header(day) +
     '<div class="sec">' + (late ? '<p class="err" style="background:#fff">Logging missed day ' + day + '. <button class="link" data-go="home">Back to today</button></p>' : '') +
     '<p style="font-size:18px;font-weight:700">Hi ' + owner() + '! ' + side + '</p>' +
-    '<p class="muted" style="margin:-6px 0 0">Same time each day, before a meal, no other treats first. Don\'t coach.</p>' +
+    '<p class="muted" style="margin:-6px 0 0">Same time each day, before a meal, no other treats first. Put both down at the same time, a hand-width apart, and don\'t point or coach. Give it 2 minutes: anything not touched by then counts as not eaten.</p>' +
     '<h2 style="margin-top:4px">Which chew did ' + dog() + ' eat first?</h2>' +
-    '<p class="muted" style="margin:-8px 0 0">The first one ' + pr('he', 'she', 'they') + ' actually ate. Both at once? Pick the one ' + pr('he', 'she', 'they') + ' went to first.</p>' +
+    '<p class="muted" style="margin:-8px 0 0">The first one ' + pr('he', 'she', 'they') + ' actually ate.</p>' +
     '<div class="grid2">' + (left ? btn('first', 'A', 'A', 'tile', 'left') + btn('first', 'B', 'B', 'tile', 'right') : btn('first', 'B', 'B', 'tile', 'left') + btn('first', 'A', 'A', 'tile', 'right')) + '</div>' +
-    btn('first', 'Neither', 'Neither. Sniffed both, walked off.', 'opt dash') + (neither ? '<p class="note" style="align-self:center;margin-top:4px">it happens. we still want to know.</p>' : '') + '</div>' +
-    (neither ? '' :
-      '<div class="sec"><h3>Did ' + dog() + ' eat the second chew too?</h3><div class="grid3">' + btn('finished', 'Yep', 'Yep') + btn('finished', 'Some', 'Some') + btn('finished', 'Nope', 'Nope') + '</div></div>' +
+    '<div class="grid2">' + btn('first', "Couldn't tell", "Couldn't tell. Ate both at once.", 'opt dash') + btn('first', 'Neither', 'Neither. Sniffed both, walked off.', 'opt dash') + '</div>' + (neither ? '<p class="note" style="align-self:center;margin-top:4px">it happens. we still want to know.</p>' : '') + '</div>' +
+    (neither ? '' : (a.first === "Couldn't tell" ? '' :
+      '<div class="sec"><h3>Did ' + dog() + ' eat the second chew too?</h3><div class="grid3">' + btn('finished', 'Yep', 'Yep') + btn('finished', 'Some', 'Some') + btn('finished', 'Nope', 'Nope') + '</div><p class="muted" style="margin:0">Some = took a bite or two and left the rest.</p></div>') +
       (askEaten ? '<div class="sec"><h3>How did ' + dog() + ' eat them?</h3><div class="stack">' +
       btn('eaten', 'Straight up, like a treat', 'Straight up, like a treat', 'opt left') + btn('eaten', 'Crumbled on food', 'Crumbled on food', 'opt left') + btn('eaten', 'Hidden in something', 'Hidden in something', 'opt left') + '</div><p class="muted" style="margin:0">We only ask this once per colour.</p></div>' : '<div class="sec"><p class="muted" style="margin:0">Served: ' + esc(eatenFor(day).toLowerCase()) + '. <button class="link" data-reask="1">Changed?</button></p></div>')) +
     '<div class="sec"><label class="f" for="notes">Notes (optional)</label><textarea id="notes" maxlength="1000" placeholder="Anything off with ' + dog() + ' today? How ' + pr('he', 'she', 'they') + ' reacted, smell, texture.">' + esc(a.notes || '') + '</textarea>' +
@@ -481,15 +483,6 @@ function switchScreen() {
     '<div class="foot"><button class="cta" id="gotSwitch">Got the ' + esc(t.r2Sticker.toLowerCase()) + '-sticker bags</button></div>');
 }
 
-function stopScreen(day) {
-  var t = T();
-  function sms(n, ph) { return ph ? '<a class="cta" href="' + esc('sms:' + ph) + '">Text ' + n + '</a>' : '<span class="cta" style="opacity:.3" aria-disabled="true">Text ' + n + '</span>'; }
-  paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);gap:14px">' + logo() + '<h1 class="xl" style="margin-top:28px">Pause the chews for now.</h1>' +
-    '<p class="lead">Thanks for telling us. Please pause the chews for ' + dog() + ' until we message you. Tap to text us now.</p></section>' +
-    '<div class="sec"><div class="grid2">' + sms('Roger', t.rogerPhone) + sms('Ed', t.edPhone) + '</div>' +
-    '<p style="font-weight:700">Worried? Call your vet.</p></div>' +
-    '<div class="foot"><button class="cta ghost" data-fixprev="' + day + '">Change my answer</button><button class="cta" data-logged="' + day + '">Got it</button></div>');
-}
 function nextDogBtn() {
   if (!S.hh || S.hh.length < 2) return '';
   var o = S.hh.filter(function (d) { return d.key !== S.k && /to log$/.test(dogState(d)); })[0];
@@ -567,20 +560,20 @@ app.addEventListener('change', function (e) {
   S.err = ''; S.keep = true; thankYou();
 });
 
-function r1Answers() { return store('r1_' + S.k); }
+function r1Answers() { return (S.data && S.data.dog.r1) || store('r1_' + S.k); } // the Sheet first; this phone's copy only as a fallback
 function survey() {
   var t = T(), a = S.ans, one = S.survR === 1, needR1 = one || !r1Answers();
   function q(g) { return '<div class="grid3">' + btn(g, 'A', 'A') + btn(g, 'B', 'B') + btn(g, "Couldn't tell", 'No difference') + '</div>'; }
-  function buy(g, formula) { var w = g === 'buy' ? 'why' : 'why2', v = a[g], why = (v === 'Maybe' || v === 'No') ? '<label class="f" for="' + w + '">What would make it a yes? Or what put you off?<textarea id="' + w + '" maxlength="500">' + esc(a[w] || '') + '</textarea></label>' : ''; return '<h3 style="margin-top:8px">Would you buy ' + esc(formula) + ' chews for ' + dog() + '?</h3><div class="grid3">' + btn(g, 'Yes', 'Yes') + btn(g, 'Maybe', 'Maybe') + btn(g, 'No', 'No') + '</div>' + why; }
-  function card(n) { var st = n === 1 ? t.r1Sticker : t.r2Sticker, fm = n === 1 ? t.r1Formula : t.r2Formula; return '<div class="sec"><div class="card" style="background:' + (COLORS[st] || '#fff') + '"><span class="eyebrow" style="font-size:11px">' + esc(st) + ' sticker<br>' + esc(fm) + '</span><h3>Over the last ' + t.daysPerRound + ' days, which did ' + dog() + ' seem to like more, A or B?</h3></div>' + q(n === 1 ? 'yellow' : 'green') + buy(n === 1 ? 'buy' : 'buy2', fm) + '</div>'; }
-  paint('<section class="top" style="background:var(--blue)">' + logo() + '<h1 style="margin-top:22px">' + esc(one ? t.r1Sticker : t.r2Sticker) + ' round, done.</h1><p class="lead">' + (one ? 'That\'s ' + t.daysPerRound + ' days of ' + esc(t.r1Formula) + '. Two questions, then tomorrow you start on the ' + esc(t.r2Sticker.toLowerCase()) + ' bags.' : 'That\'s all ' + total() + ' days. Two last questions about ' + esc(t.r2Formula) + ' and you\'re finished.') + '</p></section>' +
+  function card(n) { var st = n === 1 ? t.r1Sticker : t.r2Sticker, fm = n === 1 ? t.r1Formula : t.r2Formula; return '<div class="sec"><div class="card" style="background:' + (COLORS[st] || '#fff') + '"><span class="eyebrow" style="font-size:11px">' + esc(st) + ' sticker<br>' + esc(fm) + '</span><h3>Over the last ' + t.daysPerRound + ' days, which did ' + dog() + ' seem to like more, A or B?</h3></div>' + q(n === 1 ? 'yellow' : 'green') + '</div>'; }
+  var nq = (needR1 ? 1 : 0) + (one ? 0 : 1), word = nq === 2 ? 'Two questions' : 'One question';
+  paint('<section class="top" style="background:var(--blue)">' + logo() + '<h1 style="margin-top:22px">' + esc(one ? t.r1Sticker : t.r2Sticker) + ' round, done.</h1><p class="lead">' + (one ? 'That\'s ' + t.daysPerRound + ' days of ' + esc(t.r1Formula) + '. One question, then tomorrow you start on the ' + esc(t.r2Sticker.toLowerCase()) + ' bags.' : 'That\'s all ' + total() + ' days. ' + word + ' and you\'re finished.') + '</p></section>' +
     (needR1 ? card(1) : '') + (one ? '' : card(2)) +
     (one ? '' : '<div class="sec"><label class="f" for="fnotes">Anything else? (optional)</label><textarea id="fnotes" maxlength="1000">' + esc(a.fnotes || '') + '</textarea></div>') +
     '<div class="foot">' + errBox() + '<button class="cta" id="submitFinal">' + (one ? 'Save' : 'Send') + '</button></div>');
 }
 
 function thankYou() {
-  var done = S.data.dog.emailDone || store('emailSkip_' + S.k);
+  var done = S.data.dog.emailOk || store('emailSkip_' + S.k);
   paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);gap:14px">' + logo() + '<h1 class="xl" style="margin-top:28px">Thank you, ' + dog() + '.</h1>' +
     '<p class="lead">' + total() + ' days done. We couldn\'t have done this without you both. Once every dog finishes, we\'ll tell you which recipe won.</p></section>' +
     (store('photoDone_' + S.k) ? '<div class="sec"><p class="muted" style="margin:0">Photo received. Thank you.</p></div>' : photoBlock() + (S.photo ? '<div class="foot">' + errBox() + '<button class="cta" id="submitPhoto">Send photo</button></div>' : '')) +
@@ -591,46 +584,14 @@ function thankYou() {
       '<div class="foot"><button class="cta" id="submitEmail">Keep me posted</button><button class="link" id="skipEmail">No thanks</button></div>'));
 }
 
-/* ---------- calendar reminders (.ics) ---------- */
-function startOptions(today, val) {
-  var o = '';
-  for (var i = 0; i <= 7; i++) { var d = addDays(today, i); o += '<option value="' + d + '"' + (d === val ? ' selected' : '') + '>' + niceDate(d) + (i === 0 ? ' (today)' : '') + '</option>'; }
-  return o;
-}
-function remindOptions() {
-  var o = '';
-  for (var h = 6; h <= 21; h++) { var h12 = h % 12 === 0 ? 12 : h % 12, hh = (h < 10 ? '0' : '') + h; ['00', '30'].forEach(function (m) { o += '<option value="' + hh + m + '">' + h12 + ':' + m + ' ' + (h < 12 ? 'AM' : 'PM') + '</option>'; }); }
-  return o;
-}
-function gcalLink(time) {
-  var d = S.data.dog, st = d.start.replace(/-/g, ''), h = Number(time.slice(0, 2)), m = Number(time.slice(2)), em = m + 15, eh = h + (em >= 60 ? 1 : 0);
-  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-  var end = pad(eh) + pad(em % 60);
-  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(d.name + "'s taste test (1 min)") +
-    '&dates=' + st + 'T' + time + '00/' + st + 'T' + end + '00&recur=' + encodeURIComponent('RRULE:FREQ=DAILY;COUNT=' + (total() + 5)) +
-    '&details=' + encodeURIComponent('Put A and B down, then tap which went first: ' + myLink());
-}
-var IOS_CHROME = /CriOS/.test(navigator.userAgent);
-function downloadIcs(time) {
-  S.remind = time;
-  var d = S.data.dog, t = time + '00', start = d.start.replace(/-/g, '');
-  var stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
-  var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//pawIQ//Taste Test//EN', 'BEGIN:VEVENT',
-    'UID:' + S.k + '@pawiqpets.com', 'DTSTAMP:' + stamp, 'DTSTART:' + start + 'T' + t, 'DURATION:PT15M',
-    'RRULE:FREQ=DAILY;COUNT=' + (total() + 5), 'SUMMARY:' + S.data.dog.name + "'s taste test (1 min)",
-    'DESCRIPTION:Put A and B down\\, then tap which went first: ' + myLink(), 'URL:' + myLink(),
-    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Taste test time', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
-  a.download = 'pawIQ-taste-test.ics'; document.body.appendChild(a); a.click(); a.remove();
-}
-
 /* ======================= EVENTS ======================= */
 function grabReg() {
   ['dog', 'breed', 'age', 'weight', 'owner', 'phone', 'email', 'address'].forEach(function (id) { var el = document.getElementById(id); if (el) S.reg[id] = el.value.trim(); });
   var wu = document.getElementById('wunit'), wi = document.getElementById('weight');
   if (wu && wi) { S.reg.wunit = wu.value; var wv = parseFloat(wi.value); if (wu.value === 'kg') { S.reg.wshown = wi.value.trim(); S.reg.weight = isNaN(wv) ? '' : String(Math.round(wv * 2.20462 * 10) / 10); } else { S.reg.wshown = ''; S.reg.weight = isNaN(wv) ? '' : String(wv); } }
   var ot = document.getElementById('other'); if (ot) S.reg.other = ot.value.trim();
+  var mt = document.getElementById('medsText'); if (mt) S.reg.medsText = mt.value.trim();
+  var ao = document.getElementById('alOther'); if (ao) S.reg.alOther = ao.value.trim();
   var ag = document.getElementById('agree'); if (ag) S.reg.agree = ag.checked;
   if (S.ans.fussy) S.reg.fussy = S.ans.fussy;
 }
@@ -643,9 +604,13 @@ function validate(step) {
   if (step === 'you' && !r.gender) return bad('Boy, girl or not sure? Tap one.', '[data-g=gender]');
   if (step === 'you' && (!r.age || !r.weight || !r.fussy)) return bad('Age, weight and pickiness, please.', !r.age ? '#age' : '#none', !r.weight ? '#weight' : '#none', !r.fussy ? '[data-g=fussy]' : '#none');
   if (step === 'you' && (Number(r.weight) < 1 || Number(r.weight) > 250)) return bad('Weight looks off. Check the number and the lb or kg setting.', '#weight');
-  if (step === 'you' && !r.chicken) return bad('Allergic to chicken? Tap yes or no.', '[data-g=chicken]');
-  if (step === 'you' && !r.health) return bad('Any health condition or medication? Tap yes or no.', '[data-g=health]');
-  if (step === 'you' && r.health === 'Yes' && !(r.other || '').trim()) return bad('Tell us briefly about the condition or medication.', '#other');
+  if (step === 'you' && !r.allergy) return bad('Any food allergies? Tap yes or no.', '[data-g=allergy]');
+  if (step === 'you' && r.allergy === 'Yes' && !(r.allergies || []).length) return bad('Tick the food ' + (r.dog || 'your dog') + ' is allergic to.', '#alList');
+  if (step === 'you' && (r.allergies || []).indexOf('Other food allergy') >= 0 && !(r.alOther || '').trim()) return bad('Which food?', '#alOther');
+  if (step === 'you' && !r.meds) return bad('Any medication, vet diet or supplements? Tap yes or no.', '[data-g=meds]');
+  if (step === 'you' && r.meds === 'Yes' && !(r.medsText || '').trim()) return bad('Tell us which ones.', '#medsText');
+  if (step === 'you' && !r.health) return bad('Any health condition? Tap yes or no.', '[data-g=health]');
+  if (step === 'you' && r.health === 'Yes' && !(r.other || '').trim()) return bad('Tell us briefly about the condition.', '#other');
   return '';
 }
 
@@ -656,9 +621,15 @@ document.addEventListener('click', function (e) { // preview only: wipe saved de
   location.hash = ''; location.reload();
 });
 app.addEventListener('click', function (e) {
-  var el = e.target.closest('button, a, input[data-flag]');
+  var el = e.target.closest('button, a, input[data-flag], input[data-al]');
   if (!el) return;
   S.keep = false;
+  if (el.dataset.al) { // food allergy ticks; chicken ends the sign-up (every chew has chicken)
+    grabReg(); var L = (S.reg.allergies || []).slice(), v0 = el.dataset.al;
+    if (el.checked && v0 === 'Allergic to chicken') { el.checked = false; return chickenModal(); }
+    if (el.checked) { if (L.indexOf(v0) < 0) L.push(v0); } else L = L.filter(function (x) { return x !== v0; });
+    S.reg.allergies = L; S.err = ''; S.keep = true; return join();
+  }
   if (el.dataset.flag) { // checkboxes on the checks screen
     var f = S.reg.flags, v = el.dataset.flag, none = 'Nope, none of these';
     if (el.checked && v === 'Allergic to chicken') { el.checked = false; return chickenModal(); }
@@ -666,14 +637,6 @@ app.addEventListener('click', function (e) {
     else f.splice(f.indexOf(v), 1);
     app.querySelectorAll('input[data-flag]').forEach(function (c) { c.checked = f.indexOf(c.dataset.flag) >= 0; });
     return;
-  }
-  if (false && el.dataset.hv) { // how's the dog today: tap all that apply
-    var nt = document.getElementById('notes'); if (nt) S.ans.notes = nt.value;
-    var L = (S.ans.healthList || []).slice(), v = el.dataset.hv, i = L.indexOf(v);
-    if (v === 'All good') L = i >= 0 ? [] : ['All good'];
-    else { var g = L.indexOf('All good'); if (g >= 0) L.splice(g, 1); i = L.indexOf(v); if (i >= 0) L.splice(i, 1); else L.push(v); }
-    S.ans.healthList = L; S.ans.health = L.join('; '); S.err = ''; S.keep = true;
-    return dailyLog(S.logDay, S.late);
   }
   if (el.dataset.photo === 'remove') { grabFinal(); if (S.photoUrl) URL.revokeObjectURL(S.photoUrl); S.photo = S.photoFile = S.photoUrl = null; S.photoSaved = false; S.ans.photoConsent = false; S.photoErr = ''; S.keep = true; return thankYou(); }
   if (el.dataset.g) { // single-choice buttons
@@ -686,7 +649,8 @@ app.addEventListener('click', function (e) {
     if (el.dataset.g === 'fussy') S.reg.fussy = el.dataset.v;
     if (el.dataset.g === 'gender') S.reg.gender = el.dataset.v;
     if (!S.k && el.dataset.g === 'health') S.reg.health = el.dataset.v;
-    if (!S.k && el.dataset.g === 'chicken') { S.reg.chicken = el.dataset.v; if (el.dataset.v === 'Yes') { join(); return chickenModal(); } }
+    if (!S.k && el.dataset.g === 'meds') S.reg.meds = el.dataset.v;
+    if (!S.k && el.dataset.g === 'allergy') { S.reg.allergy = el.dataset.v; if (el.dataset.v === 'No') S.reg.allergies = []; }
     if (S.data && S.logDay && !S.data.dog.finalDone && document.getElementById('submitLog')) return dailyLog(S.logDay, S.late);
     return route(true);
   }
@@ -708,7 +672,7 @@ app.addEventListener('click', function (e) {
   }
   if (el.dataset.next) {
     grabReg();
-    if (el.dataset.next === 'you' && S.reg.chicken === 'Yes') return chickenModal();
+    if (el.dataset.next === 'you' && (S.reg.allergies || []).indexOf('Allergic to chicken') >= 0) return chickenModal();
     S.err = validate(el.dataset.next);
     if (S.err) return REG[S.view]();
     S.view = el.dataset.next; return REG[S.view]();
@@ -716,22 +680,7 @@ app.addEventListener('click', function (e) {
   if (el.dataset.reask) { var nt2 = document.getElementById('notes'); if (nt2) S.ans.notes = nt2.value; S.reask = true; S.keep = true; return dailyLog(S.logDay, S.late); }
   if (el.dataset.late) { S.ans = {}; S.err = ''; return dailyLog(Number(el.dataset.late), true); }
   if (el.dataset.fix) { S.ans = {}; S.err = ''; return dailyLog(Number(el.dataset.fix), false); }
-  if (el.dataset.fixprev) { S.ans = JSON.parse(JSON.stringify(S.lastAns || {})); S.err = ''; return dailyLog(Number(el.dataset.fixprev), false); }
-  if (el.dataset.logged) return logged(Number(el.dataset.logged));
   if (el.id === 'gotSwitch') { store('switch_' + S.k, true); return dailyLog(currentDay(), false); }
-  if (el.id === 'copy') { (navigator.clipboard ? navigator.clipboard.writeText(myLink()) : Promise.reject()).then(function () { el.textContent = 'Copied'; }, function () { prompt('Copy this link', myLink()); }); return; }
-  if (el.id === 'setStart') {
-    var sd = document.getElementById('startDate').value, rt = (document.getElementById('remindTime') || {}).value || '', td = todayPT();
-    if (!sd) { S.err = 'Pick your start date first.'; return credential(); }
-    if (dayDiff(sd, td) < 0) { S.err = 'The start date can\'t be in the past.'; return credential(); }
-    if (dayDiff(sd, td) > 7) { S.err = 'Pick a day within the next 7 days.'; return credential(); }
-    return save({ action: 'start', k: S.k, start: sd }, el, function () {
-      S.data.dog.start = sd; S.err = '';
-      if (rt) downloadIcs(rt);
-      if (dayDiff(sd, td) === 0) return home();
-      credential();
-    });
-  }
 
   if (el.id === 'submitReg') {
     grabReg();
@@ -740,15 +689,20 @@ app.addEventListener('click', function (e) {
     if (!S.reg.address) { S.err = 'Your home address, please, so we can drop off the kit.'; S.bad = ['#address']; return you(); }
     if (!S.reg.agree) { S.err = 'Tick the box to say you got it.'; S.bad = ['#agree']; return you(); }
     var r = S.reg;
-    return save({ action: 'register', dog: r.dog, breed: r.breed, age: r.age, weight: r.weight, fussy: r.fussy, flags: r.health === 'Yes' ? 'Health condition or medication' : 'Nope, none of these', supplements: '', gender: r.gender, other: r.other || '', owner: r.owner, phone: r.phone, email: r.email, address: r.address, city: '', hh: r.hh || '', usualtime: '', sidebyside: '', referrer: REF }, el, function (res) { S.reviewNote = res.status === 'Needs review'; if (!S.hhKey && res.key) S.hhKey = res.key; S.regCount = (S.regCount || 0) + 1; S.view = 'registered'; registered(); });
+    var fl = (r.allergy === 'Yes' ? (r.allergies || []) : []).slice();
+    if (r.meds === 'Yes') fl.push('On medication, vet diet or supplements');
+    if (r.health === 'Yes') fl.push('Health condition, pregnant or nursing');
+    var other = [r.alOther ? 'Other allergy: ' + r.alOther : '', r.other || ''].filter(Boolean).join(' | ');
+    return save({ action: 'register', dog: r.dog, breed: r.breed, age: r.age, weight: r.weight, fussy: r.fussy, flags: fl.length ? fl.join('; ') : 'Nope, none of these', supplements: r.meds === 'Yes' ? r.medsText || '' : '', gender: r.gender, other: other, owner: r.owner, phone: r.phone, email: r.email, address: r.address, city: '', hh: r.hh || '', usualtime: '', sidebyside: '', referrer: REF, agree: true, agreeVersion: AGREE_V, agreeText: agreeText() }, el, function (res) { S.reviewNote = res.status === 'Needs review'; if (!S.hhKey && res.key) S.hhKey = res.key; S.regCount = (S.regCount || 0) + 1; S.view = 'registered'; registered(); });
   }
   if (el.id === 'submitLog') {
     var a = S.ans; a.notes = document.getElementById('notes').value;
     var neither = a.first === 'Neither', day = S.logDay, rd = roundOf(day), eaten = a.eaten || eatenFor(day);
     if (!a.first) { S.err = 'Tap which chew ' + S.data.dog.name + ' ate first.'; S.keep = true; return dailyLog(day, S.late); }
-    if (!neither && (!a.finished || !eaten)) { S.err = 'Answer the questions above. Notes are optional.'; S.keep = true; return dailyLog(day, S.late); }
+    var both = a.first === "Couldn't tell";
+    if (!neither && ((!both && !a.finished) || !eaten)) { S.err = 'Answer the questions above. Notes are optional.'; S.keep = true; return dailyLog(day, S.late); }
     return save({ action: 'log', k: S.k, day: day, sticker: rd.sticker, side: aLeft(day) ? 'Left' : 'Right', first: a.first,
-      finished: neither ? 'n/a' : a.finished, eaten: neither ? 'n/a' : eaten, health: '', notes: a.notes, late: S.late }, el, function () {
+      finished: neither || both ? 'n/a' : a.finished, eaten: neither ? 'n/a' : eaten, health: '', notes: a.notes, late: S.late }, el, function () {
       if (!neither && a.eaten) store('eaten_' + S.k + '_' + rd.sticker, a.eaten);
       S.reask = false;
       if (!S.data.dog.start) { S.data.dog.start = todayPT(); apiPost({ action: 'start', k: S.k, start: S.data.dog.start }).catch(function () {}); }
@@ -764,16 +718,16 @@ app.addEventListener('click', function (e) {
   if (el.id === 'submitFinal') {
     var s = S.ans; grabFinal();
     if (S.survR === 1) {
-      if (!s.yellow || !s.buy) { S.err = 'Please answer both questions.'; S.keep = true; return survey(); }
-      store('r1_' + S.k, { yellow: s.yellow, buy: s.buy, why: s.buy === 'Yes' ? '' : s.why || '' }); S.ans = {}; S.survR = 0;
-      return doneToday() ? logged(lastLogged()) : home();
+      if (!s.yellow) { S.err = 'Please tap A, B or No difference.'; S.keep = true; return survey(); }
+      var y1 = s.yellow;
+      return save({ action: 'final', round: 1, k: S.k, yellow: y1 }, el, function () {
+        store('r1_' + S.k, { yellow: y1 }); S.data.dog.r1 = { yellow: y1 }; S.ans = {}; S.survR = 0;
+        return doneToday() ? logged(lastLogged()) : home();
+      });
     }
-    var r1 = r1Answers(); if (r1) { s.yellow = s.yellow || r1.yellow; s.buy = s.buy || r1.buy; s.why = s.why || r1.why; }
-    if (!s.yellow || !s.green || !s.buy || !s.buy2) { S.err = 'Please answer every question above.'; S.keep = true; return survey(); }
-    var sendFinal = function () {
-      save({ action: 'final', k: S.k, yellow: s.yellow, green: s.green, buy: s.buy, buy2: s.buy2, why: (s.buy === 'Yes' ? '' : s.why || ''), why2: (s.buy2 === 'Yes' ? '' : s.why2 || ''), problems: '', notes: s.fnotes }, el, function () { S.data.dog.finalDone = true; S.ans = {}; thankYou(); });
-    };
-    return sendFinal();
+    var r1 = r1Answers(); if (r1) s.yellow = s.yellow || r1.yellow;
+    if (!s.yellow || !s.green) { S.err = 'Please answer every question above.'; S.keep = true; return survey(); }
+    return save({ action: 'final', round: 2, k: S.k, yellow: s.yellow, green: s.green, problems: '', notes: s.fnotes }, el, function () { S.data.dog.finalDone = true; S.ans = {}; thankYou(); });
   }
   if (el.id === 'submitPhoto') {
     grabFinal();
@@ -795,7 +749,7 @@ app.addEventListener('click', function (e) {
     var em = document.getElementById('email').value.trim(), ok = document.getElementById('consent').checked;
     if (!ok) { S.err = 'Tick the box if you want the emails. Or tap No thanks.'; S.keep = true; return thankYou(); }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { S.err = 'That email looks off.'; S.keep = true; return thankYou(); }
-    return save({ action: 'email', k: S.k, email: em, consent: true }, el, function () { S.data.dog.emailDone = true; S.err = ''; thankYou(); });
+    return save({ action: 'email', k: S.k, email: em, consent: true }, el, function () { S.data.dog.emailOk = true; S.err = ''; thankYou(); });
   }
   if (el.id === 'skipEmail') { store('emailSkip_' + S.k, true); return thankYou(); }
 });
