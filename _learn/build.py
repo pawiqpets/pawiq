@@ -22,7 +22,7 @@ SITE = "https://www.pawiqpets.com"
 EDIT_NOTE_POSTS = None
 EDIT_NOTE = '<p class="edit-note">Educational information, not veterinary advice. Spot an error? Email <a href="mailto:info@pawiqpets.com">info@pawiqpets.com</a>.<br><a href="/pages/editorial-policy">How we write Learn</a></p>'
 LOGO = "/assets/learn/logo-charcoal.svg"
-CSS_HREF = "/assets/learn/learn.css?v=17"
+CSS_HREF = "/assets/learn/learn.css?v=18"
 ORG_ID = SITE + "/#organization"
 HUBS = ["Gut health", "Skin and coat", "Joints and mobility", "Calm and behavior", "Senior and life stages",
         "Food and safety", "Labels and ingredients", "Daily routines", "Seasonal care"]
@@ -131,6 +131,14 @@ def srcset(p):
         return ""
     parts.append("%s %dw" % (p["hero_img"], 1600))
     return ' srcset="%s"' % ", ".join(parts)
+
+
+def card_srcset(p):
+    """480 and 800 px copies for Learn cards, so phones load the small one (outside audit #23, Dec 15, 2026)."""
+    if not p.get("local_img"):
+        return ""
+    parts = ["%s/assets/learn/img/%s-%d.jpg %dw" % (SITE, p["handle"], w, w) for w in (480, 800) if os.path.exists(os.path.join(ROOT, "assets", "learn", "img", "%s-%d.jpg" % (p["handle"], w)))]
+    return (' srcset="%s" sizes="(max-width: 700px) 92vw, 360px"' % ", ".join(parts)) if len(parts) == 2 else ""
 
 
 def card_img(p):
@@ -248,6 +256,11 @@ def render_post(p, date, review_html="", others=()):
     tool_html = ('<p class="related-tool"><strong>Free tool:</strong> <a href="%s">%s</a>. %s</p>\n' % (tl[0], tl[1], tl[2])) if tl else ""
     reviewed = p.get("updated") or date
     date_label = fmt_date(reviewed) if reviewed else "Draft, not published"
+    # Answer first (outside audit #18, Roger Dec 15, 2026): the post's opening answer paragraph sits above the hero photo.
+    lead = ""
+    m = re.match(r"\s*(<p\b.*?</p>)", body, re.S)
+    if m:
+        lead, body = m.group(1), body[m.end():].lstrip()
     return head(p["mtitle"], p["mdesc"], p["url"], "article", p["hero_img"], extra) + f"""<main>
 <div class="wrap">
 <p class="crumb"><a href="/">Home</a> / <a href="/blogs/learn">Learn</a></p>
@@ -255,6 +268,7 @@ def render_post(p, date, review_html="", others=()):
 <p class="standfirst">{e(p["standfirst"])}</p>
 <p class="meta">Written by the pawIQ team · {("Last updated <time datetime=\"%s\">%s</time>" % (reviewed, date_label)) if reviewed else date_label} · {p["mins"]} min read</p>
 </div>
+{('<div class="wrap post lead-answer">' + lead + '</div>') if lead else ''}
 <figure class="hero"><img src="{e(p["hero_img"])}"{srcset(p)} sizes="(max-width: 1100px) 100vw, 1100px" alt="{e(p["alt"])}" width="1600" height="1067" fetchpriority="high"><figcaption>{credit}</figcaption></figure>
 <article class="wrap post">
 {body}
@@ -292,14 +306,14 @@ def more_block(others):
     if not picks:
         return '<section class="wrap more"><h2>More from Learn.</h2><p><a href="/blogs/learn">Browse all Learn articles</a></p></section>\n'
     cards = "\n".join(f"""<li class="card"><a href="/blogs/learn/{p["handle"]}">
-<img src="{e(card_img(p))}" alt="{e(p["alt"])}" width="800" height="533" loading="lazy">
+<img src="{e(card_img(p))}"{card_srcset(p)} alt="{e(p["alt"])}" width="800" height="533" loading="lazy">
 <span class="card-title">{e(p["title"])}</span></a></li>""" for p, _ in picks)
     return f'<section class="wrap wide more"><h2>More from Learn.</h2><ul class="cards">\n{cards}\n</ul><p><a href="/blogs/learn">Browse all Learn articles</a></p></section>\n'
 
 
 def card(p, d):
     return f"""<li class="card"><a href="/blogs/learn/{p["handle"]}">
-<img src="{e(card_img(p))}" alt="{e(p["alt"])}" width="800" height="533" loading="lazy">
+<img src="{e(card_img(p))}"{card_srcset(p)} alt="{e(p["alt"])}" width="800" height="533" loading="lazy">
 <span class="card-meta">{fmt_date(d)} · {p["mins"]} min read</span>
 <span class="card-title">{e(p["title"])}</span>
 <span class="card-sf">{e(p["standfirst"])}</span></a></li>"""
@@ -480,6 +494,17 @@ def seo_lint(posts):
         if "learn-sources" not in p["body"]: print("WARN no sources block:", h)
 
 
+def update_llms(posts):
+    """llms.txt Learn list, rebuilt from the registry so titles never go stale (outside audit #22, Dec 15, 2026)."""
+    path = os.path.join(ROOT, "llms.txt")
+    s = open(path, encoding="utf-8").read()
+    head_line = "- [Learn index](%s/blogs/learn)\n" % SITE
+    i = s.index(head_line) + len(head_line)
+    j = s.index("\n## ", i)
+    lines = ["- [%s](%s): %s" % (p["title"], p["url"], re.sub(r"\s+", " ", p["standfirst"]).strip()) for p, d in sorted(posts, key=lambda x: x[1])]
+    open(path, "w", encoding="utf-8").write(s[:i] + "\n".join(lines) + "\n" + s[j:])
+
+
 def update_home(posts):
     """Homepage: the 3 newest Learn guides as plain links between the LATEST markers (internal links for crawling)."""
     path = os.path.join(ROOT, "index.html")
@@ -509,6 +534,7 @@ def main():
     update_sitemap(posts)
     update_feed(posts)
     update_home(posts)
+    update_llms(posts)
     link_report(posts)
     seo_lint(posts)
     for src, out, url_path, title, desc, h1, cls in PAGES:

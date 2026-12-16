@@ -18,11 +18,5 @@
       "@type": "Country",
       "name": "United States"
     }
-  ],
-  "offers": {
-    "@type": "Offer",
-    "availability": "https://schema.org/PreOrder",
-    "priceCurrency": "USD",
-    "url": "https://www.pawiqpets.com/"
-  }
+  ]
 }
