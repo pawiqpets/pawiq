@@ -328,12 +328,12 @@ function you() {
     '<div class="sec"><label class="tick"><input type="checkbox" id="agree"' + (S.reg.agree ? ' checked' : '') + '>' + esc(agreeText()) + '</label></div>' +
     '<div class="foot"><button class="cta" id="submitReg">Sign ' + esc(S.reg.dog) + ' up</button></div>');
 }
-var AGREE_V = 'v2-2026-12-15';
-function agreeText() { return 'Got it. These are early samples, just for this test. Some dogs get a tummy upset with new chews. If ' + (S.reg.dog || 'my dog') + ' seems off, I\'ll stop the chews and tell Roger or Ed. I can stop any time.'; }
+var AGREE_V = 'v3-2026-12-16';
+function agreeText() { return 'Got it. These are early samples, just for this test. Some dogs get a tummy upset with new chews. If ' + (S.reg.dog || 'my dog') + ' seems off, I\'ll stop the chews and call Roger or Ed. I can stop any time.'; }
 function registered() {
   if (S.reviewNote) return paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);min-height:60vh;gap:16px">' + logo() +
     '<h1 class="xl" style="margin-top:28px">Thanks, ' + esc(S.reg.dog) + '!</h1>' +
-    '<p class="lead">You mentioned an allergy, medication or health condition, so we\'ll check one thing first to keep ' + esc(S.reg.dog) + ' safe. We\'ll text you within 2 days.</p></section>' +
+    '<p class="lead">You mentioned an allergy, medication or health condition, so we\'ll follow up with you shortly for more details before we move forward.</p></section>' +
     '<div class="foot"><button class="cta ghost" data-go="again">Two dogs? Sign up the other one</button></div>');
   paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);min-height:60vh;gap:16px">' + logo() +
     bowl("that's the easy part done.", "next up: the chews.") +
@@ -422,7 +422,7 @@ function waitDoodle() {
 function notPicked() {
   paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);min-height:60vh;gap:16px"><div class="bar">' + logo() + '</div>' + waitDoodle() +
     '<p class="eyebrow">Not confirmed yet</p><h1 class="xl">Hang tight, ' + dog() + '.</h1>' +
-    '<p class="lead">We\'re checking one thing before ' + dog() + ' starts. Please don\'t give any chews yet. We\'ll text you, and then this link becomes the daily check-in.</p></section>' +
+    '<p class="lead">We\'ll follow up with you shortly for more details before ' + dog() + ' starts. Please don\'t give any chews yet. Once we move forward, this link becomes the daily check-in.</p></section>' +
     '<div class="foot"><p class="muted">Questions? ' + CONFIG.contactEmail + '</p></div>');
 }
 
@@ -459,7 +459,7 @@ function dailyLog(day, late) {
   paint(header(day) +
     '<div class="sec">' + (late ? '<p class="err" style="background:#fff">Logging missed day ' + day + '. <button class="link" data-go="home">Back to today</button></p>' : '') +
     '<p style="font-size:18px;font-weight:700">Hi ' + owner() + '! ' + side + '</p>' +
-    '<p class="muted" style="margin:-6px 0 0">Same time each day, before a meal, no other treats first. Put both down at the same time, a hand-width apart, and don\'t point or coach. Give it 2 minutes: anything not touched by then counts as not eaten.</p>' +
+    '<p class="muted" style="margin:-6px 0 0">Same time each day, before a meal, no other treats first. Put both down at the same time, about a foot (30 cm) apart, and don\'t point or coach. Give it 2 minutes: anything not touched by then counts as not eaten.</p>' +
     '<h2 style="margin-top:4px">Which chew did ' + dog() + ' eat first?</h2>' +
     '<p class="muted" style="margin:-8px 0 0">The first one ' + pr('he', 'she', 'they') + ' actually ate.</p>' +
     '<div class="grid2">' + (left ? btn('first', 'A', 'A', 'tile', 'left') + btn('first', 'B', 'B', 'tile', 'right') : btn('first', 'B', 'B', 'tile', 'left') + btn('first', 'A', 'A', 'tile', 'right')) + '</div>' +
@@ -469,7 +469,7 @@ function dailyLog(day, late) {
       (askEaten ? '<div class="sec"><h3>How did ' + dog() + ' eat them?</h3><div class="stack">' +
       btn('eaten', 'Straight up, like a treat', 'Straight up, like a treat', 'opt left') + btn('eaten', 'Crumbled on food', 'Crumbled on food', 'opt left') + btn('eaten', 'Hidden in something', 'Hidden in something', 'opt left') + '</div><p class="muted" style="margin:0">We only ask this once per colour.</p></div>' : '<div class="sec"><p class="muted" style="margin:0">Served: ' + esc(eatenFor(day).toLowerCase()) + '. <button class="link" data-reask="1">Changed?</button></p></div>')) +
     '<div class="sec"><label class="f" for="notes">Notes (optional)</label><textarea id="notes" maxlength="1000" placeholder="Anything off with ' + dog() + ' today? How ' + pr('he', 'she', 'they') + ' reacted, smell, texture.">' + esc(a.notes || '') + '</textarea>' +
-    '<p class="muted" style="margin:0">If anything seems off, stop the chews and text Roger or Ed.</p></div>' +
+    '<p class="muted" style="margin:0">If anything seems off, stop the chews and call Roger or Ed.</p></div>' +
     '<div class="foot">' + errBox() + '<button class="cta" id="submitLog">Done</button>' + (late ? '' : lateLink(day)) + '</div>');
 }
 
