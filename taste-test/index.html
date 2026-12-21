@@ -238,11 +238,17 @@ function apiPost(p) {
 function save(p, btnEl, then) {
   S.err = '';
   if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Saving…'; }
+  var MSG = { // answers the server refuses on purpose (round 2 #69, #70) get a plain reason, not "check your signal"
+    one_per_day: "Today's check-in is already saved. Come back tomorrow for the next day.",
+    days_missing: "A day's check-in is missing, so this question isn't open yet. Reload the page.",
+    bad_day: 'This page is out of date. Reload it and try again.', bad_sticker: 'This page is out of date. Reload it and try again.',
+    unknown: "We're still checking a few things before this dog starts. We'll be in touch."
+  };
   apiPost(p).then(function (r) {
-    if (!r || !r.ok) throw new Error(r && r.error);
+    if (!r || !r.ok) { var er = new Error(r && r.error); er.code = r && r.error; throw er; }
     then(r);
-  }).catch(function () {
-    S.err = "That didn't save. Check your signal and tap again. Your answers are still here.";
+  }).catch(function (e) {
+    S.err = (e && MSG[e.code]) || "That didn't save. Check your signal and tap again. Your answers are still here.";
     S.keep = true; route();
   });
 }
@@ -385,7 +391,7 @@ function owner() { return esc(S.data.dog.owner || 'there'); }
 function total() { return T().daysPerRound * 2; }
 function roundOf(day) { var r1 = day <= T().daysPerRound; return { sticker: r1 ? T().r1Sticker : T().r2Sticker, formula: r1 ? T().r1Formula : T().r2Formula }; }
 /* Days count what was actually logged, not the calendar: Day N is the Nth day the dog gets chews.
-   A skipped day just moves everything back one, so every dog still gets all 5 days of each flavour. */
+   A skipped day just moves everything back one, so every dog still gets all the days of each colour. */
 function lastLogged() { var L = S.data.logged; return L.length ? Math.max.apply(null, L) : 0; }
 function doneToday() { return S.data.dog.lastDate === todayPT(); }
 function currentDay() { return doneToday() ? lastLogged() : lastLogged() + 1; } // Day 1 is the first day they log; no start date to set
@@ -449,9 +455,6 @@ function dots(day) {
   }
   return '<div class="dots" aria-label="' + S.data.logged.length + ' of ' + n + ' days logged">' + h + '</div>';
 }
-function lateLink(day) {
-  return '';
-}
 
 function dailyLog(day, late) {
   S.logDay = day; S.late = late;
@@ -477,7 +480,7 @@ function dailyLog(day, late) {
       btn('eaten', 'Straight up, like a treat', 'Straight up, like a treat', 'opt left') + btn('eaten', 'Crumbled on food', 'Crumbled on food', 'opt left') + btn('eaten', 'Hidden in something', 'Hidden in something', 'opt left') + '</div><p class="muted" style="margin:0">We only ask this once per colour.</p></div>' : '<div class="sec"><p class="muted" style="margin:0">Served: ' + esc(eatenFor(day).toLowerCase()) + '. <button class="link" data-reask="1">Changed?</button></p></div>')) +
     '<div class="sec"><label class="f" for="notes">Notes (optional)</label><textarea id="notes" maxlength="1000" placeholder="Anything off with ' + dog() + ' today? How ' + pr('he', 'she', 'they') + ' reacted, smell, texture.">' + esc(a.notes || '') + '</textarea>' +
     '<p class="muted" style="margin:0">If anything seems off, stop the chews and call Roger or Ed.</p></div>' +
-    '<div class="foot">' + errBox() + '<button class="cta" id="submitLog">Done</button>' + (late ? '' : lateLink(day)) + '</div>');
+    '<div class="foot">' + errBox() + '<button class="cta" id="submitLog">Done</button>' + '</div>');
 }
 
 function switchScreen() {
@@ -502,7 +505,7 @@ function logged(day) {
   paintFull(COLORS[roundOf(day).sticker] || '#5EC6FF', '<section class="top" style="background:' + (COLORS[roundOf(day).sticker] || 'var(--blue)') + ';min-height:40vh;gap:6px;padding-bottom:96px"><div class="bar">' + logo() + '</div>' +
     (S.hh && S.hh.length > 1 ? '<span class="dogchip">' + dog() + '</span>' : '') + bowl(L[0], L[1]) + '<h1 class="xl" style="margin-top:0">Day ' + day + ', done.</h1>' +
     '<p class="lead">' + (last ? 'That\'s every day done, ' + dog() + '. Two last questions and you\'re finished.' : day === T().daysPerRound ? 'That\'s the ' + esc(T().r1Sticker.toLowerCase()) + ' bags done. Tomorrow you switch to ' + esc(T().r2Sticker.toLowerCase()) + '.' : 'Thanks, ' + dog() + '. Same time tomorrow.') + '</p></section>' +
-    '<div class="foot">' + (last && !S.data.dog.finalDone ? '<button class="cta" data-go="survey">Answer the last questions</button>' : '') + nextDogBtn() + lateLink(currentDay()) + '<button class="link" data-fix="' + day + '">Oops, fix today\'s answer</button></div>');
+    '<div class="foot">' + (last && !S.data.dog.finalDone ? '<button class="cta" data-go="survey">Answer the last questions</button>' : '') + nextDogBtn() + '<button class="link" data-fix="' + day + '">Oops, fix today\'s answer</button></div>');
 }
 
 var PHOTO_CONSENT_V = 'v1-2026-11-05';
