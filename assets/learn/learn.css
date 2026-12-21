@@ -12,13 +12,13 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .logo{display:block;line-height:0}
 .logo:hover{background:none}
 .logo img{height:32px;width:auto}
-.head-link{font-size:15px;font-weight:500;white-space:nowrap}
+.head-link{font-size:15px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
 .wrap{max-width:var(--measure);margin:0 auto;padding:0 16px}
 .wrap.wide{max-width:1100px}
 .crumb{font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin:24px 0 12px}
 .crumb a{text-decoration:none}
 h1,h2,h3{font-family:Thunder,Impact,sans-serif;font-weight:800;line-height:1.02;letter-spacing:.3px;margin:0}
-h1{font-size:clamp(44px,9vw,72px);margin-bottom:16px}
+h1{font-size:clamp(42px,9vw,72px);line-height:1.04;margin-bottom:16px;text-wrap:balance}
 main.wrap.wide h1{margin-top:32px}
 .standfirst{font-size:21px;line-height:1.5;color:var(--muted);margin:0 0 16px}
 .meta{font-size:14px;color:var(--muted);margin-bottom:28px}
@@ -51,24 +51,26 @@ main.wrap.wide h1{margin-top:32px}
 .card a:hover{background:none}
 .card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);display:block;background:#e9e9e2}
 .card-meta{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
-.card-title{display:block;font-family:Thunder,Impact,sans-serif;font-weight:800;font-size:34px;line-height:1.04}
+.card-title{display:block;font-family:Thunder,Impact,sans-serif;font-weight:800;font-size:34px;line-height:1.04;text-wrap:balance}
 .card a:hover .card-title{text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px}
 .card-sf{display:block;color:var(--muted);margin-top:8px;font-size:17px;line-height:1.5}
-.site-foot{margin-top:72px;border-top:1px solid var(--line);padding:28px 16px 40px;text-align:center;font-size:14px;color:var(--muted)}
+.site-foot{margin-top:72px;border-top:1px solid var(--line);padding:20px 16px 32px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px}
+.site-foot a{display:inline-flex;align-items:center;min-height:44px}
 .site-foot a{color:var(--muted)}
-@media (max-width:600px){body{font-size:17px}.standfirst{font-size:19px}.post h2{margin-top:44px}.logo img{height:28px}}
-.more{margin-top:56px;padding-top:32px;border-top:1px solid rgba(0,8,11,.12)}
-.more h2{margin-top:0}
-.more .cards{margin-top:20px}
+@media (max-width:600px){body{font-size:17px}.standfirst{font-size:19px}.post h2{margin-top:44px}.logo img{height:28px}.card-title{font-size:32px;line-height:1.08}}
+section.more{margin-top:56px;padding-top:32px;border-top:1px solid rgba(0,8,11,.12)}
+section.more h2{margin-top:0}
+section.more .cards{margin-top:20px}
 
 .edit-note{margin:56px auto 0;text-align:center;font-size:13px;line-height:1.7;width:100%}
 .edit-note a{color:var(--muted)}
 .post .edit-note{margin-top:72px}
 
 .post.quiet{font-size:16px;line-height:1.6}
-.post.quiet h1{font-family:Satoshi,system-ui,sans-serif;font-weight:700;font-size:24px;line-height:1.3;letter-spacing:0;margin:40px 0 16px}
-.post.quiet h2{font-family:Satoshi,system-ui,sans-serif;font-weight:700;font-size:17px;line-height:1.4;letter-spacing:0;margin:28px 0 6px}
-.post h2,.post h3{text-wrap:pretty}
+.post.quiet h1{font-size:44px;line-height:1.05;margin:40px 0 16px}
+.post.quiet h2{font-family:Satoshi,system-ui,sans-serif;font-weight:700;font-size:21px;line-height:1.3;letter-spacing:0;margin:32px 0 8px}
+@media (min-width:700px){.post.quiet h1{font-size:56px}}
+.post h2,.post h3{text-wrap:balance}
 .post sup::before{content:'\2060'}
 .post sup{font-size:.6em;line-height:0;vertical-align:super;margin-left:1px}
 .post table caption{caption-side:top;text-align:left;background:var(--ink);color:var(--cream);padding:18px 14px 10px;font-family:Thunder,Impact,sans-serif;font-weight:800;font-size:clamp(23px,6vw,26px);line-height:1.05;letter-spacing:.4px;text-wrap:balance;border-radius:var(--r) var(--r) 0 0}
@@ -81,22 +83,25 @@ main.wrap.wide h1{margin-top:32px}
 
 /* Phone tables: keep a real table. Compact type, tight columns, a soft edge shows there is more to swipe. */
 .table-wrap{position:relative}
+.swipe-hint{display:none;font-size:13px;color:var(--muted);margin:-20px 0 24px}
 @media (max-width:600px){
   .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .post table{font-size:14px;line-height:1.4;min-width:0}
+  .table-wrap{margin:16px 0 28px}
+  .post table{font-size:15px;line-height:1.45;min-width:0}
   .post table.wide{min-width:460px}
-  .post th,.post td{padding:9px 8px}
+  .post th,.post td{padding:10px 9px}
   .post table.wide caption{padding-right:calc(460px - 100vw + 46px)}
-  .post table.wide tbody th[scope=row],.post table.wide thead th:first-child{width:1%}
-  .table-wrap.more::after{content:"";position:absolute;top:0;right:0;bottom:0;width:26px;pointer-events:none;background:linear-gradient(to left,rgba(0,8,11,.16),rgba(0,8,11,0))}
+  .post table.wide tbody th[scope=row],.post table.wide thead th:first-child{min-width:94px}
+  .table-wrap.has-more::after{content:"";position:absolute;top:0;right:0;bottom:0;width:20px;pointer-events:none;background:linear-gradient(to left,rgba(0,8,11,.14),rgba(0,8,11,0))}
+  .table-wrap.has-more + .swipe-hint{display:block}
 }
 
 /* Tools (calculators) */
-.calc { display: grid; gap: 8px; max-width: 420px; margin: 18px 0; }
+.calc { display: grid; gap: 8px; width: 100%; max-width: 480px; margin: 18px 0 16px; }
 .calc label { font-weight: 600; font-size: 15px; }
-.calc input { font: inherit; padding: 10px 12px; border: 1px solid #b9b9b0; border-radius: 4px; background: #fff; color: inherit; width: 100%; box-sizing: border-box; }
-.calc button { font: inherit; font-weight: 600; margin-top: 6px; padding: 11px 16px; border: 0; border-radius: 4px; background: #00080B; color: #fff; cursor: pointer; }
-.calc-out { font-size: 18px; line-height: 1.4; background: #fff; border: 1px solid #d8d8cf; border-radius: 4px; padding: 14px 16px; max-width: 520px; min-height: 5.6em; box-sizing: border-box; }
+.calc input { font: inherit; min-height: 48px; padding: 10px 12px; border: 1px solid #b9b9b0; border-radius: 4px; background: #fff; color: inherit; width: 100%; box-sizing: border-box; }
+.calc button { font: inherit; font-weight: 600; margin-top: 6px; min-height: 48px; padding: 11px 16px; border: 0; border-radius: 4px; background: #00080B; color: #fff; cursor: pointer; }
+.calc-out { font-size: 18px; line-height: 1.4; background: #fff; border: 1px solid #d8d8cf; border-radius: 4px; padding: 14px 16px; width: 100%; max-width: 480px; min-height: 5.6em; box-sizing: border-box; }
 
 /* Checklists */
 .checklist { list-style: none; padding: 0; margin: 10px 0 22px; }
@@ -118,3 +123,9 @@ main.wrap.wide h1{margin-top:32px}
 .calc fieldset label { font-weight: 500; display: flex; gap: 8px; align-items: center; }
 .calc input[type=radio] { width: auto; margin: 0; }
 .calc [hidden] { display: none; }
+
+/* Learn index topic menu (audit round 2 #2) */
+.topic-nav{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 24px}
+.topic-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-size:15px;font-weight:500}
+.topic-nav a:hover{background:rgba(122,195,255,.2)}
+.hub{scroll-margin-top:16px}

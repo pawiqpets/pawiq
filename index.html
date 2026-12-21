@@ -75,7 +75,7 @@
   "foundingDate": "2025",
   "publishingPrinciples": "https://www.pawiqpets.com/pages/editorial-policy",
   "knowsAbout": ["dog supplements", "canine nutrition", "pet food and supplement labeling"],
-  "description": "pawIQ makes soft chew supplements for dogs, developed with a licensed veterinarian. Launching soon on Amazon in the United States.",
+  "description": "pawIQ makes Veterinarian Developed soft chew supplements for dogs. Launching soon on Amazon in the United States.",
   "contactPoint": {
     "@type": "ContactPoint",
     "contactType": "customer support",
@@ -192,14 +192,12 @@
     .wait { grid-area: wait; margin-top: 28px; --t: 18.9px; }
     .wait h2 { font-size: 22px; line-height: 1; margin: 0 0 10px; }
     .latest ul { list-style: none; margin: 0; padding: 0; }
-    .latest li + li { margin-top: 8px; }
+    .latest li + li { margin-top: 4px; }
     .latest li:nth-child(3) { display: none; }
-    .latest a, .all { position: relative; display: block; width: fit-content; font-size: 14px; line-height: 1.35; color: var(--ink); }
+    /* audit round 2 #5: real 44px links instead of invisible hit areas */
+    .latest a, .all { display: flex; align-items: center; min-height: 44px; width: fit-content; font-size: 14px; line-height: 1.35; color: var(--ink); }
     .latest a { text-decoration: underline; text-underline-offset: 3px; }
-    .latest a::before { content: ""; position: absolute; left: -4px; right: -4px; top: calc(var(--t) - 41px); bottom: -4px; }
-    .latest li + li a::before { top: -4px; bottom: calc(var(--t) - 41px); }
-    .all { margin-top: calc(66px - 2 * var(--t)); text-decoration: none; }
-    .all::before { content: ""; position: absolute; left: -4px; right: -4px; top: calc(var(--t) - 24.7px); bottom: -19.9px; }
+    .all { margin-top: 12px; text-decoration: none; }
     .all::after { content: "\2192"; content: "\2192" / ""; margin-left: 6px; }
     .follow { display: flex; align-items: center; gap: 0; margin: 20px 0 0; }
     .follow span { font-size: 15px; margin-right: 4px; }
@@ -693,7 +691,7 @@
     Object.keys(FRAMES).forEach((k) => { const im = new Image(); im.src = FRAMES[k]; if (im.decode) im.decode().catch(() => {}); });
 
     const BLINKS = 3, CLOSED_MS = 160, BETWEEN_MS = 380;
-    const RISE_DELAY_MS = 1000; /* pause after the circle is in view before his head appears */
+    const RISE_DELAY_MS = 300; /* audit round 2 #9: a short pause so the circle never sits empty */
     let risen = false, pending = false, done = false, timer = null, riseTimer = null, io = null;
     const field = document.querySelector(".field");
     const actEvents = ["pointerdown", "keydown", "wheel", "scroll", "touchstart"];

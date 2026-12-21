@@ -22,7 +22,7 @@ SITE = "https://www.pawiqpets.com"
 EDIT_NOTE_POSTS = None
 EDIT_NOTE = '<p class="edit-note">Educational information, not veterinary advice. Spot an error? Email <a href="mailto:info@pawiqpets.com">info@pawiqpets.com</a>.<br><a href="/pages/editorial-policy">How we write Learn</a></p>'
 LOGO = "/assets/learn/logo-charcoal.svg"
-CSS_HREF = "/assets/learn/learn.css?v=18"
+CSS_HREF = "/assets/learn/learn.css?v=19"
 ORG_ID = SITE + "/#organization"
 HUBS = ["Gut health", "Skin and coat", "Joints and mobility", "Calm and behavior", "Senior and life stages",
         "Food and safety", "Labels and ingredients", "Daily routines", "Seasonal care"]
@@ -192,8 +192,8 @@ document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.targ
 """
 
 
-FOOT = """<footer class="site-foot"><a href="/blogs/learn">Learn</a><span aria-hidden="true"> · </span><a href="/tools/">Tools</a><span aria-hidden="true"> · </span><a href="/">Home</a><span aria-hidden="true"> · </span><a href="/#signupBlock">Get launch updates</a><span aria-hidden="true"> · </span><a href="/policies/privacy-policy">Privacy policy</a></footer>
-<script>document.querySelectorAll(".table-wrap").forEach(function(w){function f(){w.classList.toggle("more",w.scrollWidth-w.clientWidth-w.scrollLeft>4)}f();w.addEventListener("scroll",f,{passive:true});addEventListener("resize",f)})</script>
+FOOT = """<footer class="site-foot"><a href="/blogs/learn">Learn</a><a href="/tools/">Tools</a><a href="/">Home</a><a href="/#signupBlock">Get launch updates</a><a href="/pages/editorial-policy">How we write Learn</a><a href="/policies/privacy-policy">Privacy policy</a></footer>
+<script>document.querySelectorAll(".table-wrap").forEach(function(w){function f(){w.classList.toggle("has-more",w.scrollWidth-w.clientWidth-w.scrollLeft>4)}f();w.addEventListener("scroll",f,{passive:true});addEventListener("resize",f)})</script>
 </body>
 </html>
 """
@@ -243,7 +243,7 @@ def render_post(p, date, review_html="", others=()):
     if date:
         extra = ('<meta property="article:published_time" content="%s">\n<meta property="article:modified_time" content="%s">\n' % (date, p.get("updated") or date)) + extra
     extra = ('<meta property="article:author" content="pawIQ">\n<meta property="article:section" content="Learn">\n<meta name="twitter:image" content="%s">\n' % e(p["hero_img"])) + extra
-    body = mark_wide(p["body"]).replace("<table", '<div class="table-wrap"><table').replace("</table>", "</table></div>")
+    body = mark_wide(p["body"]).replace("<table", '<div class="table-wrap"><table').replace("</table>", '</table></div><p class="swipe-hint" aria-hidden="true">Swipe the table for more</p>')
     body = re.sub(r"<p>pawIQ ", '<p class="closing">pawIQ ', body, count=1)
     # Tag the launch-list link with the post it came from, so signups can be traced to Learn.
     body = body.replace('href="https://www.pawiqpets.com/#signupBlock"', 'href="%s"' % signup_href(p["handle"]))
@@ -319,6 +319,10 @@ def card(p, d):
 <span class="card-sf">{e(p["standfirst"])}</span></a></li>"""
 
 
+def slug(h):
+    return re.sub(r"[^a-z0-9]+", "-", h.lower()).strip("-")
+
+
 def render_index(posts):
     url = SITE + "/blogs/learn"
     title = "Dog health and care guides | pawIQ Learn"
@@ -326,14 +330,17 @@ def render_index(posts):
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": "pawIQ Learn", "url": url, "description": desc,
           "publisher": {"@type": "Organization", "@id": ORG_ID, "name": "pawIQ", "url": SITE + "/"},
           "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": p["url"], "datePublished": d} for p, d in posts]}
-    # Group by hub only once a hub has 3+ posts (single-card rows look empty); the rest go under "More guides".
-    big = [h for h in HUBS if sum(1 for p, _ in posts if p.get("hub") == h) >= 3]
+    # Audit round 2 #2, #32: the product topics (Gut health, Labels and ingredients) always get their own section, first,
+    # with stable #anchors; other hubs get one once they have 3+ posts; the rest go under "More guides".
+    always = ["Gut health", "Labels and ingredients", "Skin and coat"]
+    big = [h for h in always if any(p.get("hub") == h for p, _ in posts)] + [h for h in HUBS if h not in always and sum(1 for p, _ in posts if p.get("hub") == h) >= 3]
     groups = [(h, [(p, d) for p, d in posts if p.get("hub") == h]) for h in big]
     rest = [(p, d) for p, d in posts if p.get("hub") not in big]
     if rest:
         groups.append(("More guides", rest))
     if big:
-        sections = "\n".join(f"""<section class="hub"><h2>{e(h)}.</h2><ul class="cards">
+        nav = '<nav class="topic-nav" aria-label="Topics">' + "".join(f'<a href="#{slug(h)}">{e(h)}</a>' for h, _ in groups) + "</nav>"
+        sections = nav + "\n".join(f"""<section class="hub" id="{slug(h)}"><h2>{e(h)}.</h2><ul class="cards">
 {chr(10).join(card(p, d) for p, d in items)}
 </ul></section>""" for h, items in groups)
     else:
@@ -373,11 +380,11 @@ PAGES = [
     ("privacy-policy.html", "policies/privacy-policy.html", "/policies/privacy-policy", "Privacy policy | pawIQ",
      "How pawIQ (Pawz Best Group Inc.) collects, uses and protects your personal information.", "Privacy policy.", ""),
     ("editorial-policy.html", "pages/editorial-policy.html", "/pages/editorial-policy", "How we write Learn | pawIQ",
-     "Where pawIQ Learn gets its facts, how we use AI, and how we keep guides current.", "How we write Learn.", "quiet"),
+     "Who approves pawIQ Learn articles, where the facts come from, how we use AI and how to report a correction.", "How we write Learn.", "quiet"),
     ("dog-age-calculator.html", "tools/dog-age-calculator.html", "/tools/dog-age-calculator", "Dog age calculator: dog years to human years | pawIQ",
      "Free dog years to human years calculator with a chart by age. Convert either way using the common chart or a 2020 DNA study.", "Dog age calculator.", "tool"),
-    ("dog-supplement-cost-calculator.html", "tools/dog-supplement-cost-calculator.html", "/tools/dog-supplement-cost-calculator", "Dog supplement cost per day calculator | pawIQ",
-     "Free calculator: cost per day and per month for any dog chew, treat or supplement, from the package price and label serving.", "Dog supplement cost calculator.", "tool"),
+    ("dog-supplement-cost-calculator.html", "tools/dog-supplement-cost-calculator.html", "/tools/dog-supplement-cost-calculator", "Dog supplement cost calculator, per day and month | pawIQ",
+     "Enter the package price, quantity and servings to calculate daily and monthly cost. Free, with no signup.", "Dog supplement cost calculator.", "tool"),
     ("tools-index.html", "tools/index.html", "/tools/", "Free dog calculators and checklists | pawIQ",
      "Free dog age and supplement cost calculators plus printable checklists for dog boarding and winter dog walks.", "Tools and checklists.", "tool"),
     ("dog-boarding-checklist.html", "tools/dog-boarding-checklist.html", "/tools/dog-boarding-checklist", "Dog boarding checklist: first stay, printable | pawIQ",
