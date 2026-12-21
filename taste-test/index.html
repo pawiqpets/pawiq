@@ -21,15 +21,17 @@
 html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Satoshi,"Open Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 body{min-height:100vh;min-height:100svh;overflow-x:hidden}
 #app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--paper)}
+@media (min-width:768px){html,body{background:#ECECE6!important}#app{max-width:600px;margin:32px auto;min-height:calc(100vh - 64px);border:1px solid #D8D8CF;border-radius:24px;overflow:hidden}#app>.top,#app>.sec,#app>.foot,#app>section{padding-left:40px;padding-right:40px}#app .sec>*,#app .foot>*{max-width:520px}}
 a{color:var(--ink)}
 .top{padding:20px 24px 26px;display:flex;flex-direction:column;gap:10px;border-bottom:2px solid var(--ink)}
 .bar{display:flex;justify-content:space-between;align-items:center;min-height:28px}
 .logo{height:24px;width:auto;display:block;align-self:flex-start}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:0}
-h1,h2,.display{font-family:Thunder,Satoshi,sans-serif;font-weight:700;text-transform:uppercase;line-height:.86;margin:0}
-h1{font-size:64px}
-h1.xl{font-size:76px}
-h2{font-size:38px;line-height:.9}
+h1,h2,.display{font-family:Thunder,Satoshi,sans-serif;font-weight:700;text-transform:uppercase;line-height:.98;margin:0;text-wrap:balance}
+h1{font-size:56px}
+h1.xl{font-size:66px}
+h2{font-size:34px;line-height:1.02}
+h3{text-wrap:balance}
 h3{font-size:18px;font-weight:700;margin:0}
 p{margin:0;line-height:1.5}
 .lead{font-size:18px;font-weight:500}
@@ -47,6 +49,7 @@ button{font-family:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;height:170px;border:2px solid var(--ink);border-radius:20px;background:#fff;font-family:Thunder,Satoshi,sans-serif;font-weight:700;font-size:104px;line-height:.95;padding:0}
 .tile[aria-pressed=true]{background:var(--ink);color:#fff}
 .dash{border-style:dashed;background:transparent}
+.opt.dash{min-height:72px;padding:12px 10px;font-size:15px;line-height:1.3}
 .cta{display:flex;justify-content:center;align-items:center;min-height:60px;border-radius:999px;background:var(--ink);color:#fff;font-size:17px;font-weight:700;text-decoration:none;border:0;width:100%}
 .cta[disabled]{opacity:.35;cursor:not-allowed}
 .ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
@@ -56,15 +59,18 @@ label.f{font-size:16px;font-weight:700;display:flex;flex-direction:column;gap:8p
 input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],textarea,select{font-family:inherit;font-size:17px;color:var(--ink);border:2px solid var(--ink);border-radius:14px;background:#fff;padding:14px 16px;width:100%}
 select{appearance:auto;height:56px;line-height:normal;padding-top:0;padding-bottom:0}
 textarea{resize:vertical;min-height:96px}
-input:focus,textarea:focus,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.flinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px}
+.flinks a{display:inline-flex;align-items:center;min-height:44px}
 .tick{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;font-weight:500;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:14px 16px}
 .tick input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--ink)}
-.photo-prev{display:block;width:100%;max-height:280px;object-fit:cover;border-radius:14px;border:2px solid var(--ink)}
+.photo-prev{display:block;width:100%;max-height:360px;object-fit:contain;background:#EAEAE4;padding:12px;border-radius:14px;border:2px solid var(--ink)}
 .pfile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
 .consent{border:2px solid var(--ink);border-radius:14px;background:#fff;padding:14px 16px;font-size:14px;line-height:1.5;display:flex;flex-direction:column;gap:8px}
 .consent b{font-size:12px;letter-spacing:.14em}
 .consent p{margin:0}
-.foot{margin-top:auto;padding:28px 24px 32px;display:flex;flex-direction:column;gap:8px}
+.foot{margin-top:24px;padding:4px 24px 32px;display:flex;flex-direction:column;gap:8px}
+#app.full .foot{margin-top:auto;padding-top:28px}
 .bad{border-color:#C8102E!important;background:#FFF3F3!important;box-shadow:0 0 0 3px #C8102E33}
 .badgrp{outline:3px solid #C8102E;outline-offset:4px;border-radius:16px}
 .wrow{display:flex;gap:8px}.wrow input{flex:1;min-width:0}.wrow select{width:84px;flex:none}
@@ -155,6 +161,7 @@ function paint(html, noSwitch) {
   var keep = S.keep, y = window.scrollY, bg = S.bg || '#F6F6F1';
   S.keep = false; S.bg = null;
   app.innerHTML = demoBar() + html;
+  app.classList.toggle('full', !!S.bg); // completed screens (full colour) keep the buttons at the bottom
   markBad();
   app.style.background = bg; document.body.style.background = bg; document.documentElement.style.background = bg; SHEET_BG = null;
   app.className = bg === '#F6F6F1' ? '' : 'full';
@@ -266,7 +273,7 @@ function welcome() {
     '<div class="grid2" style="margin-top:6px">' +
     '<div class="card" style="background:var(--blue)"><span class="eyebrow" style="font-size:11px">Days 1 to ' + CONFIG.daysPerRound + '<br>Blue sticker</span><span class="display" style="font-size:30px">Skin &amp; Immune</span></div>' +
     '<div class="card" style="background:var(--green)"><span class="eyebrow" style="font-size:11px">Days ' + (CONFIG.daysPerRound + 1) + ' to ' + (CONFIG.daysPerRound * 2) + '<br>Green sticker</span><span class="display" style="font-size:30px">3-in-1 Gut Health</span></div></div></section>' +
-    '<div class="foot" style="flex-direction:row;flex-wrap:wrap;gap:6px;font-size:14px"><span>Questions?</span><a href="mailto:' + CONFIG.contactEmail + '"><strong>' + CONFIG.contactEmail + '</strong></a><span>·</span><a href="#" data-go="ingredients"><strong>What\'s in the chews</strong></a></div>'
+    '<div class="foot flinks" style="flex-direction:row"><span>Questions?</span><a href="mailto:' + CONFIG.contactEmail + '"><strong>' + CONFIG.contactEmail + '</strong></a><a href="#" data-go="ingredients"><strong>What\'s in the chews</strong></a></div>'
   );
 }
 
@@ -460,7 +467,7 @@ function dailyLog(day, late) {
     '<div class="sec">' + (late ? '<p class="err" style="background:#fff">Logging missed day ' + day + '. <button class="link" data-go="home">Back to today</button></p>' : '') +
     '<p style="font-size:18px;font-weight:700">Hi ' + owner() + '! ' + side + '</p>' +
     '<p class="muted" style="margin:-6px 0 0">Same time each day, before a meal, no other treats first. Put both down at the same time, about a foot (30 cm) apart, and don\'t point or coach. Give it 2 minutes: anything not touched by then counts as not eaten.</p>' +
-    '<h2 style="margin-top:4px">Which chew did ' + dog() + ' eat first?</h2>' +
+    '<h2 style="margin-top:4px">Which did ' + dog() + ' eat first?</h2>' +
     '<p class="muted" style="margin:-8px 0 0">The first one ' + pr('he', 'she', 'they') + ' actually ate.</p>' +
     '<div class="grid2">' + (left ? btn('first', 'A', 'A', 'tile', 'left') + btn('first', 'B', 'B', 'tile', 'right') : btn('first', 'B', 'B', 'tile', 'left') + btn('first', 'A', 'A', 'tile', 'right')) + '</div>' +
     '<div class="grid2">' + btn('first', "Couldn't tell", "Couldn't tell. Ate both at once.", 'opt dash') + btn('first', 'Neither', 'Neither. Sniffed both, walked off.', 'opt dash') + '</div>' + (neither ? '<p class="note" style="align-self:center;margin-top:4px">it happens. we still want to know.</p>' : '') + '</div>' +
@@ -566,7 +573,8 @@ function survey() {
   function q(g) { return '<div class="grid3">' + btn(g, 'A', 'A') + btn(g, 'B', 'B') + btn(g, "Couldn't tell", 'No difference') + '</div>'; }
   function card(n) { var st = n === 1 ? t.r1Sticker : t.r2Sticker, fm = n === 1 ? t.r1Formula : t.r2Formula; return '<div class="sec"><div class="card" style="background:' + (COLORS[st] || '#fff') + '"><span class="eyebrow" style="font-size:11px">' + esc(st) + ' sticker<br>' + esc(fm) + '</span><h3>Over the last ' + t.daysPerRound + ' days, which did ' + dog() + ' seem to like more, A or B?</h3></div>' + q(n === 1 ? 'yellow' : 'green') + '</div>'; }
   var nq = (needR1 ? 1 : 0) + (one ? 0 : 1), word = nq === 2 ? 'Two questions' : 'One question';
-  paint('<section class="top" style="background:var(--blue)">' + logo() + '<h1 style="margin-top:22px">' + esc(one ? t.r1Sticker : t.r2Sticker) + ' round, done.</h1><p class="lead">' + (one ? 'That\'s ' + t.daysPerRound + ' days of ' + esc(t.r1Formula) + '. One question, then tomorrow you start on the ' + esc(t.r2Sticker.toLowerCase()) + ' bags.' : 'That\'s all ' + total() + ' days. ' + word + ' and you\'re finished.') + '</p></section>' +
+  var when = doneToday() ? 'tomorrow' : 'today';
+  paint('<section class="top" style="background:' + (COLORS[one ? t.r1Sticker : t.r2Sticker] || '#5EC6FF') + '">' + logo() + '<h1 style="margin-top:22px">' + esc(one ? t.r1Sticker : t.r2Sticker) + ' round, done.</h1><p class="lead">' + (one ? 'That\'s ' + t.daysPerRound + ' days of ' + esc(t.r1Formula) + '. One question, then ' + when + ' you start on the ' + esc(t.r2Sticker.toLowerCase()) + ' bags.' : 'That\'s all ' + total() + ' days. ' + word + ' and you\'re finished.') + '</p></section>' +
     (needR1 ? card(1) : '') + (one ? '' : card(2)) +
     (one ? '' : '<div class="sec"><label class="f" for="fnotes">Anything else? (optional)</label><textarea id="fnotes" maxlength="1000">' + esc(a.fnotes || '') + '</textarea></div>') +
     '<div class="foot">' + errBox() + '<button class="cta" id="submitFinal">' + (one ? 'Save' : 'Send') + '</button></div>');
@@ -575,7 +583,7 @@ function survey() {
 function thankYou() {
   var done = S.data.dog.emailOk || store('emailSkip_' + S.k);
   paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);gap:14px">' + logo() + '<h1 class="xl" style="margin-top:28px">Thank you, ' + dog() + '.</h1>' +
-    '<p class="lead">' + total() + ' days done. We couldn\'t have done this without you both. Once every dog finishes, we\'ll tell you which recipe won.</p></section>' +
+    '<p class="lead">' + total() + ' days done. We couldn\'t have done this without you both. Once everyone finishes, we\'ll share what the dogs preferred.</p></section>' +
     (store('photoDone_' + S.k) ? '<div class="sec"><p class="muted" style="margin:0">Photo received. Thank you.</p></div>' : photoBlock() + (S.photo ? '<div class="foot">' + errBox() + '<button class="cta" id="submitPhoto">Send photo</button></div>' : '')) +
     (done ? '<div class="foot"></div>' :
       '<div class="sec"><h2>Want launch news?</h2>' +
