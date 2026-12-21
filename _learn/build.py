@@ -11,6 +11,7 @@ Addresses match Shopify's blog URLs so posts can be imported at launch without r
 Usage: python3 _learn/build.py
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -117,6 +118,94 @@ def make_sizes(handle):
         im = im or Image.open(src).convert("RGB")
         h = round(im.height * w / im.width)
         im.resize((w, h), Image.LANCZOS).save(out, "JPEG", quality=72, optimize=True, progressive=True)
+
+
+PIN_W, PIN_H, PIN_PHOTO = 1000, 1500, 800
+
+
+def make_pin(p):
+    """Write a 1000x1500 Pinterest image (photo on top, title below) to assets/learn/pins/<handle>.jpg. Needs Pillow; skipped without it."""
+    handle = p["handle"]
+    src = os.path.join(ROOT, "assets", "learn", "img", handle + ".jpg")
+    out_dir = os.path.join(ROOT, "assets", "learn", "pins")
+    out = os.path.join(out_dir, handle + ".jpg")
+    if not os.path.exists(src):
+        return
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        return
+    stamp = hashlib.sha256((p["title"] + "|" + str(os.path.getmtime(src)) + "|pin-v4").encode()).hexdigest()[:12]
+    marker = out + ".key"
+    if os.path.exists(out) and os.path.exists(marker) and open(marker).read().strip() == stamp:
+        return
+    os.makedirs(out_dir, exist_ok=True)
+    fonts = os.path.join(ROOT, "assets", "fonts")
+    cream, ink, blue = (246, 246, 241), (0, 8, 11), (122, 195, 255)
+    pin = Image.new("RGB", (PIN_W, PIN_H), cream)
+    ph = Image.open(src).convert("RGB")
+    scale = max(PIN_W / ph.width, PIN_PHOTO / ph.height)
+    ph = ph.resize((round(ph.width * scale), round(ph.height * scale)), Image.LANCZOS)
+    left, top = (ph.width - PIN_W) // 2, (ph.height - PIN_PHOTO) // 2
+    pin.paste(ph.crop((left, top, left + PIN_W, top + PIN_PHOTO)), (0, 0))
+    d = ImageDraw.Draw(pin)
+    d.rectangle((0, PIN_PHOTO, PIN_W, PIN_PHOTO + 14), fill=blue)
+    margin, box_top, box_bottom = 64, PIN_PHOTO + 56, PIN_H - 190
+    title = p["title"]
+    for size in range(140, 60, -4):
+        f = ImageFont.truetype(os.path.join(fonts, "Thunder-LC.ttf"), size)
+        def wrap(width):
+            out, cur = [], ""
+            for w in title.split():
+                t = (cur + " " + w).strip()
+                if d.textlength(t, font=f) <= width or not cur:
+                    cur = t
+                else:
+                    out.append(cur)
+                    cur = w
+            return out + [cur]
+        lines = wrap(PIN_W - 2 * margin)
+        lh = round(size * 0.98)
+        if len(lines) <= 4 and lh * len(lines) <= box_bottom - box_top:
+            width = PIN_W - 2 * margin
+            while width > 300 and len(wrap(width - 10)) == len(lines):
+                width -= 10
+            lines = wrap(width)
+            break
+    y = box_top
+    for ln in lines:
+        d.text((margin, y), ln, font=f, fill=ink)
+        y += lh
+    logo = Image.open(os.path.join(ROOT, "assets", "learn", "logo-charcoal.png")).convert("RGBA")
+    logo = logo.resize((200, round(200 * logo.height / logo.width)), Image.LANCZOS)
+    pin.paste(logo, (margin, PIN_H - 64 - logo.height), logo)
+    sf = ImageFont.truetype(os.path.join(fonts, "Satoshi-Variable.ttf"), 32)
+    try:
+        sf.set_variation_by_name("Medium")
+    except Exception:
+        pass
+    label = "Every fact linked to its source"
+    d.text((PIN_W - margin - d.textlength(label, font=sf), PIN_H - 64 - 38), label, font=sf, fill=ink)
+    pin.save(out, "JPEG", quality=82, progressive=True)
+    open(marker, "w").write(stamp + "\n")
+
+
+def update_pin_feed(posts):
+    """RSS 2.0 feed for Pinterest auto-publish: one item per guide with its 1000x1500 pin image."""
+    items = []
+    for p, d in posts:
+        img = os.path.join(ROOT, "assets", "learn", "pins", p["handle"] + ".jpg")
+        if not os.path.exists(img):
+            continue
+        url = "%s/assets/learn/pins/%s.jpg" % (SITE, p["handle"])
+        pub = datetime.datetime.strptime(d, "%Y-%m-%d").strftime("%a, %d %b %Y 15:00:00 +0000")
+        items.append("  <item>\n    <title>%s</title>\n    <link>%s</link>\n    <guid isPermaLink=\"true\">%s</guid>\n    <pubDate>%s</pubDate>\n    <description>%s</description>\n    <enclosure url=\"%s\" length=\"%d\" type=\"image/jpeg\"/>\n    <media:content url=\"%s\" medium=\"image\" type=\"image/jpeg\" width=\"%d\" height=\"%d\"/>\n  </item>"
+                     % (e(p["title"]), p["url"], p["url"], pub, e(p["mdesc"]), url, os.path.getsize(img), url, PIN_W, PIN_H))
+    out = ['<?xml version="1.0" encoding="utf-8"?>', '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">', "<channel>",
+           "  <title>pawIQ Learn</title>", "  <link>%s/blogs/learn</link>" % SITE,
+           "  <description>Plain answers to the questions dog owners ask, with every fact linked to its source.</description>",
+           "  <language>en-us</language>"] + items + ["</channel>", "</rss>"]
+    open(os.path.join(ROOT, "pinterest.xml"), "w", encoding="utf-8").write("\n".join(out) + "\n")
 
 
 def srcset(p):
@@ -533,6 +622,7 @@ def main():
         if r.get("hub"):
             p["hub"] = r["hub"]
         make_sizes(r["handle"])
+        make_pin(p)
         posts.append((p, r["date"]))
     os.makedirs(os.path.join(ROOT, "blogs", "learn"), exist_ok=True)
     for p, d in posts:
@@ -540,6 +630,7 @@ def main():
     open(os.path.join(ROOT, "blogs", "learn.html"), "w", encoding="utf-8").write(render_index(posts))
     update_sitemap(posts)
     update_feed(posts)
+    update_pin_feed(posts)
     update_home(posts)
     update_llms(posts)
     link_report(posts)
