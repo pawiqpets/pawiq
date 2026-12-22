@@ -135,8 +135,9 @@ def make_pin(p):
         from PIL import Image, ImageDraw, ImageFont
     except ImportError:
         return
-    stamp = hashlib.sha256((p["title"] + "|" + str(os.path.getmtime(src)) + "|pin-v4").encode()).hexdigest()[:12]
-    marker = out + ".key"
+    stamp = hashlib.sha256((p["title"] + "|" + hashlib.sha256(open(src, "rb").read()).hexdigest() + "|pin-v5").encode()).hexdigest()[:12]
+    marker = os.path.join(ROOT, "_learn", "pins", handle + ".key")
+    os.makedirs(os.path.dirname(marker), exist_ok=True)
     if os.path.exists(out) and os.path.exists(marker) and open(marker).read().strip() == stamp:
         return
     os.makedirs(out_dir, exist_ok=True)
