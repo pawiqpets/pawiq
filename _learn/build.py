@@ -23,7 +23,7 @@ SITE = "https://www.pawiqpets.com"
 EDIT_NOTE_POSTS = None
 EDIT_NOTE = '<p class="edit-note">Educational information, not veterinary advice. Spot an error? Email <a href="mailto:info@pawiqpets.com">info@pawiqpets.com</a>.<br><a href="/pages/editorial-policy">How we write Learn</a></p>'
 LOGO = "/assets/learn/logo-charcoal.svg"
-CSS_HREF = "/assets/learn/learn.css?v=19"
+CSS_HREF = "/assets/learn/learn.css?v=20"
 ORG_ID = SITE + "/#organization"
 HUBS = ["Gut health", "Skin and coat", "Joints and mobility", "Calm and behavior", "Senior and life stages",
         "Food and safety", "Labels and ingredients", "Daily routines", "Seasonal care"]
@@ -303,6 +303,62 @@ def fmt_date(d):
 
 TOOL_LINKS = {}
 
+# "On this page" jump links (system audit Dec 2026, report 3, template row 7; Roger approved Dec 25, 2026).
+# Shown only on long posts: at least TOC_MIN_WORDS words AND at least TOC_MIN_SECTIONS H2 sections,
+# not counting the headings in TOC_SKIP. Built from the H2 headings, so no post file is edited by hand.
+TOC_MIN_WORDS = 1200
+TOC_MIN_SECTIONS = 4
+TOC_TITLE = "On this page"
+TOC_SKIP = ("sources",)                # never listed
+TOC_NOT_COUNTED = ("sources", "frequently asked questions")  # listed or not, these do not count as sections
+# Time and time zone added to machine-readable dates (system audit Dec 2026, report 3, finding T11: Google and Bing
+# ask for a time zone). 10:30 AM Vancouver is when the hub's daily publish job runs; British Columbia keeps UTC-7 all year.
+# A fixed text, so every machine builds the same pages. The date a reader sees does not change.
+DATE_STAMP = "T10:30:00-07:00"
+
+
+def stamp(d):
+    """2026-10-28 -> 2026-10-28T10:30:00-07:00. Used in JSON-LD, Open Graph and the sitemap."""
+    return d + DATE_STAMP if d and re.fullmatch(r"\d{4}-\d\d-\d\d", d) else d
+
+
+def heading_slug(inner):
+    t = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<sup>.*?</sup>", "", inner, flags=re.S)))
+    t = t.lower().replace("'", "").replace("\u2019", "")
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-") or "section"
+
+
+def heading_ids(body):
+    """Give every H2 a stable id made from its own words (an id already in the post, such as vet-asap, is kept).
+    Returns the new body and the list of (id, plain heading text) in page order."""
+    used = set(re.findall(r'\bid="([^"]+)"', body))
+    found = []
+    def one(m):
+        attrs, inner = m.group(1), m.group(2)
+        text = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<sup>.*?</sup>", "", inner, flags=re.S))).strip()
+        had = re.search(r'\bid="([^"]+)"', attrs)
+        if had:
+            found.append((had.group(1), text))
+            return m.group(0)
+        base = heading_slug(inner)
+        hid, n = base, 2
+        while hid in used:
+            hid, n = "%s-%d" % (base, n), n + 1
+        used.add(hid)
+        found.append((hid, text))
+        return '<h2%s id="%s">%s</h2>' % (attrs, hid, inner)
+    return re.sub(r"<h2([^>]*)>(.*?)</h2>", one, body, flags=re.S), found
+
+
+def toc_html(heads, words):
+    """The "On this page" list for a long post, or an empty string for a short one."""
+    key = lambda t: t.rstrip(".").strip().lower()
+    sections = [h for h in heads if key(h[1]) not in TOC_NOT_COUNTED]
+    if words < TOC_MIN_WORDS or len(sections) < TOC_MIN_SECTIONS:
+        return ""
+    items = "".join('<li><a href="#%s">%s</a></li>' % (i, e(t.rstrip(".") if key(t) in TOC_NOT_COUNTED else t)) for i, t in heads if key(t) not in TOC_SKIP)
+    return '<nav class="toc" aria-label="%s"><p class="toc-title">%s</p><ol>%s</ol></nav>\n' % (TOC_TITLE, TOC_TITLE, items)
+
 
 def render_post(p, date, review_html="", others=()):
     article_ld = {
@@ -318,8 +374,8 @@ def render_post(p, date, review_html="", others=()):
     if cites:
         article_ld["citation"] = [{"@type": "CreativeWork", "name": n.strip(), "url": u} for u, n in cites]
     if date:
-        article_ld["datePublished"] = date
-        article_ld["dateModified"] = p.get("updated") or date
+        article_ld["datePublished"] = stamp(date)
+        article_ld["dateModified"] = stamp(p.get("updated") or date)
     lds = [article_ld]
     faqs = faq_items(p["body"])
     if faqs:
@@ -331,7 +387,7 @@ def render_post(p, date, review_html="", others=()):
         {"@type": "ListItem", "position": 3, "name": p["mtitle"].replace(" | pawIQ", ""), "item": p["url"]}]})
     extra = "".join('<script type="application/ld+json">%s</script>\n' % json.dumps(x, ensure_ascii=False) for x in lds)
     if date:
-        extra = ('<meta property="article:published_time" content="%s">\n<meta property="article:modified_time" content="%s">\n' % (date, p.get("updated") or date)) + extra
+        extra = ('<meta property="article:published_time" content="%s">\n<meta property="article:modified_time" content="%s">\n' % (stamp(date), stamp(p.get("updated") or date))) + extra
     extra = ('<meta property="article:author" content="pawIQ">\n<meta property="article:section" content="Learn">\n<meta name="twitter:image" content="%s">\n' % e(p["hero_img"])) + extra
     body = mark_wide(p["body"]).replace("<table", '<div class="table-wrap"><table').replace("</table>", '</table></div><p class="swipe-hint" aria-hidden="true">Swipe the table for more</p>')
     body = re.sub(r"<p>pawIQ ", '<p class="closing">pawIQ ', body, count=1)
@@ -351,18 +407,28 @@ def render_post(p, date, review_html="", others=()):
     m = re.match(r"\s*(<p\b.*?</p>)", body, re.S)
     if m:
         lead, body = m.group(1), body[m.end():].lstrip()
+    body, heads = heading_ids(body)
+    toc = toc_html(heads, article_ld["wordCount"])
+    if toc:
+        # The list sits right above the first section heading, after any opening paragraphs, so the opening reads in one piece.
+        i = body.find("<h2")
+        body = body[:i] + toc + body[i:]
     return head(p["mtitle"], p["mdesc"], p["url"], "article", p["hero_img"], extra) + f"""<main>
 <div class="wrap">
 <p class="crumb"><a href="/">Home</a> / <a href="/blogs/learn">Learn</a></p>
+</div>
+<article>
+<div class="wrap">
 <h1>{e(p["title"])}</h1>
 <p class="standfirst">{e(p["standfirst"])}</p>
 <p class="meta">Written by the pawIQ team · {("Last updated <time datetime=\"%s\">%s</time>" % (reviewed, date_label)) if reviewed else date_label} · {p["mins"]} min read</p>
 </div>
 {('<div class="wrap post lead-answer">' + lead + '</div>') if lead else ''}
 <figure class="hero"><img src="{e(p["hero_img"])}"{srcset(p)} sizes="(max-width: 1100px) 100vw, 1100px" alt="{e(p["alt"])}" width="1600" height="1067" fetchpriority="high"><figcaption>{credit}</figcaption></figure>
-<article class="wrap post">
+<div class="wrap post post-body">
 {body}
-{tool_html}</article>
+{tool_html}</div>
+</article>
 {more_block(related(p, others))}</main>
 {review_html}""" + FOOT
 
@@ -419,7 +485,7 @@ def render_index(posts):
     desc = "Plain answers to the questions dog owners ask about digestion, skin and coat, nutrition and daily care, with every fact linked to its source."
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": "pawIQ Learn", "url": url, "description": desc,
           "publisher": {"@type": "Organization", "@id": ORG_ID, "name": "pawIQ", "url": SITE + "/"},
-          "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": p["url"], "datePublished": d} for p, d in posts]}
+          "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": p["url"], "datePublished": stamp(d)} for p, d in posts]}
     # Audit round 2 #2, #32: the product topics (Gut health, Labels and ingredients) always get their own section, first,
     # with stable #anchors; other hubs get one once they have 3+ posts; the rest go under "More guides".
     always = ["Gut health", "Labels and ingredients", "Skin and coat"]
@@ -446,6 +512,11 @@ def render_index(posts):
 """ + FOOT
 
 
+# Main guide of a hub: other posts in the hub are meant to link to it (system audit Dec 2026, report 3, finding T6).
+HUB_GUIDES = ("dog-gut-health",)
+HUB_GUIDE_MIN_LINKS = 6
+
+
 def link_report(posts):
     """Warn about posts with fewer than 2 in-body links from other posts, and evergreen posts linking to seasonal ones."""
     hub = {p["handle"]: p.get("hub") for p, _ in posts}
@@ -460,6 +531,8 @@ def link_report(posts):
     for h, n in inbound.items():
         if n < 2 and len(posts) > 2:
             print("WARN fewer than 2 inbound links:", h, "(%d)" % n)
+        elif h in HUB_GUIDES and n < HUB_GUIDE_MIN_LINKS:
+            print("WARN hub guide has fewer than %d inbound links:" % HUB_GUIDE_MIN_LINKS, h, "(%d)" % n)
     for h, v in hub.items():
         if not v:
             print("WARN no hub set:", h)
@@ -545,12 +618,12 @@ def update_sitemap(posts):
     s = re.sub(r"\s*<!-- LEARN START -->.*?<!-- LEARN END -->\s*", "\n", s, flags=re.S)
     s = re.sub(r"\n{3,}", "\n\n", s)
     latest = max([d for _, d in posts], default=None)
-    entries = [f"  <url>\n    <loc>{SITE}/blogs/learn</loc>\n" + (f"    <lastmod>{latest}</lastmod>\n" if latest else "") + "  </url>",
-               f"  <url>\n    <loc>{SITE}/pages/editorial-policy</loc>\n    <lastmod>{TOOL_DATE}</lastmod>\n  </url>",
-               f"  <url>\n    <loc>{SITE}/pages/dog-age-calculator</loc>\n    <lastmod>{TOOL_DATE}</lastmod>\n  </url>",
-               f"  <url>\n    <loc>{SITE}/pages/dog-supplement-cost-calculator</loc>\n    <lastmod>{TOOL_DATE}</lastmod>\n  </url>"]
-    entries += [f"  <url>\n    <loc>{SITE}/pages/tools</loc>\n    <lastmod>{TOOL_DATE}</lastmod>\n  </url>"] + [f"  <url>\n    <loc>{SITE}/pages/{h}</loc>\n    <lastmod>{TOOL_DATE}</lastmod>\n  </url>" for h in ("dog-boarding-checklist", "cold-weather-dog-walk-checklist")]
-    entries += [f"  <url>\n    <loc>{p['url']}</loc>\n    <lastmod>{p.get('updated') or d}</lastmod>\n  </url>" for p, d in posts]
+    entries = [f"  <url>\n    <loc>{SITE}/blogs/learn</loc>\n" + (f"    <lastmod>{stamp(latest)}</lastmod>\n" if latest else "") + "  </url>",
+               f"  <url>\n    <loc>{SITE}/pages/editorial-policy</loc>\n    <lastmod>{stamp(TOOL_DATE)}</lastmod>\n  </url>",
+               f"  <url>\n    <loc>{SITE}/pages/dog-age-calculator</loc>\n    <lastmod>{stamp(TOOL_DATE)}</lastmod>\n  </url>",
+               f"  <url>\n    <loc>{SITE}/pages/dog-supplement-cost-calculator</loc>\n    <lastmod>{stamp(TOOL_DATE)}</lastmod>\n  </url>"]
+    entries += [f"  <url>\n    <loc>{SITE}/pages/tools</loc>\n    <lastmod>{stamp(TOOL_DATE)}</lastmod>\n  </url>"] + [f"  <url>\n    <loc>{SITE}/pages/{h}</loc>\n    <lastmod>{stamp(TOOL_DATE)}</lastmod>\n  </url>" for h in ("dog-boarding-checklist", "cold-weather-dog-walk-checklist")]
+    entries += [f"  <url>\n    <loc>{p['url']}</loc>\n    <lastmod>{stamp(p.get('updated') or d)}</lastmod>\n  </url>" for p, d in posts]
     block = "\n  <!-- LEARN START -->\n" + "\n\n".join(entries) + "\n  <!-- LEARN END -->\n"
     s = s.rstrip().replace("</urlset>", "").rstrip() + "\n" + block + "\n</urlset>\n"
     open(path, "w", encoding="utf-8").write(s)

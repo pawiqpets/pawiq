@@ -37,7 +37,10 @@ def facts(src):
     types = sorted(x.get("@type", "?") for x in lds if isinstance(x, dict))
     bp = next((x for x in lds if isinstance(x, dict) and x.get("@type") == "BlogPosting"), {})
     faq = next((x for x in lds if isinstance(x, dict) and x.get("@type") == "FAQPage"), {})
-    post = g(r'<article class="wrap post">(.*?)</article>')
+    # The post body. Since Dec 25, 2026 the whole post (H1, byline, answer, photo, body) sits in one <article>
+    # and the body is the div with class post-body; the old pattern is kept for pages built before that.
+    post = g(r'<div class="wrap post post-body">(.*?)</div>\s*</article>') or g(r'<article class="wrap post">(.*?)</article>')
+    post = re.sub(r'<nav class="toc".*?</nav>', "", post, flags=re.S)
     text = html.unescape(re.sub(r"<[^>]+>", " ", post))
     return {
         "title": html.unescape(g(r"<title>(.*?)</title>")).strip(),
