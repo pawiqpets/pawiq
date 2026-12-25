@@ -282,7 +282,7 @@ document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.targ
 """
 
 
-FOOT = """<footer class="site-foot"><a href="/blogs/learn">Learn</a><a href="/tools/">Tools</a><a href="/">Home</a><a href="/#signupBlock">Get launch updates</a><a href="/pages/editorial-policy">How we write Learn</a><a href="/policies/privacy-policy">Privacy policy</a></footer>
+FOOT = """<footer class="site-foot"><a href="/blogs/learn">Learn</a><a href="/pages/tools">Tools</a><a href="/">Home</a><a href="/#signupBlock">Get launch updates</a><a href="/pages/editorial-policy">How we write Learn</a><a href="/policies/privacy-policy">Privacy policy</a></footer>
 <script>document.querySelectorAll(".table-wrap").forEach(function(w){function f(){w.classList.toggle("has-more",w.scrollWidth-w.clientWidth-w.scrollLeft>4)}f();w.addEventListener("scroll",f,{passive:true});addEventListener("resize",f)})</script>
 </body>
 </html>
@@ -471,15 +471,15 @@ PAGES = [
      "How pawIQ (Pawz Best Group Inc.) collects, uses and protects your personal information.", "Privacy policy.", ""),
     ("editorial-policy.html", "pages/editorial-policy.html", "/pages/editorial-policy", "How we write Learn | pawIQ",
      "Who approves pawIQ Learn articles, where the facts come from, how we use AI and how to report a correction.", "How we write Learn.", "quiet"),
-    ("dog-age-calculator.html", "tools/dog-age-calculator.html", "/tools/dog-age-calculator", "Dog age calculator: dog years to human years | pawIQ",
+    ("dog-age-calculator.html", "pages/dog-age-calculator.html", "/pages/dog-age-calculator", "Dog age calculator: dog years to human years | pawIQ",
      "Free dog years to human years calculator with a chart by age. Convert either way using the common chart or a 2020 DNA study.", "Dog age calculator.", "tool"),
-    ("dog-supplement-cost-calculator.html", "tools/dog-supplement-cost-calculator.html", "/tools/dog-supplement-cost-calculator", "Dog supplement cost calculator, per day and month | pawIQ",
+    ("dog-supplement-cost-calculator.html", "pages/dog-supplement-cost-calculator.html", "/pages/dog-supplement-cost-calculator", "Dog supplement cost calculator, per day and month | pawIQ",
      "Enter the package price, quantity and servings to calculate daily and monthly cost. Free, with no signup.", "Dog supplement cost calculator.", "tool"),
-    ("tools-index.html", "tools/index.html", "/tools/", "Free dog calculators and checklists | pawIQ",
+    ("tools-index.html", "pages/tools.html", "/pages/tools", "Free dog calculators and checklists | pawIQ",
      "Free dog age and supplement cost calculators plus printable checklists for dog boarding and winter dog walks.", "Tools and checklists.", "tool"),
-    ("dog-boarding-checklist.html", "tools/dog-boarding-checklist.html", "/tools/dog-boarding-checklist", "Dog boarding checklist: first stay, printable | pawIQ",
+    ("dog-boarding-checklist.html", "pages/dog-boarding-checklist.html", "/pages/dog-boarding-checklist", "Dog boarding checklist: first stay, printable | pawIQ",
      "Printable dog boarding checklist: choosing a facility, vaccines, what to pack, emergency contacts and pickup day, from vet school and AVMA guidance.", "Dog boarding checklist.", "tool"),
-    ("cold-weather-dog-walk-checklist.html", "tools/cold-weather-dog-walk-checklist.html", "/tools/cold-weather-dog-walk-checklist", "Cold weather dog walk checklist, printable | pawIQ",
+    ("cold-weather-dog-walk-checklist.html", "pages/cold-weather-dog-walk-checklist.html", "/pages/cold-weather-dog-walk-checklist", "Cold weather dog walk checklist, printable | pawIQ",
      "Printable winter dog walk checklist: what to check before, during and after a cold walk, from veterinary school and AVMA guidance.", "Cold weather dog walk checklist.", "tool"),
 ]
 
@@ -498,8 +498,8 @@ def tool_ld(src, url_path, title, desc, h1, body):
         graph.append({"@type": "WebApplication", "name": h1.rstrip("."), "url": url, "description": desc, "applicationCategory": "UtilitiesApplication",
                       "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                       "dateModified": TOOL_DATE, "publisher": {"@type": "Organization", "name": "pawIQ", "url": SITE + "/"}})
-    elif url_path == "/tools/":
-        tl = re.findall(r'<li><a href="(/tools/[^"]+)">(.*?)</a>', body)
+    elif url_path == "/pages/tools":
+        tl = re.findall(r'<li><a href="(/pages/[^"]+)">(.*?)</a>', body)
         graph.append({"@type": "CollectionPage", "name": h1.rstrip("."), "url": url, "dateModified": TOOL_DATE, "mainEntity": {"@type": "ItemList",
                       "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": clean(n), "url": SITE + u} for i, (u, n) in enumerate(tl)]}})
     else:
@@ -512,7 +512,7 @@ def tool_ld(src, url_path, title, desc, h1, body):
     faqs = [(clean(q), clean(a)) for q, a in re.findall(r"<h2>([^<]*\?)</h2>\s*<p>(.*?)</p>", body, re.S)]
     if faqs:
         graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
-    crumbs = [("Home", SITE + "/"), ("Tools", SITE + "/tools/")] + ([(h1.rstrip("."), url)] if url_path != "/tools/" else [])
+    crumbs = [("Home", SITE + "/"), ("Tools", SITE + "/pages/tools")] + ([(h1.rstrip("."), url)] if url_path != "/pages/tools" else [])
     graph.append({"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]})
     return '<script type="application/ld+json">%s</script>\n' % json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
 
@@ -528,8 +528,8 @@ def render_page(src, url_path, title, desc, h1, cls=""):
                                                             {"@type": "ListItem", "position": 2, "name": "Editorial policy", "item": SITE + url_path}]}]}, ensure_ascii=False)
     crumb = ""
     if cls == "tool":
-        crumb = '<p class="crumb"><a href="/">Home</a> / ' + ('Tools' if url_path == "/tools/" else '<a href="/tools/">Tools</a> / ' + e(h1.rstrip("."))) + '</p>\n'
-    stamp = '<p class="meta">Last updated <time datetime="%s">%s</time> · Built from the sources listed on this page. See our <a href="/pages/editorial-policy">editorial policy</a>.</p>\n' % (TOOL_DATE, fmt_date(TOOL_DATE)) if cls == "tool" and url_path != "/tools/" else ("" if cls != "tool" else '<p class="meta">Last updated <time datetime="%s">%s</time></p>\n' % (TOOL_DATE, fmt_date(TOOL_DATE)))
+        crumb = '<p class="crumb"><a href="/">Home</a> / ' + ('Tools' if url_path == "/pages/tools" else '<a href="/pages/tools">Tools</a> / ' + e(h1.rstrip("."))) + '</p>\n'
+    stamp = '<p class="meta">Last updated <time datetime="%s">%s</time> · Built from the sources listed on this page. See our <a href="/pages/editorial-policy">editorial policy</a>.</p>\n' % (TOOL_DATE, fmt_date(TOOL_DATE)) if cls == "tool" and url_path != "/pages/tools" else ("" if cls != "tool" else '<p class="meta">Last updated <time datetime="%s">%s</time></p>\n' % (TOOL_DATE, fmt_date(TOOL_DATE)))
     return head(title, desc, SITE + url_path, "website", SITE + "/assets/og-image.png", extra) + f"""<main>
 <article class="wrap post{(" " + cls) if cls else ""}">
 {crumb}<h1>{e(h1)}</h1>
@@ -547,9 +547,9 @@ def update_sitemap(posts):
     latest = max([d for _, d in posts], default=None)
     entries = [f"  <url>\n    <loc>{SITE}/blogs/learn</loc>\n" + (f"    <lastmod>{latest}</lastmod>\n" if latest else "") + "  </url>",
                f"  <url>\n    <loc>{SITE}/pages/editorial-policy</loc>\n    <lastmod>{TOOL_DATE}</lastmod>\n  </url>",
-               f"  <url>\n    <loc>{SITE}/tools/dog-age-calculator</loc>\n    <lastmod>{TOOL_DATE}</lastmod>\n  </url>",
-               f"  <url>\n    <loc>{SITE}/tools/dog-supplement-cost-calculator</loc>\n    <lastmod>{TOOL_DATE}</lastmod>\n  </url>"]
-    entries += [f"  <url>\n    <loc>{SITE}/tools/</loc>\n    <lastmod>{TOOL_DATE}</lastmod>\n  </url>"] + [f"  <url>\n    <loc>{SITE}/tools/{h}</loc>\n    <lastmod>{TOOL_DATE}</lastmod>\n  </url>" for h in ("dog-boarding-checklist", "cold-weather-dog-walk-checklist")]
+               f"  <url>\n    <loc>{SITE}/pages/dog-age-calculator</loc>\n    <lastmod>{TOOL_DATE}</lastmod>\n  </url>",
+               f"  <url>\n    <loc>{SITE}/pages/dog-supplement-cost-calculator</loc>\n    <lastmod>{TOOL_DATE}</lastmod>\n  </url>"]
+    entries += [f"  <url>\n    <loc>{SITE}/pages/tools</loc>\n    <lastmod>{TOOL_DATE}</lastmod>\n  </url>"] + [f"  <url>\n    <loc>{SITE}/pages/{h}</loc>\n    <lastmod>{TOOL_DATE}</lastmod>\n  </url>" for h in ("dog-boarding-checklist", "cold-weather-dog-walk-checklist")]
     entries += [f"  <url>\n    <loc>{p['url']}</loc>\n    <lastmod>{p.get('updated') or d}</lastmod>\n  </url>" for p, d in posts]
     block = "\n  <!-- LEARN START -->\n" + "\n\n".join(entries) + "\n  <!-- LEARN END -->\n"
     s = s.rstrip().replace("</urlset>", "").rstrip() + "\n" + block + "\n</urlset>\n"

@@ -46,11 +46,11 @@ Launch sequence: Amazon first; DTC shortly after
 - [How much water should a dog drink a day?](https://www.pawiqpets.com/blogs/learn/how-much-water-should-a-dog-drink): The daily amount by weight, with the math done for 5 common sizes, plus what raises a dog's water needs, how to spot dehydration and when drinking more is a reason to call the vet.
 
 ## Free tools
-- [Tools index](https://www.pawiqpets.com/tools/)
-- [Dog age calculator](https://www.pawiqpets.com/tools/dog-age-calculator): dog years to human years and back, using the common 15, 9, 5 chart or a 2020 DNA study, with the chart by age
-- [Dog supplement cost calculator](https://www.pawiqpets.com/tools/dog-supplement-cost-calculator): cost per serving, per day and per 30 days from the package price and label serving
-- [Dog boarding checklist](https://www.pawiqpets.com/tools/dog-boarding-checklist): what to ask, pack and watch for, from Texas A&M and AVMA guidance; printable PDF
-- [Cold weather dog walk checklist](https://www.pawiqpets.com/tools/cold-weather-dog-walk-checklist): before, during and after a winter walk, from vet-school and AVMA guidance; printable PDF
+- [Tools index](https://www.pawiqpets.com/pages/tools)
+- [Dog age calculator](https://www.pawiqpets.com/pages/dog-age-calculator): dog years to human years and back, using the common 15, 9, 5 chart or a 2020 DNA study, with the chart by age
+- [Dog supplement cost calculator](https://www.pawiqpets.com/pages/dog-supplement-cost-calculator): cost per serving, per day and per 30 days from the package price and label serving
+- [Dog boarding checklist](https://www.pawiqpets.com/pages/dog-boarding-checklist): what to ask, pack and watch for, from Texas A&M and AVMA guidance; printable PDF
+- [Cold weather dog walk checklist](https://www.pawiqpets.com/pages/cold-weather-dog-walk-checklist): before, during and after a winter walk, from vet-school and AVMA guidance; printable PDF
 
 ## Policies and feeds
 - [Editorial policy](https://www.pawiqpets.com/pages/editorial-policy): how articles are sourced, reviewed and updated
