@@ -98,6 +98,8 @@ td{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .noteWrap{padding:0 24px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .onblue{margin-top:auto;padding:0 0 4px}
 .full .top{border-bottom:0;flex:1}
+.full .top .onblue~.lead{margin-bottom:auto}
+@media (min-width:768px){#app.full{min-height:0}#app.full>.top{min-height:0!important;padding-bottom:56px}#app.full .onblue{margin-top:32px}}
 .sheet::after{content:'';position:absolute;z-index:-2;top:0;height:30px;left:50%;width:100vw;transform:translateX(-50%);background:var(--sheet-top,transparent)}
 .sheet{position:relative;isolation:isolate;margin-top:auto;display:flex;flex-direction:column;padding-top:8px;padding-bottom:env(safe-area-inset-bottom)}
 .sheet::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:#F6F6F1;border-top:2px solid var(--ink);border-radius:28px 28px 0 0}
@@ -394,7 +396,9 @@ function home() {
   if (day <= total()) {
     if (doneToday() && day === total()) return thankYou();
     if (doneToday()) return logged(day);
-    return dailyLog(day, false);
+    dailyLog(day, false);
+    if (day === T().daysPerRound + 1 && S.switchSeen !== S.k) switchModal();
+    return;
   }
   return thankYou();
 }
@@ -424,13 +428,28 @@ function notPicked() {
     '<div class="foot"><p class="muted">Questions? ' + CONFIG.contactEmail + '</p></div>');
 }
 
+// First day of the second formula: a pop-up so nobody keeps using the first bags (Roger, Dec 30, 2026)
+function switchModal() {
+  var a = esc(T().r1Sticker), b = esc(T().r2Sticker), m = document.createElement('div');
+  if (document.getElementById('switchModal')) return;
+  m.id = 'switchModal'; m.setAttribute('role', 'alertdialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'switchH');
+  m.style.cssText = 'position:fixed;inset:0;background:rgba(0,8,11,.6);display:flex;align-items:center;justify-content:center;padding:24px;z-index:50';
+  m.innerHTML = '<div style="background:' + (COLORS[T().r2Sticker] || '#fff') + ';border:2px solid var(--ink);border-radius:24px;padding:26px 22px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:14px">' +
+    '<h2 id="switchH" style="margin:0">Switch to the ' + b.toLowerCase() + ' bags.</h2>' +
+    '<p style="font-size:17px">You\'re done with ' + a.toLowerCase() + '. From today, use <strong>' + b + ' A</strong> and <strong>' + b + ' B</strong>.</p>' +
+    '<button class="cta" id="switchOk">Got it</button></div>';
+  document.body.appendChild(m);
+  var ok = document.getElementById('switchOk'); ok.focus({ preventScroll: true });
+  ok.onclick = function () { S.switchSeen = S.k; m.remove(); };
+}
+
 function header(day) {
   var r = roundOf(day);
   return '<div class="top" style="background:' + (COLORS[r.sticker] || 'var(--blue)') + '"><div class="bar">' + logo() +
     '<span class="daybig">Day ' + day + ' of ' + total() + '</span></div>' +
     '<span class="dogchip">' + (S.hh && S.hh.length > 1 ? 'Logging for ' : '') + '<strong>' + dog() + '</strong></span>' +
     '<span class="display" style="font-size:46px;margin-top:6px">' + esc(r.sticker) + ' bags</span>' +
-    '<span style="font-size:16px;font-weight:700">' + (day === T().daysPerRound + 1 ? 'New bags today. ' : '') + esc(r.formula) + ' Soft Chews</span></div>';
+    '<span style="font-size:16px;font-weight:700">' + (day === T().daysPerRound + 1 ? 'New bags today!<br>' : '') + esc(r.formula) + ' Soft Chews</span></div>';
 }
 function dots(day) {
   var h = '', n = total(), half = T().daysPerRound;
