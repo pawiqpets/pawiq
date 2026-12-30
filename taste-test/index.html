@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#5EC6FF">
+<meta name="theme-color" content="#7AC3FF">
 <title>pawIQ Taste Test</title>
 <style>
 @font-face{font-family:Thunder;src:url(assets/thunder-bold.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -16,7 +16,7 @@
 @font-face{font-family:Satoshi;src:url(assets/satoshi-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Satoshi;src:url(assets/satoshi-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Satoshi;src:url(assets/satoshi-700.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--ink:#00080B;--paper:#F6F6F1;--blue:#5EC6FF;--green:#4FD6A5;--grey:#3D4245;--line:#C9CCCF}
+:root{--ink:#00080B;--paper:#F6F6F1;--blue:#7AC3FF;--green:#4FD6A5;--grey:#3D4245;--line:#C9CCCF}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Satoshi,"Open Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 body{min-height:100vh;min-height:100svh;overflow-x:hidden}
@@ -120,7 +120,7 @@ var CONFIG = {
 /* =================================================================== */
 
 var TZ = 'America/Vancouver';
-var COLORS = { Blue: '#5EC6FF', Green: '#4FD6A5' };
+var COLORS = { Blue: '#7AC3FF', Green: '#4FD6A5' };
 var Q = new URLSearchParams(location.search);
 // Preview shortcuts use plain #names (e.g. #day-3) so they also work where query strings are dropped.
 var HASHES = { notpicked: 'k=demo&picked=0', done: 'k=demo&day=7' };
@@ -175,7 +175,7 @@ function paint(html, noSwitch) {
       SHEET_BG = bg; app.style.background = '#F6F6F1'; document.body.style.background = '#F6F6F1'; syncBg();
     }
   }
-  var tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.setAttribute('content', bg === '#F6F6F1' ? '#5EC6FF' : bg);
+  var tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.setAttribute('content', bg === '#F6F6F1' ? '#7AC3FF' : bg);
   if (keep) window.scrollTo(0, y); else { window.scrollTo(0, 0); var f = app.querySelector('[autofocus]'); if (f) f.focus(); }
 }
 function paintFull(color, html, noSwitch) { S.bg = color; paint(html, noSwitch); }
@@ -193,7 +193,7 @@ function bowl(note1, note2) {
     '<g transform="translate(204 126)"><path d="M-20 -30 V0 A20 7 0 0 0 20 0 V-30 Z" fill="#8A5A2E"/><ellipse cx="0" cy="-30" rx="20" ry="7" fill="#B07A44"/><g fill="#5E3A1B" stroke="none"><circle cx="13" cy="-20" r="1.7"/><circle cx="-12" cy="-13" r="1.7"/><circle cx="12" cy="-4" r="1.7"/></g></g>' +
     '</g>' +
     '<text x="138" y="118" font-size="24" text-anchor="middle" style="fill:#F6F6F1">A</text><text x="204" y="122" font-size="24" text-anchor="middle" style="fill:#F6F6F1">B</text></g>' +
-    '<g fill="none" stroke="#5EC6FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:#00080B">' +
+    '<g fill="none" stroke="#7AC3FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke:#00080B">' +
     '<path d="M250 52 C292 50 306 76 288 100"/><path d="M282 88 L289 101 L299 91"/></g>' +
     '<g transform="rotate(-2.5 12 40)"><text x="12" y="40" font-size="30">' + esc(note1) + '</text>' + (note2 ? '<text x="12" y="68" font-size="30">' + esc(note2) + '</text>' : '') + '</g></svg></div>';
 }
@@ -316,7 +316,7 @@ function chickenModal() {
 function chickenStop(btnEl) {
   var r = S.reg;
   function show() {
-    paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);min-height:60vh;gap:16px">' + logo() + '<h1 class="xl" style="margin-top:28px">Sorry, ' + (r.dog ? esc(r.dog) : 'pup') + '.</h1>' +
+    paintFull('#7AC3FF', '<section class="top" style="background:var(--blue);min-height:60vh;gap:16px">' + logo() + '<h1 class="xl" style="margin-top:28px">Sorry, ' + (r.dog ? esc(r.dog) : 'pup') + '.</h1>' +
       '<p class="lead">We\'re sorry ' + (r.dog ? esc(r.dog) : 'your dog') + ' can\'t take part this time. Thank you for your time and for wanting to help, it means a lot.</p></section>' +
       '<div class="foot"><p class="muted">Questions? ' + CONFIG.contactEmail + '</p></div>', true);
   }
@@ -335,11 +335,11 @@ function you() {
 var AGREE_V = 'v4-2026-12-29';
 function agreeText() { return 'These are early samples, just for this test. Some dogs get an upset tummy with new chews. If ' + (S.reg.dog || 'my dog') + ' seems off, I\'ll stop the chews and let Roger or Ed know. I can stop any time.'; }
 function registered() {
-  if (S.reviewNote) return paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);min-height:60vh;gap:16px">' + logo() +
+  if (S.reviewNote) return paintFull('#7AC3FF', '<section class="top" style="background:var(--blue);min-height:60vh;gap:16px">' + logo() +
     '<h1 class="xl" style="margin-top:28px">Thanks, ' + esc(S.reg.dog) + '!</h1>' +
     '<p class="lead">You mentioned an allergy, medication or health condition, so we\'ll follow up with you shortly for more details before we move forward.</p></section>' +
     '<div class="foot"><button class="cta ghost" data-go="again">Two dogs? Sign up the other one</button></div>');
-  paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);min-height:60vh;gap:16px">' + logo() +
+  paintFull('#7AC3FF', '<section class="top" style="background:var(--blue);min-height:60vh;gap:16px">' + logo() +
     bowl("that's the easy part done.", "next up: the chews.") +
     '<h1 class="xl" style="margin-top:8px">Thanks, ' + esc(S.reg.dog) + '!</h1>' +
     '<p class="lead">You\'re in. We\'ll text you to schedule your sample kit drop-off.</p></section>' +
@@ -371,7 +371,7 @@ function picker() {
   S.err = ''; S.ans = {};
   var due = S.hh.filter(function (d) { return /to log$/.test(dogState(d)); }).length, doneToday = S.hh.filter(function (d) { return /logged$/.test(dogState(d)); }).length;
   var pk = due === 0 ? ['You\'re done!', 'See you tomorrow!'] : doneToday > 0 ? ['Who\'s next?', 'One more to log today.'] : ['Who\'s up first?', 'Log both dogs today. Order doesn\'t matter.'];
-  paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);gap:14px"><div class="bar">' + logo() + '</div><h1 class="xl" style="margin-top:12px">' + pk[0] + '</h1><p class="lead">' + pk[1] + '</p></section>' +
+  paintFull('#7AC3FF', '<section class="top" style="background:var(--blue);gap:14px"><div class="bar">' + logo() + '</div><h1 class="xl" style="margin-top:12px">' + pk[0] + '</h1><p class="lead">' + pk[1] + '</p></section>' +
     '<div class="sec"><div class="stack">' + S.hh.map(function (d) {
       return '<button type="button" class="opt left" style="padding:14px 18px" data-pick="' + esc(d.key) + '"><span class="display" style="font-size:30px;display:block;line-height:1.05">' + esc(d.name) + '</span><span style="font-size:14px;font-weight:500">' + esc(dogState(d)) + '</span></button>';
     }).join('') + '</div></div>', true);
@@ -422,7 +422,7 @@ function waitDoodle() {
 }
 
 function notPicked() {
-  paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);min-height:60vh;gap:16px"><div class="bar">' + logo() + '</div>' + waitDoodle() +
+  paintFull('#7AC3FF', '<section class="top" style="background:var(--blue);min-height:60vh;gap:16px"><div class="bar">' + logo() + '</div>' + waitDoodle() +
     '<p class="eyebrow">Not confirmed yet</p><h1 class="xl">Hang tight, ' + dog() + '.</h1>' +
     '<p class="lead">We\'ll follow up with you shortly for more details before ' + dog() + ' starts. Please don\'t give any chews yet. Once we move forward, this link becomes the daily check-in.</p></section>' +
     '<div class="foot"><p class="muted">Questions? ' + CONFIG.contactEmail + '</p></div>');
@@ -488,7 +488,7 @@ function logged(day) {
   var nm = S.data.dog.name;
   var LINES = [['good one, ' + nm + '.', 'see you tomorrow.'], ['noted.', nm + ' is thorough.'], ['another day,', 'another data point.'], [nm + ', the official', 'taste tester.'], ['that\'s day ' + day + '.', nm + ' is on a roll.'], ['we\'re taking notes.', nm + ' is, too.'], ['good dog.', 'good data.']];
   var L = LINES[(day - 1) % LINES.length];
-  paintFull(COLORS[roundOf(day).sticker] || '#5EC6FF', '<section class="top" style="background:' + (COLORS[roundOf(day).sticker] || 'var(--blue)') + ';min-height:40vh;gap:6px;padding-bottom:96px"><div class="bar">' + logo() + '</div>' +
+  paintFull(COLORS[roundOf(day).sticker] || '#7AC3FF', '<section class="top" style="background:' + (COLORS[roundOf(day).sticker] || 'var(--blue)') + ';min-height:40vh;gap:6px;padding-bottom:96px"><div class="bar">' + logo() + '</div>' +
     (S.hh && S.hh.length > 1 ? '<span class="dogchip">' + dog() + '</span>' : '') + bowl(L[0], L[1]) + '<h1 class="xl" style="margin-top:0">Day ' + day + ', done.</h1>' +
     '<p class="lead">' + (day === T().daysPerRound ? 'That\'s the ' + esc(T().r1Sticker.toLowerCase()) + ' bags done. Tomorrow you switch to ' + esc(T().r2Sticker.toLowerCase()) + '.' : 'Thanks, ' + dog() + '. Same time tomorrow.') + '</p></section>' +
     '<div class="foot">' + nextDogBtn() + '<button class="link" data-fix="' + day + '">Oops, fix today\'s answer</button></div>');
@@ -559,7 +559,7 @@ app.addEventListener('change', function (e) {
 function thankYou() {
   S.logDay = null; var fixLast = doneToday() ? '<button class="link" data-fix="' + lastLogged() + '">Oops, fix today\'s answer</button>' : '';
   var done = S.data.dog.emailOk || store('emailSkip_' + S.k);
-  paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);gap:14px">' + logo() + '<h1 class="xl" style="margin-top:28px">Thank you, ' + dog() + '.</h1>' +
+  paintFull('#7AC3FF', '<section class="top" style="background:var(--blue);gap:14px">' + logo() + '<h1 class="xl" style="margin-top:28px">Thank you, ' + dog() + '.</h1>' +
     '<p class="lead">' + total() + ' days done. We couldn\'t have done this without you both. Once everyone finishes, we\'ll share what the dogs preferred.</p></section>' +
     (store('photoDone_' + S.k) ? '<div class="sec"><p class="muted" style="margin:0">Photo received. Thank you.</p></div>' : photoBlock() + (S.photo ? '<div class="foot">' + errBox() + '<button class="cta" id="submitPhoto">Send photo</button></div>' : '')) +
     (done ? '<div class="foot">' + fixLast + '</div>' :
@@ -735,7 +735,7 @@ document.addEventListener('visibilitychange', freshDay); window.addEventListener
 /* ---------- start ---------- */
 if (!S.k) { S.view = 'welcome'; welcome(); }
 else apiGet().then(function (r) {
-  if (!r || !r.ok) { paintFull('#5EC6FF', '<section class="top" style="background:var(--blue);min-height:60vh;justify-content:flex-end;gap:14px">' + logo() + '<h1 style="margin-top:auto">Hmm, that link didn\'t work.</h1><p class="lead">Message Roger or Ed and we\'ll send it again.</p></section>'); return; }
+  if (!r || !r.ok) { paintFull('#7AC3FF', '<section class="top" style="background:var(--blue);min-height:60vh;justify-content:flex-end;gap:14px">' + logo() + '<h1 style="margin-top:auto">Hmm, that link didn\'t work.</h1><p class="lead">Message Roger or Ed and we\'ll send it again.</p></section>'); return; }
   setData(r);
   var ready = S.hh;
   if (S.hh.length > 1 && ready.length > 1) return picker();
