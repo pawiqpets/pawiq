@@ -27,7 +27,7 @@
   <meta property="og:site_name" content="pawIQ" />
   <meta property="og:title" content="pawIQ | Soft chew supplements for dogs" />
   <meta property="og:description" content="Soft chew supplements for dogs. Launching soon. Get the launch email." />
-  <meta property="og:image" content="https://www.pawiqpets.com/assets/og-image.png" />
+  <meta property="og:image" content="https://www.pawiqpets.com/assets/og-image-v2.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/png" />
@@ -37,14 +37,11 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="pawIQ | Soft chew supplements for dogs" />
   <meta name="twitter:description" content="Soft chew supplements for dogs. Launching soon. Get the launch email." />
-  <meta name="twitter:image" content="https://www.pawiqpets.com/assets/og-image.png" />
+  <meta name="twitter:image" content="https://www.pawiqpets.com/assets/og-image-v2.png" />
 
   <!-- Preload critical assets -->
-  <link rel="preload" href="./assets/fonts/Thunder-LC.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="./assets/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="./assets/coming-soon/winston-head-unimpressed.svg" as="image" type="image/svg+xml" />
-  <link rel="preload" href="./assets/coming-soon/winston-head-unimpressed-blink.svg" as="image" type="image/svg+xml" />
-  <link rel="preload" href="./assets/coming-soon/winston-head-deadpan-happy.svg" as="image" type="image/svg+xml" />
+  <link rel="preload" href="/assets/fonts/Thunder-ExtraBoldLC.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/barlow-condensed/BarlowCondensed-Medium.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Schema: WebSite -->
   <script type="application/ld+json">
@@ -111,1363 +108,302 @@
 
 
   <style>
-    @font-face { font-family: 'Thunder'; src: url('./assets/fonts/Thunder-LC.woff2') format('woff2'); font-weight: 700 800; font-display: swap; }
-    @font-face { font-family: 'Satoshi'; src: url('./assets/fonts/Satoshi-Variable.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+    @font-face { font-family: "Thunder XB"; src: url("/assets/fonts/Thunder-ExtraBoldLC.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+    @font-face { font-family: "Barlow Condensed"; src: url("/assets/fonts/barlow-condensed/BarlowCondensed-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Barlow Condensed"; src: url("/assets/fonts/barlow-condensed/BarlowCondensed-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+    @font-face { font-family: "Barlow Condensed"; src: url("/assets/fonts/barlow-condensed/BarlowCondensed-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    /* Fallbacks sized to the real fonts, so nothing moves when they load */
+    @font-face { font-family: "Thunder Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"); font-weight: 800; size-adjust: 58.89%; ascent-override: 122.26%; descent-override: 33.96%; line-gap-override: 0%; }
+    @font-face { font-family: "Barlow Fallback"; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Roboto-Regular"); font-weight: 400; size-adjust: 76.16%; ascent-override: 131.3%; descent-override: 26.26%; line-gap-override: 0%; }
+    @font-face { font-family: "Barlow Fallback"; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Roboto-Regular"); font-weight: 500; size-adjust: 77.97%; ascent-override: 128.25%; descent-override: 25.65%; line-gap-override: 0%; }
+    @font-face { font-family: "Barlow Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"); font-weight: 700; size-adjust: 74.85%; ascent-override: 133.59%; descent-override: 26.72%; line-gap-override: 0%; }
 
-    :root { --ink: #00080B; --cream: #F6F6F1; --blue: #7AC3FF; --muted: #595959; }
-    * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
+    :root { --blue: #7AC3FF; --navy: #124669; --gold: #F1D861; --h1: 64px; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--blue); }
     body {
-      margin: 0; min-height: 100vh; display: flex; flex-direction: column;
-      background: var(--blue); color: var(--ink);
-      font-family: 'Satoshi', system-ui, -apple-system, Arial, sans-serif; font-weight: 400; font-size: 16px; line-height: 1.5;
+      margin: 0; background: var(--blue); color: var(--navy); text-align: center;
+      font: 400 20px/28px "Barlow Condensed", "Barlow Fallback", "Arial Narrow", sans-serif;
+      font-synthesis: none; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
     }
-    body > * { width: 100%; }
-    a { color: var(--ink); }
-    button { font: inherit; color: inherit; }
-    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-    h1, h2 { font-family: 'Thunder', 'Satoshi', sans-serif; font-weight: 800; margin: 0; line-height: .95; }
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+    h1, h2, p, ul { margin: 0; padding: 0; }
+    a { color: inherit; }
+    img, svg { display: block; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
-    header.wrap { padding-top: 24px; }
-    .logo { display: block; height: 28px; width: auto; }
-    header a { display: inline-block; line-height: 0; padding: 8px 0; margin: -8px 0; }
+    /* First screen: phone */
+    .hero { position: relative; display: flex; flex-direction: column; align-items: center; min-height: max(100svh, 844px); padding: 32px 0 16px; }
+    .stack { position: relative; width: min(342px, 100% - 48px); display: flex; flex-direction: column; align-items: center; animation: rise 500ms ease-out both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+    .logo { position: relative; width: 152px; height: 44.54px; overflow: hidden; }
+    .logo img { position: absolute; left: -10.07px; top: -63.79px; width: 172.13px; height: 172.13px; max-width: none; }
+    .winston { width: 177.5px; height: 149.9px; margin-top: 23.06px; }
+    h1 { height: 128px; margin-top: 47px; font: 800 var(--h1)/64px "Thunder XB", "Thunder Fallback", "Arial Narrow", sans-serif; letter-spacing: .2px; white-space: nowrap; }
+    h1:focus { outline: none; }
+    h1 span, .sub span { display: block; }
+    h1.in { line-height: 128px; }
+    .sub { min-height: 48px; margin-top: 8px; font-size: 20px; line-height: 24px; font-weight: 500; }
+    .sub.in { display: flex; align-items: center; }
 
-    h1 { grid-area: h1; font-size: 64px; margin-top: 40px; }
-    .lede { grid-area: lede; font-size: 15px; line-height: 1.45; margin: 16px 0 0; max-width: 34ch; }
+    #signupBlock { width: 100%; margin-top: 24px; scroll-margin-top: 232px; }
+    .row { display: flex; flex-direction: column; gap: 8px; }
     .field {
-      display: block; width: 100%; height: 46px; border: 1.5px solid var(--ink); border-radius: 12px; background: #fff;
-      color: var(--ink); padding: 0 16px; font: inherit; font-size: 16px;
+      width: 100%; height: 56px; margin: 0; padding: 0 24px; border: 0; border-radius: 32px; background: #fff; color: var(--navy);
+      font: inherit; font-size: 20px; line-height: 56px; text-align: left; appearance: none; -webkit-appearance: none;
     }
-    .field::placeholder, .post-q-input::placeholder { color: #595959; opacity: 1; }
-    .go {
-      --nudge: 3px; /* Thunder sits high in its box; measured so the glyph gaps above and below match */
-      display: flex; align-items: center; justify-content: center; width: 100%; height: 46px; margin-top: 8px; padding: var(--nudge, 0px) 0 0;
-      border: 0; border-radius: 12px; background: var(--ink); color: var(--cream);
-      font-family: 'Thunder', 'Satoshi', sans-serif; font-weight: 800; font-size: 20px; line-height: 1; letter-spacing: .5px; cursor: pointer;
-      transition: background-color 150ms ease;
+    .field::placeholder { color: #4D6475; opacity: 1; }
+    .btn {
+      width: 100%; height: 56px; margin: 0; padding: 0 32px; border: 0; border-radius: 32px; background: var(--navy); color: #fff;
+      font: inherit; font-weight: 700; font-size: 20px; line-height: 56px; white-space: nowrap; cursor: pointer;
     }
-    .go:hover { background: #1b2427; }
-    .go:active { transform: translateY(1px); }
-    .consent { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 4px; font-size: 14px; cursor: pointer; }
+    .btn.save { background: var(--gold); color: var(--navy); }
+    .btn:disabled { cursor: default; }
+    .consent, .skip { position: relative; display: flex; align-items: center; gap: 8px; width: fit-content; margin: 16px auto 0; font-size: 16px; line-height: 24px; cursor: pointer; }
+    /* Invisible padding: 44px tall tap areas that do not move anything */
+    .consent::after, .skip::after { content: ""; position: absolute; inset: -10px -8px; }
     .consent input {
-      appearance: none; -webkit-appearance: none; flex: 0 0 auto; width: 22px; height: 22px; margin: 0;
-      border: 1.5px solid var(--ink); border-radius: 6px; background: #fff no-repeat center / 16px 16px; cursor: pointer;
+      appearance: none; -webkit-appearance: none; flex: none; width: 16px; height: 16px; margin: 0; border: 2px solid var(--navy); border-radius: 4px;
+      background: #fff center / 12px 12px no-repeat; cursor: pointer;
     }
-    .consent input:checked {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%2300080B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    }
-    .consent input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-    .hero { display: contents; }
-    #signupBlock, #postQuestion { grid-area: form; }
+    .consent input:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.3l2.7 2.7L10 3.4' fill='none' stroke='%23124669' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+    .skip { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 500; font-size: 16px; line-height: 24px; text-decoration: underline; text-underline-offset: 4px; }
+    .err { min-height: 24px; margin-top: 8px; font-size: 16px; line-height: 24px; }
+    .off { visibility: hidden; }
 
-    .fade-swap { transition: opacity 320ms ease-in-out; }
-    .is-hidden { opacity: 0 !important; pointer-events: none !important; }
-    .is-gone { display: none; }
-    .hidden { display: none; }
-    .post-q { display: grid; gap: 12px; }
-    .post-q.is-gone, .post-q-form.is-gone, .post-q-prompt.is-gone, .post-q-title.is-gone { display: none; }
-    .post-q-title { font-family: 'Thunder', 'Satoshi', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; }
-    .post-q-prompt { font-size: 17px; }
-    .post-q-form { display: flex; gap: 8px; }
-    .post-q-input { flex: 1 1 auto; min-width: 0; height: 46px; border: 1.5px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); padding: 0 16px; font: inherit; font-size: 16px; }
-    .post-q-form .go, .post-q-form .go:active { --nudge: 0px; }
-    .post-q-form .go { width: 56px; margin-top: 0; font-family: 'Satoshi', sans-serif; font-size: 22px; flex: 0 0 auto; }
-    .success { font-family: 'Thunder', 'Satoshi', sans-serif; font-weight: 800; font-size: 32px; }
+    .links { position: relative; margin-top: auto; padding-top: 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .links div { display: flex; }
+    .social { gap: 16px; }
+    .social a { position: relative; width: 24px; height: 24px; }
+    .social a::after { content: ""; position: absolute; inset: -16px -8px -4px; }
+    .pages { gap: 24px; font-size: 16px; line-height: 24px; font-weight: 500; }
+    .pages a, .all, .latest a { text-underline-offset: 4px; }
+    .pages a { position: relative; }
+    .pages a::after { content: ""; position: absolute; inset: -4px -8px -16px; }
 
-    main.grid { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "h1" "lede" "circle" "form" "wait"; align-content: start; }
-    main.grid > * { min-width: 0; }
-    .peek { --wh: 112px; --b: 31px; grid-area: circle; justify-self: center; position: relative; width: 150px; height: 150px; margin: 4px 0 24px; border-radius: 50%; background: var(--cream); overflow: hidden; }
-    .peek img {
-      position: absolute; left: 50%; margin-left: calc(var(--wh) / -2); width: var(--wh); height: auto; bottom: calc(-1 * var(--b));
-      transform-origin: 50% 75%; transform: translateY(calc(100% - var(--b)));
-    }
-    /* unimpressed and blink are framed differently from deadpan-happy; these offsets line their drawing up with it */
-    .peek img[data-f="u"] {
-      width: calc(var(--wh) * 0.9948); margin-left: calc(var(--wh) * -0.4974); bottom: calc(-1 * (var(--b) - var(--wh) * 0.0674));
-      transform: translateY(calc(100% - var(--b) + var(--wh) * 0.0674));
-    }
-    .peek.up img { transform: translateY(0); transition: transform 1.2s ease-out; }
-    /* While you wait: plain text on the blue page. --t is one line of link text; the invisible ::before areas make every tap target 44px tall without overlapping */
-    .wait { grid-area: wait; margin-top: 28px; --t: 18.9px; }
-    .wait h2 { font-size: 22px; line-height: 1; margin: 0 0 10px; }
-    .latest ul { list-style: none; margin: 0; padding: 0; }
-    .latest li + li { margin-top: 4px; }
-    .latest li:nth-child(3) { display: none; }
-    /* audit round 2 #5: real 44px links instead of invisible hit areas */
-    .latest a, .all { display: flex; align-items: center; min-height: 44px; width: fit-content; font-size: 14px; line-height: 1.35; color: var(--ink); }
-    .latest a { text-decoration: underline; text-underline-offset: 3px; }
-    .all { margin-top: 12px; text-decoration: none; }
-    .all::after { content: "\2192"; content: "\2192" / ""; margin-left: 6px; }
-    .follow { display: flex; align-items: center; gap: 0; margin: 20px 0 0; }
-    .follow span { font-size: 15px; margin-right: 4px; }
-    .icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; }
-    .icon svg { width: 24px; height: 24px; fill: var(--ink); }
+    /* Props and paws. Positions follow the screen width and sit beside the same content at every size */
+    .props { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .props img { position: absolute; max-width: none; aspect-ratio: 1; height: auto; }
+    .prop { filter: drop-shadow(2px 4px 3px rgba(12,58,92,.30)) drop-shadow(18px 22px 18px rgba(12,58,92,.24)); }
+    .paw { opacity: .22; transform: rotate(var(--r)); }
+    .paw1, .paw2, .paw4, .bandana { display: none; }
+    .ball { --w: min(70.6px, 16.41vw); width: var(--w); left: min(32px, 7.436vw); top: calc(119px - var(--w) / 2); }
+    .bowl { --w: min(114.7px, 26.667vw); width: var(--w); left: max(-44.1px, -10.256vw); top: calc(276px - var(--w) / 2); }
+    .bone { --w: min(132.3px, 30.769vw); width: var(--w); left: calc(50% + max(115px, 29.487vw)); top: calc(514px - var(--w)); }
+    .paw3 { --r: 20deg; --w: min(79.4px, 18.462vw); width: var(--w); right: min(7.7px, 1.795vw); top: calc(279px - var(--w) / 2 - max(0px, (390px - 100vw) * .6)); }
+    @media (min-width: 431px) { .bone { left: auto; right: -44.1px; } }
+    @media (max-width: 359px) { .paw3 { display: none; } }
 
-    footer.wrap { padding-top: 48px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); font-size: 14px; }
-    footer .inner { display: flex; align-items: center; column-gap: 4px; row-gap: 0; border-top: 1px solid #00080B; padding-top: 8px; }
-    footer .inner a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
-    footer .inner a:first-child { margin-left: -6px; }
-    .paw { margin-left: auto; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; touch-action: manipulation; transform-origin: 50% 80%; animation: wig 7s ease-in-out 2s infinite; }
-    .paw svg { width: 28px; height: 28px; fill: currentColor; }
-    #pawTrigger.hidden { display: none; }
-    @keyframes wig { 0%, 88%, 100% { transform: rotate(0); } 90% { transform: rotate(-10deg); } 92% { transform: rotate(8deg); } 94% { transform: rotate(-5deg); } 96% { transform: rotate(3deg); } }
-    p.legal { font-size: 12px; line-height: 1.25; max-width: 72ch; margin: 8px 0 4px; }
-    p.copy { font-size: 12px; line-height: 1.3; margin: 0; }
-    @media (prefers-reduced-motion: reduce) {
-      .paw { animation: none; }
-      .peek img { transform: translateY(0) !important; transition: none !important; }
-    }
+    /* While you wait */
+    .wait { width: min(342px, 100% - 48px); margin: 0 auto; padding-top: 40px; }
+    h2 { font-size: 28px; line-height: 36px; font-weight: 700; }
+    .wait p { font-size: 18px; line-height: 28px; text-wrap: balance; }
+    h2 + p { margin-top: 8px; }
+    .latest { margin-top: 12px; text-align: left; font-size: 18px; line-height: 24px; font-weight: 500; }
+    .latest ul { list-style: none; }
+    .latest li + li { border-top: 1px solid rgba(18,70,105,.25); }
+    .latest a { position: relative; display: block; padding: 14px 24px 14px 0; text-decoration: none; }
+    .latest a::after { content: ""; position: absolute; right: 3px; top: 21px; width: 9px; height: 9px; border: solid var(--navy); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+    .all { position: relative; display: block; width: fit-content; margin: 24px auto 0; font-size: 18px; line-height: 24px; font-weight: 500; }
+    .all::after { content: ""; position: absolute; inset: -10px -8px; }
+    .legal { width: min(342px, 100% - 48px); margin: 0 auto; padding: 40px 0; font-size: 12px; line-height: 16px; }
+    .legal p { text-wrap: balance; }
 
-    @media (min-width: 900px) {
-      .wrap { padding: 0 40px; }
-      header.wrap { padding-top: 32px; }
-      .logo { height: 34px; }
-      main.grid {
-        --h1: clamp(64px, min(9.444vw, (min(100vw, 1240px) - 556px) / 4.2), 148px);
-        grid-template-columns: minmax(0, 1fr) 420px; grid-template-areas: "h1 circle" "lede circle" "form circle" "wait .";
-        column-gap: 56px; row-gap: 0; align-items: start; align-content: center; padding-top: clamp(32px, 4vh, 56px); padding-bottom: clamp(32px, 4vh, 56px);
-      }
-      h1 { font-size: var(--h1); margin-top: 0; white-space: nowrap; }
-      .lede { font-size: 18px; margin: 16px 0 24px; }
-      .consent { font-size: 15px; }
-      .formrow { display: flex; gap: 10px; max-width: 600px; }
-      .field { height: 52px; font-size: 17px; }
-      .go { --nudge: 4px; width: auto; padding: var(--nudge, 0px) 26px 0; height: 52px; font-size: 22px; margin-top: 0; flex: none; }
-      .post-q-input { height: 52px; font-size: 17px; }
-      .peek { --wh: 186px; --b: 52px; width: 250px; height: 250px; margin: 0; align-self: center; }
-      .wait { margin-top: 48px; --t: 21.6px; }
-      .wait h2 { font-size: 24px; }
-      .latest a, .all { font-size: 16px; }
-      .follow span { font-size: 14px; }
-      footer.wrap { margin-top: 0; padding-top: 0; }
-      footer .inner { padding-top: 4px; }
-      p.legal { font-size: 12px; max-width: 640px; margin: 4px 0 4px; }
-      p.copy { font-size: 12px; }
-    }
+    @media (min-width: 768px) {
+      :root { --h1: clamp(64px, 6.6667vw, 96px); }
+      .hero { min-height: max(100svh, 900px); padding: 112.5px 0 24px; }
+      .stack { width: auto; }
+      .logo { width: 264.5px; height: 77.51px; }
+      .logo img { left: -17.51px; top: -111.01px; width: 299.53px; height: 299.53px; }
+      .winston { width: 248px; height: 210px; margin-top: 20.6px; }
+      h1, h1.in { height: var(--h1); margin-top: 16px; line-height: var(--h1); }
+      h1 span, .sub span { display: inline; }
+      .sub { min-height: 32px; font-size: 24px; line-height: 32px; }
+      #signupBlock { margin-top: 32px; scroll-margin-top: 360px; }
+      .row { flex-direction: row; justify-content: center; }
+      .field { width: 320px; }
+      .btn { width: auto; background: var(--gold); color: var(--navy); }
+      .social { gap: 24px; }
+      .social a::after { inset: -16px -10px -4px; }
+      .pages { gap: 32px; }
 
-    /* ============================================================
-       GAME OVERLAY (colours restyled to the pawIQ palette)
-       ============================================================ */
-    #gameOverlay {
-      position: fixed; inset: 0; z-index: 400; background: var(--cream); color: var(--ink);
-      opacity: 0; pointer-events: none; display: none; transition: opacity 0.4s ease;
-      flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
-    }
-    #gameOverlay.active { display: flex; opacity: 1; pointer-events: all; }
-    #gameClose {
-      position: absolute; top: 16px; right: 16px; z-index: 410; width: 44px; height: 44px;
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-      background: var(--cream); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 12px;
-      font-size: 22px; line-height: 1;
-    }
-    #ambientCanvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-    #gameCanvas { position: absolute; inset: 0; z-index: 1; display: block; pointer-events: none; }
-    #gameOverlay.active #gameCanvas { pointer-events: all; }
+      /* --d: how far the headline has shrunk, so props below it stay beside the form */
+      .hero { --d: calc(96px - var(--h1)); }
+      .paw1, .paw2, .paw4, .bandana { display: block; }
+      .paw { --w: min(128px, 8.8889vw); width: var(--w); }
+      .ball { --w: min(128px, 8.8889vw); left: min(160px, 11.1111vw); top: calc(152px - var(--w) / 2); }
+      .bandana { --w: min(240px, 16.6667vw); width: var(--w); right: max(-8px, -.5556vw); top: calc(168px - var(--w) / 2); }
+      .bowl { --w: min(231px, 16.0417vw); left: max(-34px, -2.3611vw); top: calc(647.5px - var(--d) - var(--w) / 2); }
+      .bone { --w: min(265px, 18.4028vw); left: auto; right: max(-54px, -3.75vw); top: calc(549.5px - var(--d) - var(--w) / 2); }
+      .paw1 { --r: -20deg; left: calc(50% - min(377px, 24.1vw + 30px)); top: calc(120px - var(--w) / 2); }
+      .paw2 { --r: -50deg; left: min(94px, 6.5278vw); top: calc(361px - var(--w) / 2); }
+      .paw3 { --r: 10deg; left: calc(50% + min(324px, 22.5vw)); right: auto; top: calc(343px - var(--w) / 2); }
+      .paw4 { --r: -30deg; left: calc(50% + min(313px, 21.7361vw)); top: calc(689px - var(--d) - var(--w) / 2 + max(0px, (1440px - 100vw) * .12)); }
 
-    #gameHUD {
-      position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; justify-content: center;
-      align-items: flex-start; gap: 32px; padding: 18px 20px 14px; pointer-events: none; transition: opacity 0.3s ease;
+      .wait { width: auto; max-width: 1240px; padding: 56px 24px 0; }
+      h2 { font-size: 32px; }
+      .wait p { font-size: 20px; }
+      .latest { margin-top: 24px; }
+      .latest ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 40px; }
+      .latest li + li { border: 0; }
+      .latest a { padding: 0; text-decoration: underline; }
+      .latest a::after { inset: -8px; width: auto; height: auto; border: 0; transform: none; }
+      .legal { width: auto; padding: 40px 24px 56px; font-size: 14px; }
     }
-    #gameHUD.hidden { display: none; }
-    #gameHUD .hud-item { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-    #gameHUD .hud-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink); }
-    #scoreDisplay { font-family: 'Thunder', sans-serif; font-weight: 800; font-size: 26px; color: var(--ink); line-height: 1; }
-    #heartsDisplay { font-size: 20px; line-height: 1; color: var(--ink); letter-spacing: 2px; }
-
-    .game-screen {
-      position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; padding: 24px; transition: opacity 0.4s ease; pointer-events: all;
-    }
-    .game-screen.hidden { opacity: 0; pointer-events: none; }
-    #introScreen .intro-logo { width: min(120px, 40vw); margin-bottom: 16px; }
-    #introScreen .intro-headline { font-family: 'Thunder', sans-serif; font-weight: 800; font-size: clamp(32px, 6vw, 56px); color: var(--ink); line-height: 1.05; text-align: center; margin-bottom: 10px; }
-    #introScreen .intro-headline span { color: var(--ink); }
-    #introScreen .intro-desc { font-size: 15px; color: var(--ink); text-align: center; max-width: 380px; line-height: 1.55; margin: 0 0 24px; }
-    #introScreen .legend { display: flex; gap: 28px; margin-bottom: 28px; align-items: center; }
-    #introScreen .legend-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-    #introScreen .legend-canvas { width: 48px; height: 36px; }
-    #introScreen .legend-label { font-size: 12px; color: var(--ink); text-align: center; line-height: 1.3; }
-    .game-cta-btn {
-      font-family: 'Thunder', sans-serif; font-weight: 800; font-size: 18px; background: var(--ink); color: var(--cream);
-      border: none; border-radius: 12px; padding: 16px 48px; min-height: 48px; cursor: pointer; letter-spacing: 0.3px;
-    }
-    .game-cta-btn:hover { background: #1b2427; }
-    #endScreen { background: var(--cream); }
-    #endScreen .end-icon { font-size: 52px; margin-bottom: 12px; }
-    #endScreen .end-headline { font-family: 'Thunder', sans-serif; font-weight: 800; font-size: clamp(28px, 5vw, 44px); color: var(--ink); text-align: center; margin-bottom: 8px; line-height: 1.1; }
-    #endScreen .end-score { font-family: 'Thunder', sans-serif; font-weight: 800; font-size: 32px; color: var(--ink); margin-bottom: 8px; }
-    #endScreen .end-sub { font-size: 14px; color: var(--ink); text-align: center; max-width: 320px; line-height: 1.55; margin: 0 0 24px; }
-    #slomoText { position: absolute; inset: 0; z-index: 7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
-    #slomoText.visible { opacity: 1; }
-    #slomoText .slomo-line1 { font-family: 'Thunder', sans-serif; font-weight: 800; font-size: clamp(24px, 4vw, 36px); color: var(--ink); text-align: center; }
-    #slomoText .slomo-line2 { font-size: 15px; color: var(--ink); font-style: italic; text-align: center; }
-
-    #emailGate {
-      position: absolute; inset: 0; z-index: 8; background: rgba(246,246,241,0.94);
-      display: flex; align-items: center; justify-content: center; padding: 24px;
-      opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
-    }
-    #emailGate.visible { opacity: 1; pointer-events: all; }
-    #emailGateCard { background: #fff; border: 1.5px solid var(--ink); border-radius: 16px; padding: 32px 24px; max-width: 380px; width: 100%; text-align: center; }
-    @keyframes pawBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-    #emailGateCard .gate-paw { font-size: 48px; display: block; margin-bottom: 12px; animation: pawBob 1.6s ease-in-out infinite; }
-    @media (prefers-reduced-motion: reduce) { #emailGateCard .gate-paw { animation: none; } }
-    #emailGateCard .gate-eyebrow { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
-    #emailGateCard .gate-headline { font-family: 'Thunder', sans-serif; font-weight: 800; font-size: clamp(24px, 4vw, 30px); color: var(--ink); line-height: 1.1; margin-bottom: 10px; }
-    #emailGateCard .gate-headline span { color: var(--ink); }
-    #emailGateCard .gate-body { font-size: 14px; color: var(--ink); line-height: 1.55; margin: 0 0 20px; }
-    #gateEmailInput { width: 100%; background: #fff; border: 1.5px solid var(--ink); color: var(--ink); padding: 12px 14px; border-radius: 12px; font-size: 16px; font-family: 'Satoshi', system-ui, sans-serif; margin-bottom: 12px; }
-    #gateEmailInput::placeholder { color: #595959; opacity: 1; }
-    #emailGateCard .gate-consent { display: flex; gap: 8px; align-items: center; justify-content: center; margin-bottom: 16px; text-align: left; }
-    #emailGateCard .gate-consent input { accent-color: var(--ink); flex-shrink: 0; width: 20px; height: 20px; margin: 0; }
-    #emailGateCard .gate-consent label { font-size: 13px; color: var(--ink); line-height: 1.4; }
-    .gate-consent-text { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-    .consent-link { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
-    .consent-line { }
-    #gateSubmitBtn { width: 100%; font-family: 'Thunder', sans-serif; font-weight: 800; font-size: 18px; background: var(--ink); color: var(--cream); border: none; border-radius: 12px; padding: 14px; cursor: pointer; margin-bottom: 12px; letter-spacing: 0.3px; }
-    #gateSkipLink { font-size: 14px; color: var(--ink); text-decoration: underline; cursor: pointer; background: none; border: none; display: block; margin: 0 auto; min-height: 44px; padding: 0 12px; }
+    @media (prefers-reduced-motion: reduce) { .stack { animation: none; } }
   </style>
 </head>
 
 <body>
-<header class="wrap">
-  <a href="/"><picture><source srcset="./assets/coming-soon/logo-charcoal.webp" type="image/webp" /><img class="logo" src="./assets/coming-soon/logo-charcoal.png" alt="pawIQ" width="89" height="28" /></picture></a>
-</header>
-
-<main class="wrap grid">
+<main>
   <section class="hero">
-    <h1>Almost ready.</h1>
-    <p class="lede">Soft chew supplements that support your dog&rsquo;s everyday health. Leave your email and you will hear first when we launch.</p>
-
-    <div class="peek" id="peek" aria-hidden="true"><img src="./assets/coming-soon/winston-head-deadpan-happy.svg" alt="" aria-hidden="true" width="48" height="57" /></div>
-
-    <div id="signupBlock" class="fade-swap">
-      <form id="signupForm" action="https://script.google.com/macros/s/AKfycbw6PuYM1BH9OMDLZjissJ6gjEDLKCFDfh7E1bSyZ5LFBeUA7w15Xusd-lBFktjaXdFz-A/exec" method="POST">
-        <input type="text" name="company" style="display:none">
-        <input type="hidden" name="page" value="https://www.pawiqpets.com/" />
-        <input type="hidden" name="user_agent" id="uaField" value="" />
-        <div class="formrow">
-          <input
-            class="field"
-            type="email"
-            name="email"
-            placeholder="Email address"
-            aria-label="Email address"
-            required
-            inputmode="email"
-            autocomplete="email"
-            pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
-            title="Please enter a valid email address (example: name@example.com)"
-          />
-          <button class="go" id="ctaBtn" type="submit" aria-label="Notify me.">Let me know.</button>
-        </div>
-        <label class="consent">
-          <input type="checkbox" name="consent" value="yes" required />
-          <span class="consent-line">I agree to receive email updates from pawIQ.</span>
-        </label>
-      </form>
+    <div class="props" aria-hidden="true">
+      <img class="paw paw1" src="/assets/home/paw.svg" alt="" width="128" height="128" loading="lazy" />
+      <img class="paw paw2" src="/assets/home/paw.svg" alt="" width="128" height="128" loading="lazy" />
+      <img class="paw paw3" src="/assets/home/paw.svg" alt="" width="128" height="128" />
+      <img class="paw paw4" src="/assets/home/paw.svg" alt="" width="128" height="128" loading="lazy" />
+      <img class="prop ball" src="/assets/home/ball.svg" alt="" width="128" height="128" />
+      <img class="prop bandana" src="/assets/home/bandana.svg" alt="" width="240" height="240" loading="lazy" />
+      <img class="prop bowl" src="/assets/home/bowl.svg" alt="" width="231" height="231" />
+      <picture><source media="(min-width: 768px)" srcset="/assets/home/bone-desktop.svg" /><img class="prop bone" src="/assets/home/bone-phone.svg" alt="" width="265" height="265" /></picture>
     </div>
 
-    <div id="postQuestion" class="post-q fade-swap hidden is-gone is-hidden" aria-live="polite">
-      <div class="post-q-title">Thank you. One quick question.</div>
-      <div id="postQPrompt" class="post-q-prompt fade-swap"></div>
-      <form id="postQForm" class="post-q-form fade-swap">
-        <input type="hidden" id="postQPromptId" value="" />
-        <input id="postQAnswer" class="post-q-input" type="text" placeholder="One sentence is enough." aria-label="Your answer" maxlength="240" autocomplete="off" />
-        <button class="go" type="submit" aria-label="Send feedback"><span aria-hidden="true">&rarr;</span></button>
-      </form>
-      <div id="postQThanks" class="success fade-swap hidden is-hidden" aria-live="polite">Appreciate it.</div>
+    <div class="stack">
+      <div class="logo"><img src="/assets/home/logo-primary-navy.svg" alt="pawIQ" width="300" height="300" /></div>
+      <img class="winston" src="/assets/home/winston-blob.svg" alt="Winston, the pawIQ dog" width="248" height="210" />
+      <h1 id="headline" tabindex="-1"><span>Good Dogs.</span> <span>Good Things.</span></h1>
+      <p class="sub" id="subline" aria-live="polite"><span>Soft chew supplements for dogs.</span> <span>Coming soon.</span></p>
+
+      <div id="signupBlock">
+        <form id="signupForm" action="https://script.google.com/macros/s/AKfycbw6PuYM1BH9OMDLZjissJ6gjEDLKCFDfh7E1bSyZ5LFBeUA7w15Xusd-lBFktjaXdFz-A/exec" method="POST">
+          <input type="text" name="company" style="display:none" tabindex="-1" autocomplete="off" />
+          <input type="hidden" name="page" value="https://www.pawiqpets.com/" />
+          <input type="hidden" name="user_agent" value="" />
+          <div class="row">
+            <input class="field" type="email" name="email" placeholder="Email address" aria-label="Email address" required inputmode="email" autocomplete="email" pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}" title="Please enter a valid email address (example: name@example.com)" />
+            <button class="btn" id="ctaBtn" type="submit">Tell Me First</button>
+          </div>
+          <label class="consent"><input type="checkbox" name="consent" value="yes" required /><span>I agree to receive email updates from pawIQ.</span></label>
+        </form>
+        <form id="nameForm" hidden>
+          <div class="row">
+            <input class="field" type="text" name="feedback" placeholder="Your dog's name" aria-label="Your dog's name" maxlength="40" autocomplete="off" />
+            <button class="btn save" type="submit">Save</button>
+          </div>
+          <button class="skip" id="skipBtn" type="button">Skip</button>
+        </form>
+        <p class="err" id="formError" role="alert"></p>
+      </div>
+    </div>
+
+    <div class="links">
+      <div class="social">
+        <a href="https://www.instagram.com/pawiqpets/" data-network="instagram" target="_blank" rel="noopener" aria-label="pawIQ on Instagram"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#124669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+        <a href="https://www.tiktok.com/@pawiqpets" data-network="tiktok" target="_blank" rel="noopener" aria-label="pawIQ on TikTok"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#124669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V3c.4 2.6 2.4 4.6 5 5"/></svg></a>
+        <a href="https://www.youtube.com/@pawIQpets" data-network="youtube" target="_blank" rel="noopener" aria-label="pawIQ on YouTube"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#124669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+        <a href="https://www.facebook.com/pawiqpets" data-network="facebook" target="_blank" rel="noopener" aria-label="pawIQ on Facebook"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#124669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="https://www.pinterest.com/pawIQpets/" data-network="pinterest" target="_blank" rel="noopener" aria-label="pawIQ on Pinterest"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#124669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 20.8L12 9.8M10.6 14.2c.6.9 1.6 1.4 2.7 1.4 2.3 0 3.9-1.9 3.9-4.3 0-2.6-2.2-4.6-5-4.6-3.1 0-5.1 2.2-5.1 4.7 0 1.2.4 2.2 1.2 2.7"/></svg></a>
+      </div>
+      <div class="pages"><a href="/blogs/learn" data-learn>Learn</a><a href="/pages/tools" data-learn>Tools</a><a href="/policies/privacy-policy">Privacy</a></div>
     </div>
   </section>
 
-
   <section class="wait">
-    <h2>While you wait.</h2>
+    <h2>While You Wait</h2>
+    <p>pawIQ makes soft chew supplements for dogs.</p>
+    <p>In the meantime, we answer the questions dog people actually ask.</p>
     <!-- LATEST START -->
     <nav class="latest" aria-label="Latest Learn guides"><ul><li><a href="/blogs/learn/complete-balanced-dog-food">What does complete and balanced mean on dog food?</a></li><li><a href="/blogs/learn/dog-loose-stool-acting-normal">Why does my dog have loose stool but act normal?</a></li><li><a href="/blogs/learn/how-much-water-should-a-dog-drink">How much water should a dog drink a day?</a></li></ul></nav>
     <!-- LATEST END -->
-    <a class="all" id="allLearn" href="/blogs/learn">All Learn guides</a>
-    <div class="follow">
-      <span>Follow along.</span>
-      <a class="icon" href="https://www.instagram.com/pawiqpets/" data-network="instagram" target="_blank" rel="noopener" aria-label="pawIQ on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a>
-      <a class="icon" href="https://www.tiktok.com/@pawiqpets" data-network="tiktok" target="_blank" rel="noopener" aria-label="pawIQ on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
-      <a class="icon" href="https://www.youtube.com/@pawIQpets" data-network="youtube" target="_blank" rel="noopener" aria-label="pawIQ on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-      <a class="icon" href="https://www.facebook.com/pawiqpets" data-network="facebook" target="_blank" rel="noopener" aria-label="pawIQ on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
-      <a class="icon" href="https://www.pinterest.com/pawIQpets/" data-network="pinterest" target="_blank" rel="noopener" aria-label="pawIQ on Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a>
-    </div>
+    <a class="all" href="/blogs/learn" data-learn>All Learn Guides</a>
   </section>
 </main>
 
-<footer class="wrap">
-  <div class="inner"><a class="learn-link" href="/pages/tools">Tools</a><a class="learn-link" href="/blogs/learn">Learn</a><a class="learn-link" href="/policies/privacy-policy">Privacy Policy</a><button id="pawTrigger" class="paw" type="button" aria-label="Play Treat Catcher game"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="4.6" cy="11" rx="2.3" ry="3"/><ellipse cx="9" cy="5.8" rx="2.3" ry="3.1"/><ellipse cx="15" cy="5.8" rx="2.3" ry="3.1"/><ellipse cx="19.4" cy="11" rx="2.3" ry="3"/><path d="M12 11.2c-3.3 0-6.2 3.6-6.2 6.2 0 1.9 1.6 2.8 3.2 2.8 1.2 0 2-.5 3-.5s1.8.5 3 .5c1.6 0 3.2-.9 3.2-2.8 0-2.6-2.9-6.2-6.2-6.2z"/></svg></button></div>
-  <p class="legal">pawIQ chews are daily supplements, not a substitute for veterinary care. Talk to your veterinarian before starting any new supplement, especially if your dog has a health condition, is pregnant or nursing, or takes medication.</p>
-  <p class="copy">&copy; 2026 Pawz Best Group Inc. All rights reserved.</p>
+<footer class="legal">
+  <p>pawIQ chews are daily supplements, not a substitute for veterinary care. Talk to your veterinarian before starting any new supplement, especially if your dog has a health condition, is pregnant or nursing, or takes medication.</p>
+  <p>&copy; 2027 Pawz Best Group Inc. All rights reserved.</p>
 </footer>
 
-<!-- GAME OVERLAY -->
-<div id="gameOverlay" role="dialog" aria-modal="true" aria-label="Treat Catcher Game">
-  <canvas id="ambientCanvas"></canvas>
-  <canvas id="gameCanvas"></canvas>
-
-  <button id="gameClose" aria-label="Close game">&times;</button>
-
-  <!-- HUD -->
-  <div id="gameHUD" class="hidden">
-    <div class="hud-item">
-      <span class="hud-label">Score</span>
-      <span id="scoreDisplay">0</span>
-    </div>
-    <div class="hud-item">
-      <span class="hud-label">Lives</span>
-      <span id="heartsDisplay">&#9829;&#9829;&#9829;&#9829;&#9829;</span>
-    </div>
-  </div>
-
-  <!-- Slo-mo text -->
-  <div id="slomoText">
-    <div class="slomo-line1">This one's the good stuff.</div>
-    <div class="slomo-line2">So is our newsletter.</div>
-  </div>
-
-  <!-- Email gate -->
-  <div id="emailGate">
-    <div id="emailGateCard">
-      <span class="gate-paw">🐾</span>
-      <div class="gate-eyebrow">One sec</div>
-      <div class="gate-headline">Your pup's waiting.<br><span>So are we.</span></div>
-      <p class="gate-body">Drop your email and we'll let you know the moment pawIQ launches.</p>
-      <input type="text" name="company" style="display:none" id="gateHoneypot" />
-      <input type="email" id="gateEmailInput" placeholder="your@email.com" inputmode="email" autocomplete="email" />
-      <div class="gate-consent">
-        <input type="checkbox" id="gateConsentCheck" />
-        <label for="gateConsentCheck" class="gate-consent-text"><span class="consent-line">I agree to receive email updates from pawIQ.</span><a class="consent-link" href="/policies/privacy-policy">Privacy Policy</a></label>
-      </div>
-      <button id="gateSubmitBtn">Get Early Access</button>
-      <button id="gateSkipLink">Skip for now</button>
-    </div>
-  </div>
-
-  <!-- Intro screen -->
-  <div id="introScreen" class="game-screen">
-    <img src="./assets/coming-soon/logo-charcoal.png" alt="pawIQ" class="intro-logo" onerror="this.style.display='none'" />
-    <div class="intro-headline">Catch the <span>Good Stuff.</span></div>
-    <p class="intro-desc">Help your pup catch the supplements. Dodge the chocolate. Simple, right? (It's a metaphor.)</p>
-    <div class="legend">
-      <div class="legend-item">
-        <canvas class="legend-canvas" id="legendChew" width="60" height="36"></canvas>
-        <div class="legend-label">Catch<br>Supplements</div>
-      </div>
-      <div class="legend-item">
-        <canvas class="legend-canvas" id="legendBall" width="48" height="36"></canvas>
-        <div class="legend-label">Dodge<br>Chocolate</div>
-      </div>
-    </div>
-    <button class="game-cta-btn" id="startGameBtn">Let's Go</button>
-  </div>
-
-  <!-- End screen -->
-  <div id="endScreen" class="game-screen hidden">
-    <div class="end-icon" id="endIcon">&#127942;</div>
-    <div class="end-headline" id="endHeadline">You crushed it.</div>
-    <div class="end-score" id="endScore">0</div>
-    <p class="end-sub" id="endSub">Your pup's routine is officially sorted.</p>
-
-    <!-- Name capture + leaderboard (lose state only) -->
-    <div id="leaderboardSection" style="display:none; width:100%; max-width:320px; margin-bottom:16px;">
-      <div id="nameCapture" style="margin-bottom:14px;">
-        <input id="playerNameInput" aria-label="Your name" type="text" maxlength="20" placeholder="Enter your name for the board" autocomplete="off"
-          style="width:100%;box-sizing:border-box;background:#fff;border:1.5px solid #00080B;color:#00080B;padding:11px 14px;border-radius:12px;outline:none;font-size:16px;font-family:'Satoshi',system-ui,sans-serif;margin-bottom:8px;" />
-        <div id="nameError" style="color:#00080B;font-size:12px;font-family:'Satoshi',system-ui,sans-serif;min-height:16px;margin-bottom:4px;"></div>
-        <button id="submitNameBtn" style="width:100%;font-family:'Thunder',sans-serif;font-weight:800;font-size:15px;background:#00080B;color:#F6F6F1;border:none;border-radius:12px;padding:12px;cursor:pointer;letter-spacing:0.3px;">Add to Leaderboard</button>
-      </div>
-      <div id="leaderboardDisplay" style="display:none;">
-        <div style="font-family:'Satoshi',system-ui,sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#00080B;margin-bottom:10px;">Top 3</div>
-        <div id="leaderboardRows"></div>
-      </div>
-    </div>
-
-    <button class="game-cta-btn" id="playAgainBtn">Play Again</button>
-  </div>
-</div>
-
 <script>
-  // Populate user agent field
-  const ua = document.getElementById("uaField");
-  if (ua) ua.value = navigator.userAgent;
+(function () {
+  var signup = document.getElementById("signupForm");
+  var nameForm = document.getElementById("nameForm");
+  var headline = document.getElementById("headline");
+  var subline = document.getElementById("subline");
+  var error = document.getElementById("formError");
+  var skip = document.getElementById("skipBtn");
+  var FAILED = "That didn't go through. Please try again.";
+  var saved = null; // the confirmed sign-up: its fields plus the sheet row number
 
-  const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbw6PuYM1BH9OMDLZjissJ6gjEDLKCFDfh7E1bSyZ5LFBeUA7w15Xusd-lBFktjaXdFz-A/exec";
+  function track(name, params) { try { gtag("event", name, params || {}); } catch (e) {} }
 
-  const form = document.getElementById("signupForm");
-  const signupBlock = document.getElementById("signupBlock");
-  const postQWrap = document.getElementById("postQuestion");
-  const postQPrompt = document.getElementById("postQPrompt");
-  const postQPromptId = document.getElementById("postQPromptId");
-  const postQForm = document.getElementById("postQForm");
-  const postQAnswer = document.getElementById("postQAnswer");
-  const postQThanks = document.getElementById("postQThanks");
-
-  let lastEmail = "";
-  let lastRowId = "";
-  let rowIdPromise = null;
-
-
-  const prompts = [
-    { id: "q1", text: "What makes staying consistent with supplements hard?" },
-    { id: "q2", text: "What frustrates you most about dog supplements?" },
-    { id: "q3", text: "Why did you start using supplements in the first place?" }
-  ];
-
-  function showPostQuestion() {
-    if (!postQWrap || !postQPrompt || !postQPromptId) return;
-
-    if (postQThanks) {
-      postQThanks.classList.add("is-hidden");
-      postQThanks.classList.add("hidden");
-    }
-    if (postQForm) {
-      postQForm.classList.remove("is-hidden");
-      postQForm.classList.remove("is-gone");
-    }
-    if (postQPrompt) {
-      postQPrompt.classList.remove("is-hidden");
-      postQPrompt.classList.remove("is-gone");
-    }
-    const title = postQWrap.querySelector(".post-q-title");
-    if (title) {
-      title.classList.remove("is-hidden");
-      title.classList.remove("is-gone");
-    }
-
-    const pick = prompts[Math.floor(Math.random() * prompts.length)];
-    postQPrompt.textContent = pick.text;
-    postQPromptId.value = pick.id;
-
-    postQWrap.classList.remove("is-gone");
-    postQWrap.classList.remove("hidden");
-
-    window.setTimeout(() => {
-      postQWrap.classList.remove("is-hidden");
-    }, 20);
+  // Resolves with the script's reply, or rejects on any failed request
+  function post(fields) {
+    var stop = new AbortController();
+    var timer = setTimeout(function () { stop.abort(); }, 45000);
+    return fetch(signup.action, { method: "POST", body: new URLSearchParams(fields), signal: stop.signal })
+      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
+      .then(function (text) { return text.trim(); })
+      .finally(function () { clearTimeout(timer); });
   }
 
-  if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
+  signup.elements.user_agent.value = navigator.userAgent;
 
-      const emailField = form.querySelector('input[name="email"]');
-      const consentField = form.querySelector('input[name="consent"]');
+  signup.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var button = signup.querySelector("button");
+    if (button.disabled) return;
+    var fields = Object.fromEntries(new FormData(signup));
+    button.disabled = true;
+    error.textContent = "";
+    post(fields).then(function (reply) {
+      if (!/^\d+$/.test(reply)) throw new Error("not saved");
+      saved = { email: fields.email, consent: fields.consent, page: fields.page, user_agent: fields.user_agent, row_id: reply };
+      track("sign_up", { method: "email", signup_source: new URLSearchParams(location.search).get("src") || "direct" });
+      signup.hidden = true;
+      nameForm.hidden = false;
+      headline.textContent = "You're In.";
+      headline.classList.add("in");
+      subline.textContent = "Who's the good dog?";
+      subline.classList.add("in");
+      headline.focus({ preventScroll: true });
+    }).catch(function () { error.textContent = FAILED; })
+      .finally(function () { button.disabled = false; });
+  });
 
-      const email = emailField ? emailField.value.trim() : "";
-      const consent = consentField ? consentField.checked : false;
-      if (!email || !consent) return;
-
-      lastEmail = email;
-
-      try {
-        const src = new URLSearchParams(window.location.search).get("src") || "direct";
-        if (typeof gtag === "function") gtag("event", "sign_up", { method: "email", signup_source: src });
-      } catch (err) {}
-
-      if (signupBlock) {
-        signupBlock.classList.add("is-hidden");
-        window.setTimeout(() => {
-          signupBlock.classList.add("is-gone");
-        }, 320);
-      }
-
-      showPostQuestion();
-
-      const payload = new URLSearchParams();
-      payload.set("email", email);
-      payload.set("consent", "yes");
-      payload.set("page", "https://www.pawiqpets.com/");
-      payload.set("user_agent", navigator.userAgent);
-
-      rowIdPromise = fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-        body: payload.toString()
-      })
-        .then((res) => res.text())
-        .then((txt) => {
-          lastRowId = String(txt || "").trim();
-          return lastRowId;
-        })
-        .catch(() => "");
-
-      form.reset();
-    });
+  function finish(message) {
+    error.textContent = "";
+    nameForm.classList.add("off");
+    if (message) subline.textContent = message; else subline.classList.add("off");
+    headline.focus({ preventScroll: true });
   }
 
-  if (postQForm && postQAnswer) {
-    postQForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-
-      const answer = (postQAnswer.value || "").trim();
-      if (!answer) return;
-
-
-      // Ensure we have the row id from the email submission
-      if (!lastRowId && rowIdPromise) {
-        try { await rowIdPromise; } catch (e) {}
-      }
-      postQAnswer.disabled = true;
-      const btn = postQForm.querySelector("button");
-      if (btn) btn.style.display = "none";
-
-      const title = postQWrap ? postQWrap.querySelector(".post-q-title") : null;
-      if (title) title.classList.add("is-hidden");
-      if (postQPrompt) postQPrompt.classList.add("is-hidden");
-      if (postQForm) postQForm.classList.add("is-hidden");
-      if (postQThanks) {
-        postQThanks.classList.remove("hidden");
-        window.setTimeout(() => {
-          postQThanks.classList.remove("is-hidden");
-        }, 20);
-      }
-
-      window.setTimeout(() => {
-        if (title) title.classList.add("is-gone");
-        if (postQPrompt) postQPrompt.classList.add("is-gone");
-        if (postQForm) postQForm.classList.add("is-gone");
-      }, 320);
-
-      const payload = new URLSearchParams();
-      payload.set("email", lastEmail);
-      payload.set("consent", "yes");
-      payload.set("page", "https://www.pawiqpets.com/");
-      payload.set("user_agent", navigator.userAgent);
-      payload.set("feedback", answer);
-      payload.set("prompt_id", postQPromptId ? postQPromptId.value : "");
-      payload.set("row_id", lastRowId);
-
-      fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-        body: payload.toString()
-      }).catch(() => {});
-    });
-  }
-
-  /* ============================================================
-     TRACKING AND WINSTON PEEK
-     ============================================================ */
-  (function () {
-    const send = (name, params) => { try { if (typeof gtag === "function") gtag("event", name, params || {}); } catch (e) {} };
-    const cta = document.getElementById("ctaBtn");
-    if (cta) cta.addEventListener("click", () => send("cta_click"));
-    document.addEventListener("click", (e) => {
-      const a = e.target.closest ? e.target.closest("a") : null;
-      if (!a) return;
-      if (a.closest(".latest") || a.id === "allLearn") {
-        send("learn_click", { link_text: (a.textContent || "").trim() });
-      } else if (a.dataset && a.dataset.network) {
-        send("social_click", { network: a.dataset.network });
-      }
-    });
-
-    /* Winston: rises once looking unimpressed, blinks in bursts with pauses in between, and switches to
-       deadpan-happy (for good) the first time the visitor does anything on the page. */
-    const peek = document.getElementById("peek");
-    const img = peek ? peek.querySelector("img") : null;
-    if (!peek || !img) return;
-    const BASE = "./assets/coming-soon/";
-    const FRAMES = {
-      u: BASE + "winston-head-unimpressed.svg",
-      b: BASE + "winston-head-unimpressed-blink.svg",
-      h: BASE + "winston-head-deadpan-happy.svg"
-    };
-    const setFrame = (k) => {
-      img.src = FRAMES[k];
-      if (k === "h") img.removeAttribute("data-f"); else img.setAttribute("data-f", "u");
-    };
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !("IntersectionObserver" in window)) {
-      setFrame("h");
-      peek.classList.add("up");
-      return;
-    }
-    Object.keys(FRAMES).forEach((k) => { const im = new Image(); im.src = FRAMES[k]; if (im.decode) im.decode().catch(() => {}); });
-
-    const BLINKS = 3, CLOSED_MS = 160, BETWEEN_MS = 380;
-    const RISE_DELAY_MS = 300; /* audit round 2 #9: a short pause so the circle never sits empty */
-    let risen = false, pending = false, done = false, timer = null, riseTimer = null, io = null;
-    const field = document.querySelector(".field");
-    const actEvents = ["pointerdown", "keydown", "wheel", "scroll", "touchstart"];
-
-    const clearTimer = () => { if (timer) { window.clearTimeout(timer); timer = null; } };
-    const rand = (lo, hi) => lo + Math.random() * (hi - lo);
-    function burst(count) {
-      if (done || document.hidden) return;
-      setFrame("b");
-      timer = window.setTimeout(() => {
-        setFrame("u");
-        if (count + 1 < BLINKS) timer = window.setTimeout(() => burst(count + 1), BETWEEN_MS);
-        else timer = window.setTimeout(() => burst(0), rand(2500, 3500));
-      }, CLOSED_MS);
-    }
-    function onVisibility() {
-      if (done || !risen) return;
-      clearTimer();
-      if (document.hidden) setFrame("u"); else timer = window.setTimeout(() => burst(0), 1000);
-    }
-    function onAct() {
-      if (done) return;
-      done = true;
-      clearTimer();
-      if (riseTimer) { window.clearTimeout(riseTimer); riseTimer = null; }
-      actEvents.forEach((ev) => window.removeEventListener(ev, onAct, true));
-      if (field) field.removeEventListener("focus", onAct);
-      document.removeEventListener("visibilitychange", onVisibility);
-      setFrame("h");
-    }
-    function rise() {
-      if (io) { io.disconnect(); io = null; }
-      risen = true;
-      setFrame(done ? "h" : "u");
-      peek.classList.add("up");
-      if (done) return;
-      riseTimer = window.setTimeout(() => { riseTimer = null; timer = window.setTimeout(() => burst(0), 1000); }, 1200);
-    }
-    setFrame("u");
-    actEvents.forEach((ev) => window.addEventListener(ev, onAct, { capture: true, passive: true }));
-    if (field) field.addEventListener("focus", onAct);
-    document.addEventListener("visibilitychange", onVisibility);
-
-    io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!risen && !pending && en.isIntersecting && (en.intersectionRatio >= 0.6 || en.intersectionRect.height >= 0.6 * window.innerHeight)) {
-          pending = true;
-          if (io) { io.disconnect(); io = null; }
-          window.setTimeout(rise, RISE_DELAY_MS);
-        }
-      });
-    }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] });
-    io.observe(peek);
-  })();
-
-  /* ============================================================
-     PAW TRIGGER + GAME ENGINE
-     ============================================================ */
-  (function() {
-    'use strict';
-
-    const ENDPOINT = "https://script.google.com/macros/s/AKfycbw6PuYM1BH9OMDLZjissJ6gjEDLKCFDfh7E1bSyZ5LFBeUA7w15Xusd-lBFktjaXdFz-A/exec";
-
-    // Elements
-    const pawTrigger = document.getElementById('pawTrigger');
-    const gameOverlay = document.getElementById('gameOverlay');
-    const gameClose = document.getElementById('gameClose');
-    const gameCanvas = document.getElementById('gameCanvas');
-    const ambientCanvas = document.getElementById('ambientCanvas');
-    const gameHUD = document.getElementById('gameHUD');
-    const scoreDisplay = document.getElementById('scoreDisplay');
-    const heartsDisplay = document.getElementById('heartsDisplay');
-    const introScreen = document.getElementById('introScreen');
-    const endScreen = document.getElementById('endScreen');
-    const endIcon = document.getElementById('endIcon');
-    const endHeadline = document.getElementById('endHeadline');
-    const endScore = document.getElementById('endScore');
-    const endSub = document.getElementById('endSub');
-    const startGameBtn = document.getElementById('startGameBtn');
-    const playAgainBtn = document.getElementById('playAgainBtn');
-    const slomoText = document.getElementById('slomoText');
-    const emailGate = document.getElementById('emailGate');
-    const gateEmailInput = document.getElementById('gateEmailInput');
-    const gateConsentCheck = document.getElementById('gateConsentCheck');
-    const gateSubmitBtn = document.getElementById('gateSubmitBtn');
-    const gateSkipLink = document.getElementById('gateSkipLink');
-
-    const ctx = gameCanvas.getContext('2d');
-    const actx = ambientCanvas.getContext('2d');
-
-    // State
-    let gameState = 'idle'; // idle, playing, slomoGate, gated, over
-    let score = 0;
-    let lives = 3;
-    let items = [];
-    let particles = [];
-    let ambientDots = [];
-    let dogX = 0;
-    let dogTargetX = 0;
-    let lastSpawn = 0;
-    let spawnInterval = 900;
-    let animId = null;
-    let gateShown = false;
-    let slomoActive = false;
-    let slomoFactor = 1;
-    let winScore = 20;
-
-    // Dog shape
-    let dogY = 0;
-    const DOG_W = 70;
-    const DOG_H = 60;
-
-    // No wave interval needed - trigger floats via CSS animation
-
-    // Open/close game
-    function openGame() {
-      try { if (typeof gtag === 'function') gtag('event', 'game_open'); } catch (err) {}
-      gameOverlay.style.display = 'flex';
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          gameOverlay.classList.add('active');
-        });
-      });
-      pawTrigger.classList.add('hidden');
-      resizeCanvases();
-      startAmbient();
-      showIntro();
-    }
-
-    function closeGame() {
-      stopGame();
-      gameOverlay.classList.remove('active');
-      setTimeout(() => { gameOverlay.style.display = 'none'; }, 400);
-      pawTrigger.classList.remove('hidden');
-      gameHUD.classList.add('hidden');
-      endScreen.classList.add('hidden');
-      gameCanvas.style.display = 'block';
-      emailGate.classList.remove('visible');
-      slomoText.classList.remove('visible');
-    }
-
-    pawTrigger.addEventListener('click', openGame);
-    gameClose.addEventListener('click', closeGame);
-
-    // Resize canvases
-    function resizeCanvases() {
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      gameCanvas.width = w;
-      gameCanvas.height = h;
-      ambientCanvas.width = w;
-      ambientCanvas.height = h;
-      dogY = h - DOG_H - 20;
-      if (dogX === 0) { dogX = w / 2; dogTargetX = w / 2; }
-      initAmbientDots();
-    }
-
-    window.addEventListener('resize', () => {
-      if (gameOverlay.classList.contains('active')) resizeCanvases();
-    });
-
-    // Mouse/touch tracking
-    gameCanvas.addEventListener('mousemove', (e) => {
-      dogTargetX = e.clientX;
-    });
-
-    gameCanvas.addEventListener('touchmove', (e) => {
-      e.preventDefault();
-      dogTargetX = e.touches[0].clientX;
-    }, { passive: false });
-
-    gameCanvas.addEventListener('touchstart', (e) => {
-      dogTargetX = e.touches[0].clientX;
-    }, { passive: true });
-
-    // ---- DRAWING FUNCTIONS ----
-
-    function drawChew(cx, cy, x_ctx) {
-      const c = x_ctx || ctx;
-      c.save();
-      c.translate(cx, cy);
-
-      const bw = 18; // half bone length
-      const br = 9;  // knob radius (was 7)
-      const sh = 6;  // shaft half-height (was 4)
-
-      // Shadow offset
-      c.save();
-      c.translate(1, 2);
-      c.fillStyle = '#5C2A08';
-      c.beginPath(); c.arc(-bw, 0, br, 0, Math.PI*2); c.fill();
-      c.beginPath(); c.arc(bw, 0, br, 0, Math.PI*2); c.fill();
-      c.fillRect(-bw, -sh, bw*2, sh*2);
-      c.restore();
-
-      // Left knob
-      c.fillStyle = '#8B4513';
-      c.beginPath(); c.arc(-bw, 0, br, 0, Math.PI*2); c.fill();
-      // Right knob
-      c.beginPath(); c.arc(bw, 0, br, 0, Math.PI*2); c.fill();
-      // Shaft
-      c.fillRect(-bw, -sh, bw*2, sh*2);
-
-      // Highlight on knobs
-      c.fillStyle = '#A0522D';
-      c.beginPath(); c.arc(-bw - 1, -2, br * 0.58, 0, Math.PI*2); c.fill();
-      c.beginPath(); c.arc(bw - 1, -2, br * 0.58, 0, Math.PI*2); c.fill();
-      // Shaft highlight
-      c.fillStyle = '#9B4B18';
-      c.fillRect(-bw, -sh, bw*2, sh);
-
-      // Shine dots
-      c.fillStyle = 'rgba(255,255,255,0.38)';
-      c.beginPath(); c.arc(-bw - 2, -3, 2.5, 0, Math.PI*2); c.fill();
-      c.beginPath(); c.arc(bw - 2, -3, 2.5, 0, Math.PI*2); c.fill();
-
-      c.restore();
-    }
-
-    function drawTennisBall(cx, cy, x_ctx) {
-      // Chocolate bar emoji
-      const c = x_ctx || ctx;
-      c.save();
-      c.font = '28px serif';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText('🍫', cx, cy);
-      c.restore();
-    }
-
-    function drawDog(x, y, frame) {
-      ctx.save();
-      ctx.translate(x, y);
-
-      const bodyColor = '#C4873A';
-      const darkColor = '#8B5E1A';
-      const lightColor = '#E8A85C';
-
-      // Wagging tail
-      const tailWag = Math.sin(frame * 0.25) * 18;
-      ctx.save();
-      ctx.strokeStyle = bodyColor;
-      ctx.lineWidth = 7;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(28, -18);
-      ctx.quadraticCurveTo(46, -28 + tailWag * 0.5, 50 + tailWag * 0.3, -38 + tailWag);
-      ctx.stroke();
-      ctx.restore();
-
-      // Body
-      ctx.fillStyle = bodyColor;
-      ctx.beginPath();
-      ctx.ellipse(0, -18, 28, 20, 0, 0, Math.PI*2);
-      ctx.fill();
-
-      // Front legs
-      ctx.fillStyle = bodyColor;
-      ctx.beginPath();
-      ctx.roundRect(-18, -4, 10, 22, 4);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.roundRect(8, -4, 10, 22, 4);
-      ctx.fill();
-
-      // Paws
-      ctx.fillStyle = lightColor;
-      ctx.beginPath();
-      ctx.ellipse(-13, 18, 8, 5, 0, 0, Math.PI*2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(13, 18, 8, 5, 0, 0, Math.PI*2);
-      ctx.fill();
-
-      // Head
-      ctx.fillStyle = bodyColor;
-      ctx.beginPath();
-      ctx.arc(-2, -36, 20, 0, Math.PI*2);
-      ctx.fill();
-
-      // Ears
-      ctx.fillStyle = darkColor;
-      ctx.beginPath();
-      ctx.ellipse(-18, -44, 10, 14, -0.4, 0, Math.PI*2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.ellipse(14, -44, 10, 14, 0.4, 0, Math.PI*2);
-      ctx.fill();
-
-      // Snout
-      ctx.fillStyle = lightColor;
-      ctx.beginPath();
-      ctx.ellipse(-2, -28, 12, 9, 0, 0, Math.PI*2);
-      ctx.fill();
-
-      // Nose
-      ctx.fillStyle = '#2A1500';
-      ctx.beginPath();
-      ctx.ellipse(-2, -32, 5, 4, 0, 0, Math.PI*2);
-      ctx.fill();
-
-      // Eyes
-      ctx.fillStyle = '#1A0800';
-      ctx.beginPath();
-      ctx.arc(-11, -40, 4, 0, Math.PI*2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(7, -40, 4, 0, Math.PI*2);
-      ctx.fill();
-
-      // Eye shine
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
-      ctx.beginPath();
-      ctx.arc(-9, -42, 1.5, 0, Math.PI*2);
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(9, -42, 1.5, 0, Math.PI*2);
-      ctx.fill();
-
-      ctx.restore();
-    }
-
-    // Ambient dots
-    function initAmbientDots() {
-      ambientDots = [];
-      for (let i = 0; i < 40; i++) {
-        ambientDots.push({
-          x: Math.random() * ambientCanvas.width,
-          y: Math.random() * ambientCanvas.height,
-          r: 0.5 + Math.random() * 2,
-          speed: 0.2 + Math.random() * 0.6,
-          opacity: 0.05 + Math.random() * 0.30
-        });
-      }
-    }
-
-    function startAmbient() {
-      function animateAmbient() {
-        actx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
-        ambientDots.forEach(d => {
-          d.y -= d.speed;
-          if (d.y < -5) { d.y = ambientCanvas.height + 5; d.x = Math.random() * ambientCanvas.width; }
-          actx.fillStyle = `rgba(94,198,255,${d.opacity})`;
-          actx.beginPath();
-          actx.arc(d.x, d.y, d.r, 0, Math.PI*2);
-          actx.fill();
-        });
-        if (gameOverlay.classList.contains('active')) requestAnimationFrame(animateAmbient);
-      }
-      requestAnimationFrame(animateAmbient);
-    }
-
-    // ---- INTRO SCREEN ----
-    function showIntro() {
-      introScreen.classList.remove('hidden');
-      endScreen.classList.add('hidden');
-      gameHUD.classList.add('hidden');
-
-      // Draw legend items
-      const chewCanvas = document.getElementById('legendChew');
-      const ballCanvas = document.getElementById('legendBall');
-      if (chewCanvas) {
-        const cc = chewCanvas.getContext('2d');
-        cc.clearRect(0, 0, 60, 36);
-        drawChew(30, 18, cc);
-      }
-      if (ballCanvas) {
-        const bc = ballCanvas.getContext('2d');
-        bc.clearRect(0, 0, 48, 36);
-        drawTennisBall(24, 18, bc);
-      }
-    }
-
-    startGameBtn.addEventListener('click', () => {
-      introScreen.classList.add('hidden');
-      startGame();
-    });
-
-    playAgainBtn.addEventListener('click', () => {
-      endScreen.classList.add('hidden');
-      startGame();
-    });
-
-    // ---- GAME LOGIC ----
-    let frame = 0;
-
-    function startGame() {
-      score = 0;
-      lives = 5;
-      items = [];
-      particles = [];
-      lastSpawn = 0;
-      slomoActive = false;
-      slomoFactor = 1;
-      gameState = 'playing';
-      dogX = gameCanvas.width / 2;
-      dogTargetX = gameCanvas.width / 2;
-      gameCanvas.style.display = 'block';
-      updateHUD();
-      gameHUD.classList.remove('hidden');
-      frame = 0;
-      if (animId) cancelAnimationFrame(animId);
-      gameLoop(0);
-    }
-
-    function stopGame() {
-      gameState = 'idle';
-      if (animId) cancelAnimationFrame(animId);
-      animId = null;
-    }
-
-    function updateHUD() {
-      scoreDisplay.textContent = score;
-      const hearts = '♥'.repeat(lives) + '♡'.repeat(Math.max(0, 5 - lives));
-      heartsDisplay.textContent = hearts;
-    }
-
-    function spawnItem(now) {
-      if (now - lastSpawn < spawnInterval / slomoFactor) return;
-      lastSpawn = now;
-
-      const isChew = Math.random() < 0.40;
-      const w = gameCanvas.width;
-      const x = 20 + Math.random() * (w - 40);
-      const baseSpeed = 2.8 + score * 0.03 + Math.random() * 1.8;
-
-      items.push({
-        type: isChew ? 'chew' : 'ball',
-        x,
-        y: -20,
-        speed: baseSpeed,
-        active: true
-      });
-    }
-
-    function spawnParticles(x, y, color) {
-      for (let i = 0; i < 8; i++) {
-        const angle = (Math.PI * 2 / 8) * i + (Math.random() - 0.5) * 0.5;
-        const speed = 2 + Math.random() * 3;
-        particles.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          life: 1,
-          decay: 0.04 + Math.random() * 0.04,
-          r: 3 + Math.random() * 4,
-          color
-        });
-      }
-    }
-
-    function gameLoop(now) {
-      if (gameState !== 'playing' && gameState !== 'slomoGate') {
-        return;
-      }
-
-      frame++;
-      ctx.clearRect(0, 0, gameCanvas.width, gameCanvas.height);
-
-      // Lerp dog
-      dogX += (dogTargetX - dogX) * 0.12;
-
-      // Spawn items
-      if (gameState === 'playing') spawnItem(now);
-
-      // Move + draw items
-      items.forEach(item => {
-        if (!item.active) return;
-
-        const effectiveSpeed = item.speed * (slomoActive ? slomoFactor : 1);
-        item.y += effectiveSpeed;
-
-        // Draw
-        if (item.type === 'chew') {
-          drawChew(item.x, item.y);
-        } else {
-          drawTennisBall(item.x, item.y);
-        }
-
-        // Check catch (dog hitbox)
-        const dogLeft = dogX - 30;
-        const dogRight = dogX + 30;
-        const catchY = dogY - 10;
-
-        if (item.y > catchY && item.y < catchY + 30 &&
-            item.x > dogLeft && item.x < dogRight) {
-          item.active = false;
-
-          if (item.type === 'chew') {
-            score++;
-            updateHUD();
-            spawnParticles(item.x, item.y, '#5EC6FF');
-
-            // Check win
-            if (score >= winScore) {
-              setTimeout(() => showEndScreen(true), 100);
-              gameState = 'over';
-              return;
-            }
-
-            // Email gate trigger
-            if (score === 3 && !gateShown) {
-              triggerSlomoGate();
-            }
-
-          } else {
-            // Caught bad item
-            lives--;
-            updateHUD();
-            spawnParticles(item.x, item.y, '#00080B');
-            if (lives <= 0) {
-              setTimeout(() => showEndScreen(false), 100);
-              gameState = 'over';
-              return;
-            }
-          }
-        }
-
-        // Missed item (fell below screen)
-        if (item.y > gameCanvas.height + 30) {
-          item.active = false;
-          if (item.type === 'chew') {
-            lives--;
-            updateHUD();
-            spawnParticles(item.x, gameCanvas.height - 10, '#00080B');
-            if (lives <= 0) {
-              setTimeout(() => showEndScreen(false), 100);
-              gameState = 'over';
-              return;
-            }
-          }
-        }
-      });
-
-      // Clean inactive items
-      items = items.filter(i => i.active && i.y < gameCanvas.height + 50);
-
-      // Draw particles
-      particles.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.life -= p.decay;
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, p.life);
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-        ctx.fill();
-        ctx.restore();
-      });
-      particles = particles.filter(p => p.life > 0);
-
-      // Draw dog
-      drawDog(dogX, dogY, frame);
-
-      animId = requestAnimationFrame(gameLoop);
-    }
-
-    function triggerSlomoGate() {
-      slomoActive = true;
-      slomoFactor = 0.12;
-      gameState = 'slomoGate';
-      if (animId) { cancelAnimationFrame(animId); animId = null; }
-
-      // Show text after 300ms
-      setTimeout(() => {
-        slomoText.classList.add('visible');
-
-        // Hide text, show gate after 1800ms more
-        setTimeout(() => {
-          slomoText.classList.remove('visible');
-          setTimeout(() => {
-            emailGate.classList.add('visible');
-            gameState = 'gated';
-          }, 400);
-        }, 1800);
-      }, 300);
-
-      animId = requestAnimationFrame(gameLoop);
-    }
-
-    function resumeAfterGate() {
-      gateShown = true;
-      emailGate.classList.remove('visible');
-      slomoActive = false;
-      slomoFactor = 1;
-      gameState = 'playing';
-      animId = requestAnimationFrame(gameLoop);
-    }
-
-    // Gate submit
-    gateSubmitBtn.addEventListener('click', () => {
-      const email = gateEmailInput.value.trim();
-      const consent = gateConsentCheck.checked;
-      const honeypot = document.getElementById('gateHoneypot');
-      if (honeypot && honeypot.value) { resumeAfterGate(); return; }
-
-      if (!email || !consent) {
-        gateEmailInput.style.borderColor = '#5EC6FF';
-        setTimeout(() => { gateEmailInput.style.borderColor = ''; }, 1500);
-        return;
-      }
-
-      gateSubmitBtn.textContent = "You're in. 🐾";
-      gateSubmitBtn.disabled = true;
-
-      const payload = new URLSearchParams();
-      payload.set('email', email);
-      payload.set('consent', 'yes');
-      payload.set('page', 'game capture');
-      payload.set('user_agent', navigator.userAgent);
-      payload.set('source', 'game-gate');
-
-      fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-        body: payload.toString()
-      }).catch(() => {});
-
-      setTimeout(() => {
-        gateSubmitBtn.textContent = 'Get Early Access';
-        gateSubmitBtn.disabled = false;
-        resumeAfterGate();
-      }, 1200);
-    });
-
-    gateSkipLink.addEventListener('click', () => {
-      gateShown = true;
-      resumeAfterGate();
-    });
-
-    // Leaderboard: shared via Google Sheets
-    const LB_READ_URL = 'https://script.google.com/macros/s/AKfycbw6PuYM1BH9OMDLZjissJ6gjEDLKCFDfh7E1bSyZ5LFBeUA7w15Xusd-lBFktjaXdFz-A/exec?action=leaderboard';
-
-    function fetchLeaderboard(cb) {
-      fetch(LB_READ_URL)
-        .then(r => r.json())
-        .then(data => { cb(Array.isArray(data) ? data.slice(0, 3) : []); })
-        .catch(() => { cb([]); });
-    }
-
-    function submitScore(name, s, cb) {
-      const payload = new URLSearchParams();
-      payload.set('leaderboard_name', name);
-      payload.set('leaderboard_score', String(s));
-      payload.set('page', 'leaderboard');
-      payload.set('user_agent', navigator.userAgent);
-      fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-        body: payload.toString()
-      })
-        .then(() => fetchLeaderboard(cb))
-        .catch(() => cb([]));
-    }
-
-    function renderLeaderboard(lb) {
-      const el = document.getElementById('leaderboardRows');
-      if (!el) return;
-      const medals = ['🥇','🥈','🥉'];
-      el.innerHTML = lb.map((e, i) => `
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#F3F3F3;border-radius:12px;margin-bottom:6px;">
-          <span style="font-size:18px;margin-right:10px;">${medals[i]}</span>
-          <span style="font-family:'Satoshi',system-ui,sans-serif;font-size:14px;color:#00080B;flex:1;text-align:left;">${e.name}</span>
-          <span style="font-family:'Thunder',sans-serif;font-weight:800;font-size:18px;color:#00080B;">${e.score}</span>
-        </div>
-      `).join('');
-    }
-
-    // Profanity filter: blocks exact matches and common leetspeak variants
-    const blocklist = [
-      'fuck','shit','ass','bitch','cunt','dick','cock','pussy','penis','vagina','nigger','nigga',
-      'faggot','fag','whore','slut','bastard','asshole','motherfucker','retard','twat','wank',
-      'prick','cum','jizz','tit','boob','anus','anal',
-      // leetspeak variants
-      'f4ck','fvck','fu*k','sh1t','p3nis','d1ck','c0ck','a55','b1tch','p*ssy','c*nt','n1gger',
-      'n1gga','4ss','@ss','peni5','penls'
-    ];
-
-    function containsProfanity(str) {
-      const normalized = str.toLowerCase()
-        .replace(/0/g,'o').replace(/1/g,'i').replace(/3/g,'e')
-        .replace(/4/g,'a').replace(/5/g,'s').replace(/\$/g,'s')
-        .replace(/[@]/g,'a').replace(/\*/g,'').replace(/\s+/g,'');
-      return blocklist.some(w => normalized.includes(w));
-    }
-
-    const loseCopy = [
-      { headline: "Chocolate happens.", sub: "Your pup still believes in you. Supplements next round." },
-      { headline: "Too much chocolate, not enough chews.", sub: "The vet's not mad, just disappointed. Try again?" },
-      { headline: "Pup: 0, Chocolate: 1.", sub: "Some days the treats win. But the supplements are still out there." },
-      { headline: "Distracted by chocolate?", sub: "Same. The good stuff's worth chasing. Go again." },
-      { headline: "Missed your chews.", sub: "Even golden retrievers have off days. Hit retry." }
-    ];
-
-    // End screen
-    function showEndScreen(win) {
-      gameHUD.classList.add('hidden');
-      gameCanvas.style.display = 'none';
-      endScreen.classList.remove('hidden');
-      const leaderboardSection = document.getElementById('leaderboardSection');
-      const nameCapture = document.getElementById('nameCapture');
-      const leaderboardDisplay = document.getElementById('leaderboardDisplay');
-      const playerNameInput = document.getElementById('playerNameInput');
-      const submitNameBtn = document.getElementById('submitNameBtn');
-      const nameError = document.getElementById('nameError');
-
-      if (win) {
-        endIcon.textContent = '🏆';
-        endHeadline.textContent = 'You crushed it.';
-        endSub.textContent = "Your pup's routine is officially sorted.";
-        if (leaderboardSection) leaderboardSection.style.display = 'none';
-      } else {
-        const pick = loseCopy[Math.floor(Math.random() * loseCopy.length)];
-        endIcon.textContent = '🍫';
-        endHeadline.textContent = pick.headline;
-        endSub.textContent = pick.sub;
-
-        if (leaderboardSection) {
-          leaderboardSection.style.display = 'block';
-          nameCapture.style.display = 'block';
-          leaderboardDisplay.style.display = 'none';
-          if (playerNameInput) playerNameInput.value = '';
-          if (nameError) nameError.textContent = '';
-
-          // Show existing leaderboard below name input
-          fetchLeaderboard(function(currentLb) {
-            if (currentLb.length > 0) {
-              leaderboardDisplay.style.display = 'block';
-              renderLeaderboard(currentLb);
-            }
-          });
-
-          if (submitNameBtn) {
-            submitNameBtn.onclick = () => {
-              const raw = (playerNameInput.value || '').trim();
-              if (!raw) {
-                nameError.textContent = 'Enter a name to get on the board.';
-                return;
-              }
-              if (raw.length < 2) {
-                nameError.textContent = 'At least 2 characters.';
-                return;
-              }
-              if (containsProfanity(raw)) {
-                nameError.textContent = 'Keep it clean. Your pup is watching.';
-                return;
-              }
-              nameError.textContent = '';
-              submitNameBtn.textContent = 'Saving...';
-              submitNameBtn.disabled = true;
-              // Show immediately with current score while fetch runs
-              nameCapture.style.display = 'none';
-              leaderboardDisplay.style.display = 'block';
-              renderLeaderboard([{ name: raw, score: score }]);
-              submitScore(raw, score, function(updated) {
-                submitNameBtn.textContent = 'Add to Leaderboard';
-                submitNameBtn.disabled = false;
-                if (updated && updated.length > 0) {
-                  renderLeaderboard(updated);
-                }
-              });
-            };
-          }
-        }
-      }
-      endScore.textContent = 'Score: ' + score;
-    }
-
-    // Allow clicking canvas to set dog position (helps mobile users who don't drag)
-    gameCanvas.addEventListener('click', (e) => {
-      dogTargetX = e.clientX;
-    });
-
-  })();
-
+  nameForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var field = nameForm.elements.feedback;
+    var button = nameForm.querySelector(".save");
+    var name = field.value.trim().slice(0, 40);
+    if (button.disabled) return;
+    if (!name) { field.value = ""; field.focus(); return; }
+    button.disabled = skip.disabled = true;
+    error.textContent = "";
+    post(Object.assign({}, saved, { feedback: name, prompt_id: "dog_name" })).then(function (reply) {
+      if (reply !== "OK") throw new Error("not saved");
+      finish("Appreciate it.");
+    }).catch(function () { error.textContent = FAILED; })
+      .finally(function () { button.disabled = skip.disabled = false; });
+  });
+
+  skip.addEventListener("click", function () { finish(""); });
+
+  document.getElementById("ctaBtn").addEventListener("click", function () { track("cta_click"); });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (!a) return;
+    if (a.closest(".latest") || a.hasAttribute("data-learn")) track("learn_click", { link_text: a.textContent.trim() });
+    else if (a.dataset.network) track("social_click", { network: a.dataset.network });
+  });
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,26 @@
+name: Landing Page Email Sign Up
+on:
+  schedule:
+    - cron: "23 15 * * *"   # daily, 15:23 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that the sign-up form can save emails
+        env:
+          SIGNUP_URL: https://script.google.com/macros/s/AKfycbw6PuYM1BH9OMDLZjissJ6gjEDLKCFDfh7E1bSyZ5LFBeUA7w15Xusd-lBFktjaXdFz-A/exec
+        run: |
+          # Sends only the hidden bot field, so nothing is saved. A healthy script answers "Bot blocked".
+          for try in 1 2 3; do
+            reply=$(curl -sL --max-time 60 -d "company=check" "$SIGNUP_URL" || true)
+            if [ "$reply" = "Bot blocked" ]; then
+              echo "Sign-up form OK"
+              exit 0
+            fi
+            if [ "$try" -lt 3 ]; then sleep 30; fi
+          done
+          echo "The landing page sign-up form is not saving emails. Reopen the newsletter Apps Script, republish it and authorize access."
+          exit 1
