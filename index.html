@@ -133,7 +133,7 @@
     :focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
     /* First screen: phone */
-    .hero { position: relative; display: flex; flex-direction: column; align-items: center; min-height: max(100svh, 844px); padding: 32px 0 16px; }
+    .hero { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 844px; padding: 32px 0 16px; }
     .stack { position: relative; width: min(342px, 100% - 48px); display: flex; flex-direction: column; align-items: center; animation: rise 500ms ease-out both; }
     @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
     .logo { position: relative; width: 152px; height: 44.54px; overflow: hidden; }
@@ -199,19 +199,19 @@
     h2 { font-size: 28px; line-height: 36px; font-weight: 700; }
     .wait p { font-size: 18px; line-height: 28px; text-wrap: balance; }
     h2 + p { margin-top: 8px; }
-    .latest { margin-top: 12px; text-align: left; font-size: 18px; line-height: 24px; font-weight: 500; }
+    .latest { margin-top: 12px; text-align: left; font-size: 16px; line-height: 24px; font-weight: 500; }
     .latest ul { list-style: none; }
     .latest li + li { border-top: 1px solid rgba(18,70,105,.25); }
     .latest a { position: relative; display: block; padding: 14px 24px 14px 0; text-decoration: none; }
     .latest a::after { content: ""; position: absolute; right: 3px; top: 21px; width: 9px; height: 9px; border: solid var(--navy); border-width: 2px 2px 0 0; transform: rotate(45deg); }
-    .all { position: relative; display: block; width: fit-content; margin: 24px auto 0; font-size: 18px; line-height: 24px; font-weight: 500; }
+    .all { position: relative; display: block; width: fit-content; margin: 24px auto 0; font-size: 16px; line-height: 24px; font-weight: 500; }
     .all::after { content: ""; position: absolute; inset: -10px -8px; }
     .legal { width: min(342px, 100% - 48px); margin: 0 auto; padding: 40px 0; font-size: 12px; line-height: 16px; }
     .legal p { text-wrap: balance; }
 
     @media (min-width: 768px) {
       :root { --h1: clamp(64px, 6.6667vw, 96px); }
-      .hero { min-height: max(100svh, 900px); padding: 112.5px 0 24px; }
+      .hero { min-height: 900px; padding: 112.5px 0 24px; }
       .stack { width: auto; }
       .logo { width: 264.5px; height: 77.51px; }
       .logo img { left: -17.51px; top: -111.01px; width: 299.53px; height: 299.53px; }
