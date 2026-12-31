@@ -469,7 +469,7 @@ function dailyLog(day, late) {
     '<div class="sec" style="gap:12px">' + 
     step(1, 'Take one <strong>' + stk + ' A</strong> and one <strong>' + stk + ' B</strong>.' + (half ? ' They\'re already cut to size.' : '')) +
     step(2, 'Put <strong>A on your ' + (left ? 'left' : 'right') + '</strong> and <strong>B on your ' + (left ? 'right' : 'left') + '</strong>, a foot apart. No food or other treats with them.') +
-    step(3, 'Let ' + nm + ' choose. Wait up to 2 minutes.') + '</div>' +
+    step(3, 'Let ' + nm + ' choose. After 1 minute, take away anything left.') + '</div>' +
     '<div class="sec"><h2>Which did ' + nm + ' eat first?</h2>' +
     '<div class="grid2">' + (left ? btn('first', 'A', 'A', 'tile', 'left') + btn('first', 'B', 'B', 'tile', 'right') : btn('first', 'B', 'B', 'tile', 'left') + btn('first', 'A', 'A', 'tile', 'right')) + '</div>' +
     '<div class="grid2">' + btn('first', "Couldn't tell", 'Both at once', 'opt dash') + btn('first', 'Neither', 'Neither', 'opt dash') + '</div></div>' +
